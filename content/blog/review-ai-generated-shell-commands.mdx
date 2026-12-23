@@ -1,0 +1,82 @@
+---
+title: "How to Review AI-Generated Shell Commands Safely"
+publishedAt: "2026-12-23"
+description: "Review AI-generated shell commands before they touch a server: a six-step checklist covering dry runs, deletes, privileges, and rollback, with real flags."
+draft: false
+author: "cx-team"
+tags: ["security", "how-to", "AI", "command-line", "linux"]
+---
+
+To review an AI-generated shell command safely, read it fully, identify every action that deletes or overwrites something, run the tool's dry-run mode where one exists, check what privileges it needs, and make sure you can undo it before you press enter. Then run it on a non-production host first. The sequence adds a few minutes per command, which is small next to the cost of repairing a server.
+
+The checklist below turns that into six steps with the exact flags to use.
+
+## Why Do AI-Generated Commands Need Review?
+
+Because they are often close to correct, and close is the dangerous part. In the 2025 Stack Overflow Developer Survey, 66% of developers named "AI solutions that are almost right, but not quite" as their biggest frustration with AI tools. The same survey found 46% of developers distrust the accuracy of AI output and 33% trust it, with only 3% reporting that they highly trust it.
+
+A wrong code suggestion fails a test. A wrong shell command changes a real system. The review step is cheap compared with restoring a server.
+
+## Step 1: Read the Whole Command Before Running Anything
+
+Read every pipe, redirect, and substitution. Look for `sudo`, `rm`, `>` (which overwrites), `|` into `sh` or `bash`, `chmod -R`, `chown -R`, and `--force` style flags. If the command is long, break it on the pipes and ask what each piece does on its own.
+
+If you do not understand a flag, look it up in the man page before you run it. A good assistant will explain each part. Treat one that cannot as a reason to stop.
+
+## Step 2: Find the Destructive Verbs
+
+Search the command for anything that removes or overwrites data: `rm`, `find ... -delete`, `dd`, `mkfs`, `truncate`, `>`, `mv` onto an existing path, `rsync --delete`, and package removals.
+
+Two specifics are worth knowing:
+
+- GNU `rm` refuses to remove `/` by default. Its documentation lists `--preserve-root` as the default behavior, which protects against the classic mistake and nothing else.
+- The `find` manual warns that it evaluates the command line as an expression, so "putting -delete first will make find try to delete everything below the starting points you specified." Run the same `find` with `-print` first, read the list, and only then swap in `-delete`.
+
+## Step 3: Use Dry-Run Modes
+
+Many tools can simulate a change. Use them before the real run.
+
+- **apt:** `apt-get -s install nginx` (also `--simulate` or `--dry-run`). The apt-get manual describes it as a simulation of the events that would occur, without changing the system.
+- **rsync:** `rsync -avn source/ dest/`. The `-n` flag performs "a trial run that doesn't make any changes," and rsync documents combining it with `-v` or `-i` to see what a command is going to do before it runs.
+- **bash:** `bash -n script.sh` reads the script without executing it, which catches syntax errors but not logic errors.
+- **Ansible:** `ansible-playbook site.yml --check`, which Ansible describes as a simulation.
+
+A dry run is not a guarantee. Output on a dry run and a real run can differ when the system state changes in between, so use it to catch mistakes and not to prove safety.
+
+## Step 4: Check the Privileges
+
+Ask what the command needs. A command that wants `sudo` to read a log file is a red flag. A command that writes to `/etc`, `/boot`, or `/usr` deserves a second look at the target path.
+
+Prefer the smallest privilege that works. Run as your own user first. If it fails with a permission error, read the error and decide whether elevated rights are justified, instead of reflexively prepending `sudo`.
+
+## Step 5: Confirm You Can Undo It
+
+Before approving, answer one question: how do I get back to the current state if this goes wrong?
+
+- For configuration files, copy them first: `sudo cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak`.
+- For packages, note the exact versions you have now.
+- For anything touching data, confirm a recent backup exists and that you have tested a restore.
+- For a remote server, keep a second SSH session open before changing SSH or firewall rules, so a mistake does not lock you out.
+
+Tools differ in what they help with. CX Linux, for example, shows the proposed commands for approval, runs them in a Firejail sandbox, and provides a `cx rollback` command to undo the last change, according to its FAQ. That reduces the work in this step. It does not remove the need to know what you approved.
+
+## Step 6: Run It Somewhere Safe First
+
+Run the command on a throwaway VM, a container, or a staging host before production. A snapshot of a VM gives you a clean restore point if your provider supports them.
+
+When you do run it on the real system, run it once, read the output, and stop at the first unexpected line. Do not paste a second command on top of an error.
+
+## A Short Pre-Run Checklist
+
+1. I read the full command, including pipes and redirects.
+2. I know which files, services, or packages it changes.
+3. I ran a dry run or a read-only version.
+4. I know why it needs elevated privileges, or it does not.
+5. I have a way to undo it.
+6. I tested it on a non-production host.
+
+## What About Tools That Run Commands For You?
+
+An AI tool that executes commands needs the same review, only enforced by the tool. Look for a mandatory preview, a sandbox, an audit log, and a rollback path, and confirm each one yourself rather than taking the marketing page at its word. CX Linux describes all four on its [FAQ page](/faq), and the post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) walks through them. You can try it on an Ubuntu 24.04 machine from the [getting started guide](/getting-started); the personal tier is free.
+
+For a broader view of why executing agents need limits at all, read [why AI agents should not have open-ended shell access](/blog/ai-agent-shell-access-excessive-agency).

@@ -1,0 +1,66 @@
+---
+title: "AI Agents With Shell Access: Excessive Agency Risks"
+publishedAt: "2026-12-23"
+description: "OWASP names excessive agency as a top LLM risk, and a raw shell is its textbook example. Learn the three causes and the controls that limit the damage."
+draft: false
+author: "cx-team"
+tags: ["security", "AI", "agents", "OWASP", "linux"]
+---
+
+An AI agent with open shell access has excessive agency: it can take damaging actions in response to wrong, ambiguous, or manipulated model output, and nothing outside the model decides whether those actions are allowed. OWASP lists this as LLM06:2025 in its Top 10 for LLM applications and uses "run a shell command" as its own example of an open-ended capability to avoid. The practical fix is not a better prompt. It is to limit what the agent can do, limit what it is permitted to do, and put a human approval in front of the actions that matter.
+
+## What Is Excessive Agency?
+
+OWASP's definition of Excessive Agency is "the vulnerability that enables damaging actions to be performed in response to unexpected, ambiguous or manipulated outputs from an LLM, regardless of what is causing the LLM to malfunction."
+
+The cause of the bad output does not change the diagnosis. OWASP lists hallucination from a poorly written prompt or a weak model, and prompt injection from a malicious user or compromised tool, among the common triggers. In both cases the failure is the same: the system let the output become an action.
+
+OWASP breaks the root cause into three parts: excessive functionality, excessive permissions, and excessive autonomy. Each one is a design choice made by whoever built the agent, which is why it is fixable.
+
+## Why Is a Shell the Worst Case?
+
+A shell can do anything the logged-in user can do. That is the definition of open-ended.
+
+OWASP's mitigation list names the pattern directly: "Avoid the use of open-ended extensions where possible (e.g., run a shell command, fetch a URL, etc.) and use extensions with more granular functionality." Its example is an app that only needs to write a file. If that is implemented through a shell extension, "the scope for undesirable actions is very large (any other shell command could be executed)." A purpose-built file writer does one thing.
+
+For a general-purpose terminal agent, a shell is the product, so the advice cannot be followed literally. The question becomes what you can wrap around the shell.
+
+## What Do the Survey Numbers Say About Trust?
+
+Developers are not confident in the output they would be handing a shell to. The 2025 Stack Overflow Developer Survey found that 46% of developers distrust the accuracy of AI tools and 33% trust it, with 3% highly trusting it. It also found that 66% cite "AI solutions that are almost right, but not quite" as their biggest frustration.
+
+Agents are not yet the norm. The same survey reports that 14.1% of respondents use AI agents at work daily, while 37.9% do not use agents and do not plan to. The population of people running agents against real systems is still small, which means the habits are being set now.
+
+## Which Controls Reduce the Risk?
+
+OWASP lists several controls. Four of them map directly onto a terminal agent.
+
+1. **Minimize permissions.** Run the agent as a normal user, not root. OWASP's advice is to give extensions only what they need so that the scope of undesirable actions stays small.
+2. **Require user approval.** OWASP recommends "human-in-the-loop control to require a human to approve high-impact actions before they are taken." For a shell agent, that means a command preview with an explicit approve step, not a log you read afterward.
+3. **Enforce authorization outside the model.** OWASP calls this complete mediation: implement authorization in downstream systems "rather than relying on an LLM to decide if an action is allowed or not." In practice, that is sudo policy, filesystem permissions, and sandboxing, none of which the model can talk its way past.
+4. **Limit the blast radius and keep a record.** Sandboxing, snapshots, and an audit log do not prevent a bad command. They bound the damage and make recovery possible. OWASP says the same about its own logging and monitoring advice: it will not prevent excessive agency but can "limit the level of damage caused."
+
+Notice what is not on the list: a system prompt that says "be careful." A model cannot grant itself permissions, and an instruction in a prompt is not an access control.
+
+## How Does CX Linux Apply These Controls?
+
+CX Linux is an AI layer for Linux that turns plain-English requests into shell commands, so it sits squarely in this category. Based on the site and its FAQ:
+
+- It shows the planned commands and waits for approval before running them.
+- It runs commands in a Firejail sandbox.
+- It runs with your user's permissions and asks for your sudo password when elevated rights are needed.
+- It keeps an audit log (`cx logs`) and a rollback command (`cx rollback`).
+
+These are claims made by the project, and you should verify them on your own system. A preview step helps only if you read it. The sandbox helps only for what it contains. Neither replaces least privilege on the account you install it under. The related post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) covers the model in more detail, and [local versus cloud LLMs](/blog/local-vs-cloud-llm) covers where your prompts go.
+
+## What Should You Do Before Giving Any Agent a Shell?
+
+- Start on a disposable VM or a non-production host.
+- Run it under a user that has no more access than the task needs.
+- Make sure each command is shown to you before it runs, and read it.
+- Confirm you can roll back or restore, and test that once.
+- Keep logs of what the agent ran, stored somewhere the agent cannot edit.
+
+If you want to see these controls in a working tool, CX Linux installs on Ubuntu 24.04 LTS and is free for personal use. The [getting started guide](/getting-started) has the install command, and the [pricing page](/pricing) lists the paid plans. For a practical walkthrough of reading commands before you approve them, see [how to review AI-generated shell commands safely](/blog/review-ai-generated-shell-commands).
+
+*This is a general security overview and does not replace a threat model for your own environment.*
