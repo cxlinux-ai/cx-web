@@ -7,7 +7,7 @@ author: "cx-team"
 tags: ["security", "AI", "agents", "OWASP", "linux"]
 ---
 
-An AI agent with open shell access has excessive agency: it can take damaging actions in response to wrong, ambiguous, or manipulated model output, and nothing outside the model decides whether those actions are allowed. OWASP lists this as LLM06:2025 in its Top 10 for LLM applications and uses "run a shell command" as its own example of an open-ended capability to avoid. The practical fix is not a better prompt. It is to limit what the agent can do, limit what it is permitted to do, and put a human approval in front of the actions that matter.
+An AI agent with open shell access has excessive agency: it can take damaging actions in response to wrong, ambiguous, or manipulated model output, and nothing outside the model decides whether those actions are allowed. OWASP lists this as LLM06:2025 in its Top 10 for LLM applications and uses "run a shell command" as its own example of an open-ended capability to avoid. The practical fix is to limit what the agent can do, limit what it is permitted to do, and put a human approval in front of the actions that matter. A better prompt will not do it.
 
 ## What Is Excessive Agency?
 
@@ -29,16 +29,16 @@ For a general-purpose terminal agent, a shell is the product, so the advice cann
 
 Developers are not confident in the output they would be handing a shell to. The 2025 Stack Overflow Developer Survey found that 46% of developers distrust the accuracy of AI tools and 33% trust it, with 3% highly trusting it. It also found that 66% cite "AI solutions that are almost right, but not quite" as their biggest frustration.
 
-Agents are not yet the norm. The same survey reports that 14.1% of respondents use AI agents at work daily, while 37.9% do not use agents and do not plan to. The population of people running agents against real systems is still small, which means the habits are being set now.
+Agents are not yet the norm. The same survey reports that 14.1% of respondents use AI agents at work daily, while 37.9% do not use agents and do not plan to. The population of people running agents against real systems is still small, so habits are still forming. The 46% distrust figure is why an approval step matters: if nearly half of developers doubt the accuracy of the output, a person should read each command before it runs.
 
 ## Which Controls Reduce the Risk?
 
 OWASP lists several controls. Four of them map directly onto a terminal agent.
 
-1. **Minimize permissions.** Run the agent as a normal user, not root. OWASP's advice is to give extensions only what they need so that the scope of undesirable actions stays small.
-2. **Require user approval.** OWASP recommends "human-in-the-loop control to require a human to approve high-impact actions before they are taken." For a shell agent, that means a command preview with an explicit approve step, not a log you read afterward.
-3. **Enforce authorization outside the model.** OWASP calls this complete mediation: implement authorization in downstream systems "rather than relying on an LLM to decide if an action is allowed or not." In practice, that is sudo policy, filesystem permissions, and sandboxing, none of which the model can talk its way past.
-4. **Limit the blast radius and keep a record.** Sandboxing, snapshots, and an audit log do not prevent a bad command. They bound the damage and make recovery possible. OWASP says the same about its own logging and monitoring advice: it will not prevent excessive agency but can "limit the level of damage caused."
+1. **Minimize permissions.** Run the agent as a normal user, not root. OWASP's minimize-permissions advice is to limit the permissions extensions are granted to the minimum necessary, "in order to limit the scope of undesirable actions."
+2. **Require user approval.** OWASP recommends "human-in-the-loop control to require a human to approve high-impact actions before they are taken." For a shell agent, that means a command preview with an explicit approve step before anything runs.
+3. **Enforce authorization outside the model.** OWASP calls this complete mediation: implement authorization in downstream systems "rather than relying on an LLM to decide if an action is allowed or not." In practice, that is sudo policy and filesystem permissions, which the model cannot talk its way past. A sandbox adds a further boundary of the same kind, though OWASP does not list sandboxing by name.
+4. **Keep a record and limit the blast radius.** OWASP says logging and monitoring of extension activity, along with rate limiting, will not prevent excessive agency but can "limit the level of damage caused." Snapshots and sandboxing are my additions in the same spirit: they do not prevent a bad command, but they bound the damage and make recovery possible.
 
 Notice what is not on the list: a system prompt that says "be careful." A model cannot grant itself permissions, and an instruction in a prompt is not an access control.
 
@@ -51,7 +51,7 @@ CX Linux is an AI layer for Linux that turns plain-English requests into shell c
 - It runs with your user's permissions and asks for your sudo password when elevated rights are needed.
 - It keeps an audit log (`cx logs`) and a rollback command (`cx rollback`).
 
-These are claims made by the project, and you should verify them on your own system. A preview step helps only if you read it. The sandbox helps only for what it contains. Neither replaces least privilege on the account you install it under. The related post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) covers the model in more detail, and [local versus cloud LLMs](/blog/local-vs-cloud-llm) covers where your prompts go.
+These are claims made by the project, and you should verify them on your own system. A preview step helps only if you read it. The sandbox helps only for what it contains. Neither replaces least privilege on the account you install it under. The related post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) covers the model in more detail.
 
 ## What Should You Do Before Giving Any Agent a Shell?
 
@@ -61,6 +61,6 @@ These are claims made by the project, and you should verify them on your own sys
 - Confirm you can roll back or restore, and test that once.
 - Keep logs of what the agent ran, stored somewhere the agent cannot edit.
 
-If you want to see these controls in a working tool, CX Linux installs on Ubuntu 24.04 LTS and is free for personal use. The [getting started guide](/getting-started) has the install command, and the [pricing page](/pricing) lists the paid plans. For a practical walkthrough of reading commands before you approve them, see [how to review AI-generated shell commands safely](/blog/review-ai-generated-shell-commands).
+If you want to see these controls in a working tool, CX Linux installs on Ubuntu 24.04 LTS and is free for personal use. The [getting started guide](/getting-started) has the install command.
 
 *This is a general security overview and does not replace a threat model for your own environment.*

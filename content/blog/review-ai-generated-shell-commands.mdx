@@ -7,7 +7,7 @@ author: "cx-team"
 tags: ["security", "how-to", "AI", "command-line", "linux"]
 ---
 
-To review an AI-generated shell command safely, read it fully, identify every action that deletes or overwrites something, run the tool's dry-run mode where one exists, check what privileges it needs, and make sure you can undo it before you press enter. Then run it on a non-production host first. The sequence adds a few minutes per command, which is small next to the cost of repairing a server.
+To review an AI-generated shell command safely, read it fully, identify every action that deletes or overwrites something, run the tool's dry-run mode where one exists, check what privileges it needs, and make sure you can undo it before you press enter. Then run it on a non-production host first. In practice the sequence takes a few minutes per command, which is small next to the cost of repairing a server.
 
 The checklist below turns that into six steps with the exact flags to use.
 
@@ -19,9 +19,9 @@ A wrong code suggestion fails a test. A wrong shell command changes a real syste
 
 ## Step 1: Read the Whole Command Before Running Anything
 
-Read every pipe, redirect, and substitution. Look for `sudo`, `rm`, `>` (which overwrites), `|` into `sh` or `bash`, `chmod -R`, `chown -R`, and `--force` style flags. If the command is long, break it on the pipes and ask what each piece does on its own.
+Read every pipe, redirect, and substitution. Look for `sudo`, `rm`, `>` (which overwrites), `|` into `sh` or `bash`, `chmod -R`, `chown -R`, and `--force` style flags. If the command is long, break it on the pipes and work out what each piece does on its own.
 
-If you do not understand a flag, look it up in the man page before you run it. A good assistant will explain each part. Treat one that cannot as a reason to stop.
+If you do not understand a flag, look it up in the man page before you run it. If the tool cannot explain a flag, stop and read the man page.
 
 ## Step 2: Find the Destructive Verbs
 
@@ -29,7 +29,7 @@ Search the command for anything that removes or overwrites data: `rm`, `find ...
 
 Two specifics are worth knowing:
 
-- GNU `rm` refuses to remove `/` by default. Its documentation lists `--preserve-root` as the default behavior, which protects against the classic mistake and nothing else.
+- GNU `rm` refuses to remove `/` by default. The rm man page lists `--preserve-root` as the default behavior, which protects against the classic mistake and nothing else.
 - The `find` manual warns that it evaluates the command line as an expression, so "putting -delete first will make find try to delete everything below the starting points you specified." Run the same `find` with `-print` first, read the list, and only then swap in `-delete`.
 
 ## Step 3: Use Dry-Run Modes
@@ -41,7 +41,7 @@ Many tools can simulate a change. Use them before the real run.
 - **bash:** `bash -n script.sh` reads the script without executing it, which catches syntax errors but not logic errors.
 - **Ansible:** `ansible-playbook site.yml --check`, which Ansible describes as a simulation.
 
-A dry run is not a guarantee. Output on a dry run and a real run can differ when the system state changes in between, so use it to catch mistakes and not to prove safety.
+A dry run is not a guarantee. Output on a dry run and a real run can differ when the system state changes in between, so use it to catch mistakes.
 
 ## Step 4: Check the Privileges
 
@@ -77,6 +77,6 @@ When you do run it on the real system, run it once, read the output, and stop at
 
 ## What About Tools That Run Commands For You?
 
-An AI tool that executes commands needs the same review, only enforced by the tool. Look for a mandatory preview, a sandbox, an audit log, and a rollback path, and confirm each one yourself rather than taking the marketing page at its word. CX Linux describes all four on its [FAQ page](/faq), and the post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) walks through them. You can try it on an Ubuntu 24.04 machine from the [getting started guide](/getting-started); the personal tier is free.
+An AI tool that executes commands needs the same review, only enforced by the tool. Look for a mandatory preview, a sandbox, an audit log, and a rollback path, and confirm each one yourself rather than taking the marketing page at its word. CX Linux describes all four on its FAQ page. You can try it on an Ubuntu 24.04 machine from the [getting started guide](/getting-started); the personal tier is free.
 
-For a broader view of why executing agents need limits at all, read [why AI agents should not have open-ended shell access](/blog/ai-agent-shell-access-excessive-agency).
+*This post is general guidance. Test commands on a non-production system first, and keep backups before running anything destructive.*

@@ -7,15 +7,15 @@ author: "cx-team"
 tags: ["comparison", "ansible", "automation", "DevOps", "linux"]
 ---
 
-Use Ansible when a change has to land the same way on many servers and stay that way. Use an AI agent when the task is a one-off, the syntax is unfamiliar, or you do not yet know what the final configuration should be. Most teams that run Linux at any size end up with both, because the two tools answer different questions: Ansible records the state you want, and an AI agent helps you figure out and reach a state you have not written down yet.
+Use Ansible when a change has to land the same way on many servers and stay that way. Use an AI agent when the task is a one-off, the syntax is unfamiliar, or you do not yet know what the final configuration should be. Many teams end up with both, because the two tools answer different questions: Ansible records the state you want, and an AI agent helps you figure out and reach a state you have not written down yet.
 
 The rest of this post gives the criteria for choosing, with a worked example, so you can decide per task instead of picking a side.
 
 ## What Is the Difference Between Ansible and an AI Agent?
 
-Ansible is declarative. You write a playbook that describes the end state, and Ansible's own documentation defines the key property this way: "An operation is idempotent if the result of performing it once is exactly the same as the result of performing it repeatedly without any intervening actions." Run a playbook ten times and the server ends up the same. Change commands are skipped when the system already matches.
+Ansible's module-based tasks are declarative. You write a playbook that describes the end state, and Ansible's own documentation defines idempotency this way: "An operation is idempotent if the result of performing it once is exactly the same as the result of performing it repeatedly without any intervening actions." Run a playbook ten times and the server ends up the same. Module-based tasks are skipped when the system already matches. Raw `command` and `shell` tasks do not get that behavior unless you add conditions yourself.
 
-An AI agent such as CX Linux works from intent. You describe the outcome in plain English, the tool turns that into shell commands, and you review them before they run. The output is a plan for this machine, right now, not a reusable definition.
+An AI agent such as CX Linux works from intent. You describe the outcome in plain English, the tool turns that into shell commands, and you review them before they run. The output is a plan for this machine, right now, and it is not kept as a reusable definition.
 
 That distinction explains almost everything else in the comparison. A playbook is an artifact you keep. A generated command sequence is a conversation you finish.
 
@@ -25,7 +25,7 @@ Ansible wins whenever repeatability is the requirement.
 
 - **Fleets.** Applying the same hardening baseline to 40 servers is exactly what a playbook inventory is for.
 - **Audit and review.** A playbook sits in git. A teammate can read the diff, approve it, and see who changed what in six months.
-- **Drift correction.** Because tasks are idempotent, rerunning the playbook repairs a server someone edited by hand.
+- **Drift correction.** Because module-based tasks are idempotent, rerunning the playbook repairs a server someone edited by hand.
 - **Preview.** Ansible's check mode runs a playbook as "just a simulation" (`ansible-playbook foo.yml --check`), which makes it a safe dry run for configuration you already trust.
 
 The cost is up-front effort. You need to know the modules, write YAML, structure roles, and maintain an inventory. For a task you will do once, that overhead can exceed the task.
@@ -39,11 +39,11 @@ An agent wins on the work that never becomes a playbook.
 - **Single hosts.** One staging box, one VPS, one lab machine. Writing a role for it is not worth it.
 - **Learning.** Seeing the exact commands, with an explanation, teaches you what the playbook should eventually contain.
 
-The cost is that generated commands are not idempotent by default and are not stored anywhere you can diff. If you want to repeat the change on another host, you either rerun the request and review it again, or you turn the result into a playbook.
+The cost is that generated commands are typically not idempotent and are not stored anywhere you can diff. If you want to repeat the change on another host, you either rerun the request and review it again, or you turn the result into a playbook.
 
 ## How Common Are Ansible and Shell Scripts in Practice?
 
-Adoption data shows why this is not a winner-take-all choice. In the 2025 Stack Overflow Developer Survey, Bash/Shell was used by 48.7% of all respondents among programming languages, and Ansible was listed by 11.7% of all respondents among the tools they use. Shell is everywhere, so the thing most admins actually do day to day is type commands. Ansible is a much smaller, more specialized audience, usually the people responsible for fleets.
+Adoption data shows why this is not a winner-take-all choice. In the 2025 Stack Overflow Developer Survey, Bash/Shell was used by 48.7% of all respondents among programming languages, and Ansible was listed by 11.7% of all respondents among the tools they use. Shell's reach suggests that typing commands is a large part of what admins do day to day. Ansible is a much smaller, more specialized audience, usually the people responsible for fleets.
 
 Trust is the other number that matters. The same survey found that 46% of developers distrust the accuracy of AI tool output, against 33% who trust it, and 3% who highly trust it. That is a reasonable stance for anyone about to run generated commands on a server. It is also the argument for a human review step in front of any AI tool that executes things, and the reason an unreviewed agent is the wrong choice for a production fleet.
 
@@ -51,7 +51,17 @@ Trust is the other number that matters. The same survey found that 46% of develo
 
 Take a plain task: allow HTTPS through the firewall on one Ubuntu server.
 
-With Ansible, you write a task using the firewall module, add the host to an inventory, run in check mode, then apply. The first run costs you the time to write it. Every run after that is cheap, and the same playbook covers 30 servers as easily as one.
+With Ansible on Ubuntu, you write a task with the `community.general.ufw` module, add the host to an inventory, run in check mode, then apply. The task looks like this:
+
+```yaml
+- name: Allow HTTPS through ufw
+  community.general.ufw:
+    rule: allow
+    port: '443'
+    proto: tcp
+```
+
+The module documents full check mode support, so `ansible-playbook site.yml --check` predicts the change without making it. The first run costs you the time to write it. Every run after that is cheap, and the same playbook covers 30 servers as easily as one.
 
 With an agent, you type the request, read the proposed commands, approve them, and the task is finished once you approve. There is nothing left behind to rerun on server two.
 
@@ -72,6 +82,6 @@ Which tool is cheaper depends on your hourly rate and your fleet size, and no be
 
 If you manage fewer than five servers and no one has asked you for infrastructure as code, start with the agent and learn from what it proposes. If you manage a fleet, or compliance requires change records, start with Ansible and use an agent as a research assistant beside it.
 
-CX Linux is free for personal use and installs on Ubuntu 24.04 LTS with one command, which makes it a low-cost way to test the agent side of this split. The [getting started guide](/getting-started) has the install steps, and the post on [how CX Linux keeps your system safe](/blog/sandboxed-execution-safety) explains the preview and sandbox model in more detail. If you are comparing it with other AI terminal tools first, see [CX Linux vs Warp vs Copilot CLI](/blog/cx-vs-warp-copilot-cli).
+CX Linux is free for personal use and installs on Ubuntu 24.04 LTS with one command, which makes it a low-cost way to test the agent side of this split. The [getting started guide](/getting-started) has the install steps.
 
 *This post describes tools and does not replace the official Ansible documentation or your own change-management policy.*
