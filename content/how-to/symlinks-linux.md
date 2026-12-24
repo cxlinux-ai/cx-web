@@ -64,11 +64,11 @@ ln -sfn /opt/app/releases/2026-12-24 /opt/app/current
 For deploys where nothing may ever see a missing link, create a new link and rename it over the old one, which is a single atomic step:
 
 ```bash
-ln -s /opt/app/releases/2026-12-24 /opt/app/current.new
-mv -T /opt/app/current.new /opt/app/current
+ln -sT /opt/app/releases/2026-12-24 /opt/app/current.new &&
+  mv -T /opt/app/current.new /opt/app/current
 ```
 
-`-T` stops `mv` from moving the new link into the directory that `current` points to.
+`-T` on both commands stops them following an existing link into a directory: if a failed deploy left `current.new` behind, `ln` refuses and `&&` stops the switch, so remove the leftover with `rm /opt/app/current.new` and run it again. `-T` also stops `mv` from moving the new link into the directory that `current` points to.
 
 ## Hard links vs symbolic links
 

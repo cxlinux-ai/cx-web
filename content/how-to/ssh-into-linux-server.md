@@ -98,6 +98,12 @@ If ssh later says **REMOTE HOST IDENTIFICATION HAS CHANGED**, the key no longer 
 ssh-keygen -R 203.0.113.10
 ```
 
+For a server on a custom port, the saved entry includes the port:
+
+```bash
+ssh-keygen -R '[203.0.113.10]:2222'
+```
+
 ## Debug a failing connection
 
 `-v` prints each step: which config is read, which keys are offered and where it stops. Use `-vvv` for more detail.

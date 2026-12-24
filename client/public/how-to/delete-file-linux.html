@@ -61,10 +61,10 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <article>
 <h1>How to Delete a File in Linux</h1>
 <p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
-<p>Delete a file with <code>rm</code>, or add <code>-i</code> to be asked before it goes:</p>
-<pre class="code" data-lang="bash"><code>rm report.tmp
-rm -i report.tmp</code></pre>
-<p><code>rm</code> deletes immediately. Nothing goes to a trash folder, so there's no undo.</p>
+<p>Check the file first, then delete it with <code>rm</code>. Adding <code>-i</code> makes <code>rm</code> ask before it deletes:</p>
+<pre class="code" data-lang="bash"><code>ls -l report.tmp</code></pre>
+<pre class="code" data-lang="bash"><code>rm -i report.tmp</code></pre>
+<p>Without <code>-i</code>, <code>rm report.tmp</code> deletes immediately. Nothing goes to a trash folder, so there's no undo.</p>
 <aside class="cx" aria-label="CX Terminal">
 <p class="cx-kicker">Prefer plain English?</p>
 <p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;delete report.tmp&rdquo; start from a sentence instead of a man page.</p>
@@ -89,6 +89,8 @@ rm -i report.tmp</code></pre>
 <pre class="code" data-lang="bash"><code>find /var/tmp/myapp -type f -name '*.tmp' -mtime +7 -delete</code></pre>
 <p><code>-mtime +7</code> means last modified more than seven days ago. Keep <code>-delete</code> at the end: <code>find</code> reads its arguments in order, so <code>-delete</code> placed before <code>-name</code> deletes every file it visits. <code>find</code> also avoids the &quot;Argument list too long&quot; error you get from <code>rm</code> with very large wildcards. More patterns are in <a href="/how-to/find-files-linux">find files</a>.</p>
 <h2 id="securely-erasing-a-file">Securely erasing a file</h2>
+<p>Confirm it is the right file before overwriting it:</p>
+<pre class="code" data-lang="bash"><code>ls -l secret.txt</code></pre>
 <pre class="code" data-lang="bash"><code>shred -u secret.txt</code></pre>
 <p><code>shred</code> overwrites the file before deleting it, but it can't guarantee the old data is gone on SSDs (they write to new blocks), on copy-on-write filesystems such as Btrfs, or where snapshots and backups hold copies. For sensitive data, full-disk encryption is the reliable protection.</p>
 <h2 id="common-errors">Common errors</h2>

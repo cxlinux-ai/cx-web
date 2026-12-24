@@ -52,16 +52,16 @@ With `-T`, `mv` refuses if `new-project` is a directory that isn't empty.
 To change every `.jpeg` to `.jpg`, print the commands first by putting `echo` in front of `mv`:
 
 ```bash
-for f in *.jpeg; do echo mv -n -- "$f" "${f%.jpeg}.jpg"; done
+for f in *.jpeg; do echo mv -nT -- "$f" "${f%.jpeg}.jpg"; done
 ```
 
 Read the output. When every line is right, run it without `echo`:
 
 ```bash
-for f in *.jpeg; do mv -n -- "$f" "${f%.jpeg}.jpg"; done
+for f in *.jpeg; do mv -nT -- "$f" "${f%.jpeg}.jpg"; done
 ```
 
-`${f%.jpeg}` is the name with `.jpeg` removed from the end. The quotes keep names with spaces intact, and `-n` stops two files from landing on the same name. See [bash scripting](/how-to/bash-scripting-linux) for more loops.
+`${f%.jpeg}` is the name with `.jpeg` removed from the end. The quotes keep names with spaces intact, `-n` stops two files from landing on the same name, and `-T` stops a file being moved into a directory that happens to have the new name. See [bash scripting](/how-to/bash-scripting-linux) for more loops.
 
 ## Batch rename with the rename command
 

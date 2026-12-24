@@ -74,11 +74,13 @@ sudo tail -F /var/log/nginx/access.log
 
 `tail -f` follows the open file. `tail -F` follows the file name and reopens it, so it keeps working after log rotation replaces the file. Press `Ctrl+C` to stop.
 
-Combine them to show a range, here lines 50 to 60:
+To show a range of lines, here lines 50 to 60, use `sed`:
 
 ```bash
-head -n 60 file | tail -n 11
+sed -n '50,60p' file
 ```
+
+It prints only lines that exist in that range, so a 55-line file gives lines 50 to 55.
 
 ## Compressed and rotated logs
 

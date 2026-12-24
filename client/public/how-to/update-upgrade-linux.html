@@ -90,9 +90,10 @@ dpkg -l 'linux-image-*' | grep ^ii
 sudo snap refresh</code></pre>
 <h2 id="upgrade-to-a-new-ubuntu-release">Upgrade to a new Ubuntu release</h2>
 <p>Ubuntu upgrades one release at a time. By default, an LTS release such as 24.04 is offered only the next LTS, and only once that release's first point release (for example 26.04.1) is out.</p>
-<p>Back up first (see <a href="/how-to/linux-backups">Linux backups</a>), then bring the current release fully up to date and reboot:</p>
+<p>Back up first (see <a href="/how-to/linux-backups">Linux backups</a>), then bring the current release fully up to date and reboot. Preview first and read the removals:</p>
 <pre class="code" data-lang="bash"><code>sudo apt update
-sudo apt full-upgrade
+apt-get -s dist-upgrade</code></pre>
+<pre class="code" data-lang="bash"><code>sudo apt full-upgrade
 sudo reboot</code></pre>
 <p>Check which release you're on and whether an upgrade is offered:</p>
 <pre class="code" data-lang="bash"><code>cat /etc/os-release
@@ -106,15 +107,19 @@ do-release-upgrade -c</code></pre>
 <h2 id="upgrade-to-a-new-debian-release">Upgrade to a new Debian release</h2>
 <p>Debian has no upgrade tool; you point APT at the new release's codename. For Debian 12 (bookworm) to Debian 13 (trixie), follow the official Debian release notes for your architecture, because they list the known issues. The outline:</p>
 <pre class="code" data-lang="bash"><code>sudo apt update
-sudo apt full-upgrade
+apt-get -s dist-upgrade</code></pre>
+<p>If the preview looks right, finish the current release and save a copy of the APT configuration:</p>
+<pre class="code" data-lang="bash"><code>sudo apt full-upgrade
 sudo cp -a /etc/apt /root/apt-backup-bookworm
 grep -rn bookworm /etc/apt/sources.list /etc/apt/sources.list.d/</code></pre>
 <p>The <code>grep</code> shows every repository line you need to change. Replace <code>bookworm</code> with <code>trixie</code> in each file it lists, for example:</p>
 <pre class="code" data-lang="bash"><code>sudo sed -i 's/bookworm/trixie/g' /etc/apt/sources.list</code></pre>
-<p>Check third-party repositories separately: change them only if the vendor publishes a trixie repository. Then upgrade in two steps:</p>
+<p>Check third-party repositories separately: change them only if the vendor publishes a trixie repository. Then upgrade in two steps. First the minimal upgrade:</p>
 <pre class="code" data-lang="bash"><code>sudo apt update
-sudo apt upgrade --without-new-pkgs
-sudo apt full-upgrade
+sudo apt upgrade --without-new-pkgs</code></pre>
+<p>Then preview the full upgrade against the new release and read every package it would remove:</p>
+<pre class="code" data-lang="bash"><code>apt-get -s dist-upgrade</code></pre>
+<pre class="code" data-lang="bash"><code>sudo apt full-upgrade
 sudo reboot</code></pre>
 <p>Skipping a release (11 straight to 13) isn't supported; upgrade one release at a time.</p>
 <h2 id="common-errors">Common errors</h2>

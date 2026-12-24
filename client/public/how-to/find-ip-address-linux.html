@@ -90,7 +90,7 @@ ip -6 address show</code></pre>
 curl https://api.ipify.org</code></pre>
 <p>On a cloud VPS the public IPv4 is often not on any interface at all, because the provider translates it to the private address; its control panel shows the mapping.</p>
 <h2 id="ipv6-addresses">IPv6 addresses</h2>
-<p>In <code>ip -6 address show</code>, an address marked <code>scope global</code> is reachable from the internet (subject to the firewall). The <code>fe80::</code> address marked <code>scope link</code> exists on every IPv6 interface and is only used on the local network segment. <code>curl -6 ifconfig.me</code> shows the public IPv6 address, if the server has one.</p>
+<p>In <code>ip -6 address show</code>, an address marked <code>scope global</code> is not necessarily reachable from the internet: unique-local addresses (<code>fd00::/8</code>) also show <code>scope global</code>. It is public only if it is a publicly routed address and routing and the firewall allow the traffic. The <code>fe80::</code> address marked <code>scope link</code> exists on every IPv6 interface and is only used on the local network segment. <code>curl -6 ifconfig.me</code> shows the public IPv6 address, if the server has one.</p>
 <h2 id="which-dns-servers-am-i-using">Which DNS servers am I using?</h2>
 <p>On Ubuntu, <code>systemd-resolved</code> handles DNS, so <code>/etc/resolv.conf</code> points to the local stub <code>127.0.0.53</code>. Ask <code>resolvectl</code> for the real upstream servers:</p>
 <pre class="code" data-lang="bash"><code>resolvectl status</code></pre>

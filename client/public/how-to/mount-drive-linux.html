@@ -72,21 +72,21 @@ df -h /data</code></pre>
 <p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
 </aside>
 <h2 id="identify-the-right-disk">Identify the right disk</h2>
-<pre class="code" data-lang="bash"><code>lsblk -f
+<pre class="code" data-lang="bash"><code>lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,UUID,MOUNTPOINTS
 sudo blkid</code></pre>
-<p><code>lsblk -f</code> shows every disk and partition with its filesystem type, label, UUID and current mount point. Pick the new disk by its size and by the fact that nothing is mounted from it. Names like <code>/dev/sdb</code>, <code>/dev/vdb</code> or <code>/dev/nvme1n1</code> depend on the hardware and can change between boots, which is why the permanent setup below uses the UUID.</p>
-<p>If the <code>FSTYPE</code> column is empty for the new disk and it has no partitions, it's blank and needs a filesystem before you can mount it.</p>
+<p>This lists every disk and partition with its size, model, serial number, filesystem type, label, UUID and current mount point. Pick the new disk by its size and serial number and by the fact that nothing is mounted from it. Names like <code>/dev/sdb</code>, <code>/dev/vdb</code> or <code>/dev/nvme1n1</code> depend on the hardware and can change between boots, which is why the permanent setup below uses the UUID.</p>
+<p>An empty <code>FSTYPE</code> means no filesystem was recognised, not that the disk is empty: a disk can hold raw data that <code>lsblk</code> can't identify. Before formatting, confirm from where the disk came from (a volume you just created in your provider's console, a new drive you just installed) that it holds nothing you need.</p>
 <h2 id="format-a-new-empty-disk">Format a new, empty disk</h2>
-<p>Formatting erases everything on the target. Only do this to a disk that <code>lsblk -f</code> showed as blank, and double-check the device name; formatting the wrong one destroys its data.</p>
+<p>Formatting erases everything on the target. Only do this to a disk you have confirmed is new and holds nothing you need, and double-check the device name; formatting the wrong one destroys its data.</p>
 <pre class="code" data-lang="bash"><code>sudo mkfs.ext4 -L data /dev/sdb</code></pre>
-<p>This puts an ext4 filesystem on the whole disk with the label <code>data</code>. If <code>mkfs</code> warns that the device already contains a filesystem or partition table, answer <strong>no</strong> and recheck: the disk isn't empty.</p>
+<p>This puts an ext4 filesystem on the whole disk with the label <code>data</code>. If <code>mkfs</code> warns that the device already contains a filesystem or partition table, answer <strong>no</strong> and recheck: the disk isn't empty. No warning does not prove the disk is empty, because <code>mkfs</code> doesn't recognise every kind of existing data.</p>
 <p>Then mount it. For a whole-disk filesystem use <code>/dev/sdb</code>, for a partition <code>/dev/sdb1</code>:</p>
 <pre class="code" data-lang="bash"><code>sudo mount /dev/sdb /data
 sudo chown &quot;$USER&quot;: /data</code></pre>
 <p>The <code>chown</code> lets your user write to the new filesystem, which is owned by root when created.</p>
 <h2 id="mount-it-at-every-boot-with-etc-fstab">Mount it at every boot with /etc/fstab</h2>
-<p>First get the filesystem's UUID:</p>
-<pre class="code" data-lang="bash"><code>sudo blkid -s UUID -o value /dev/sdb</code></pre>
+<p>First get the filesystem's UUID. Query the same device you mounted: <code>/dev/sdb1</code> for a partition, <code>/dev/sdb</code> for a whole-disk filesystem:</p>
+<pre class="code" data-lang="bash"><code>sudo blkid -s UUID -o value /dev/sdb1</code></pre>
 <p>Then add one line to <code>/etc/fstab</code>, using that UUID:</p>
 <pre class="code" data-lang="text"><code>UUID=0a1b2c3d-1111-2222-3333-444455556666  /data  ext4  defaults,nofail  0  2</code></pre>
 <div class="table"><table><thead><tr><th scope="col">Field</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>UUID=...</code></td><td>Which filesystem, independent of the device name</td></tr><tr><td><code>/data</code></td><td>Mount point</td></tr><tr><td><code>ext4</code></td><td>Filesystem type</td></tr><tr><td><code>defaults,nofail</code></td><td>Normal options; <code>nofail</code> lets the server boot even if the disk is missing</td></tr><tr><td><code>0</code></td><td>Not used by <code>dump</code>; leave it 0</td></tr><tr><td><code>2</code></td><td>Check this filesystem at boot after the root filesystem</td></tr></tbody></table></div>

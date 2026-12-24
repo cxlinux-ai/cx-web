@@ -70,7 +70,7 @@ On a cloud VPS the public IPv4 is often not on any interface at all, because the
 
 ## IPv6 addresses
 
-In `ip -6 address show`, an address marked `scope global` is reachable from the internet (subject to the firewall). The `fe80::` address marked `scope link` exists on every IPv6 interface and is only used on the local network segment. `curl -6 ifconfig.me` shows the public IPv6 address, if the server has one.
+In `ip -6 address show`, an address marked `scope global` is not necessarily reachable from the internet: unique-local addresses (`fd00::/8`) also show `scope global`. It is public only if it is a publicly routed address and routing and the firewall allow the traffic. The `fe80::` address marked `scope link` exists on every IPv6 interface and is only used on the local network segment. `curl -6 ifconfig.me` shows the public IPv6 address, if the server has one.
 
 ## Which DNS servers am I using?
 

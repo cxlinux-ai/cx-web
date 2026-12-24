@@ -61,10 +61,13 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <article>
 <h1>How to Remove a Directory in Linux</h1>
 <p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
-<p>Remove an empty directory with <code>rmdir</code>, or a directory and everything inside it with <code>rm -r</code>:</p>
-<pre class="code" data-lang="bash"><code>rmdir old-logs
-rm -r old-logs</code></pre>
-<p>There is no trash or undo on the command line. Check the path with <code>ls old-logs</code> before you run <code>rm -r</code>.</p>
+<p>Look inside the directory first, including hidden files:</p>
+<pre class="code" data-lang="bash"><code>ls -A old-logs</code></pre>
+<p>If it lists nothing, remove it with <code>rmdir</code>, which refuses to delete a directory that still has contents:</p>
+<pre class="code" data-lang="bash"><code>rmdir old-logs</code></pre>
+<p>If it lists files you also want gone, remove the directory and everything in it with <code>rm -r</code>:</p>
+<pre class="code" data-lang="bash"><code>rm -r old-logs</code></pre>
+<p>There is no trash or undo on the command line.</p>
 <aside class="cx" aria-label="CX Terminal">
 <p class="cx-kicker">Prefer plain English?</p>
 <p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;delete the old-logs folder&rdquo; start from a sentence instead of a man page.</p>
@@ -90,7 +93,11 @@ ls -la /var/log/myapp/old-logs</code></pre>
 <pre class="code" data-lang="bash"><code>find old-logs -mindepth 1</code></pre>
 <p>Then delete it:</p>
 <pre class="code" data-lang="bash"><code>find old-logs -mindepth 1 -delete</code></pre>
-<p><code>-mindepth 1</code> keeps <code>old-logs</code> itself. To find and remove every empty directory under a path, preview with <code>find /srv/data -type d -empty</code> and only then add <code>-delete</code>.</p>
+<p><code>-mindepth 1</code> keeps <code>old-logs</code> itself.</p>
+<p>To remove empty directories under a path, preview them with <code>-mindepth 1</code> so the starting directory is never included:</p>
+<pre class="code" data-lang="bash"><code>find /srv/data -mindepth 1 -type d -empty</code></pre>
+<pre class="code" data-lang="bash"><code>find /srv/data -mindepth 1 -type d -empty -delete</code></pre>
+<p><code>-delete</code> works from the deepest level up, so a parent that becomes empty once its empty children are gone is removed too. Expect it to remove more than the preview listed.</p>
 <h2 id="common-errors">Common errors</h2>
 <p><strong>&quot;rmdir: failed to remove 'old-logs': Directory not empty&quot;.</strong> It still has files, possibly hidden ones (<code>ls -A old-logs</code>). Use <code>rm -r old-logs</code> if you mean to delete them.</p>
 <p><strong>&quot;rm: cannot remove 'old-logs': Permission denied&quot;.</strong> Deleting needs write permission on the parent directory, not just on the folder. Use <code>sudo</code> for system paths, or check ownership with <code>ls -ld</code>.</p>

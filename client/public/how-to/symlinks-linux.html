@@ -85,9 +85,9 @@ ln -s releases/2026-12-23 current</code></pre>
 <pre class="code" data-lang="bash"><code>ln -sfn /opt/app/releases/2026-12-24 /opt/app/current</code></pre>
 <p><code>-n</code> matters for links to directories. Without it, <code>ln</code> follows <code>current</code> into the old release directory and creates the new link inside it, leaving <code>current</code> unchanged.</p>
 <p>For deploys where nothing may ever see a missing link, create a new link and rename it over the old one, which is a single atomic step:</p>
-<pre class="code" data-lang="bash"><code>ln -s /opt/app/releases/2026-12-24 /opt/app/current.new
-mv -T /opt/app/current.new /opt/app/current</code></pre>
-<p><code>-T</code> stops <code>mv</code> from moving the new link into the directory that <code>current</code> points to.</p>
+<pre class="code" data-lang="bash"><code>ln -sT /opt/app/releases/2026-12-24 /opt/app/current.new &amp;&amp;
+  mv -T /opt/app/current.new /opt/app/current</code></pre>
+<p><code>-T</code> on both commands stops them following an existing link into a directory: if a failed deploy left <code>current.new</code> behind, <code>ln</code> refuses and <code>&amp;&amp;</code> stops the switch, so remove the leftover with <code>rm /opt/app/current.new</code> and run it again. <code>-T</code> also stops <code>mv</code> from moving the new link into the directory that <code>current</code> points to.</p>
 <h2 id="hard-links-vs-symbolic-links">Hard links vs symbolic links</h2>
 <div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Symbolic link</th><th scope="col">Hard link</th></tr></thead><tbody><tr><td>Created with</td><td><code>ln -s target link</code></td><td><code>ln target link</code></td></tr><tr><td>Points to</td><td>A path</td><td>The same file data (inode)</td></tr><tr><td>Works for directories</td><td>Yes</td><td>No</td></tr><tr><td>Crosses filesystems</td><td>Yes</td><td>No</td></tr><tr><td>If the target is deleted</td><td>The link breaks</td><td>The data stays until the last link is removed</td></tr><tr><td><code>ls -l</code> shows</td><td><code>link -&gt; target</code></td><td>A normal file with a link count above 1</td></tr></tbody></table></div>
 <h2 id="find-and-remove-broken-links">Find and remove broken links</h2>

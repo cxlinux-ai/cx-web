@@ -75,16 +75,16 @@ sudo ss -ltnp 'sport = :443'</code></pre>
 tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*     users:((&quot;sshd&quot;,pid=812,fd=3))</code></pre>
 <div class="table"><table><thead><tr><th scope="col">Column</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>Netid</code></td><td>Protocol: <code>tcp</code> or <code>udp</code></td></tr><tr><td><code>State</code></td><td><code>LISTEN</code> for TCP servers; UDP sockets show <code>UNCONN</code></td></tr><tr><td><code>Recv-Q</code> / <code>Send-Q</code></td><td>Queue sizes; for listening sockets, the backlog</td></tr><tr><td><code>Local Address:Port</code></td><td>The address and port the program is bound to</td></tr><tr><td><code>Peer Address:Port</code></td><td>The remote side; <code>*</code> for a listening socket</td></tr><tr><td><code>Process</code></td><td>Program name, PID and file descriptor (needs <code>sudo</code>)</td></tr></tbody></table></div>
 <h2 id="check-one-port">Check one port</h2>
-<p>The filter in the opening example shows only sockets whose local port is 443. Grepping works too:</p>
-<pre class="code" data-lang="bash"><code>sudo ss -tulpn | grep ':443'
+<p>The filter in the opening example shows only sockets whose local port is exactly 443 (a plain <code>grep ':443'</code> would also match port 4430). <code>lsof</code> can filter the same way:</p>
+<pre class="code" data-lang="bash"><code>sudo ss -tulpn 'sport = :443'
 sudo lsof -iTCP:443 -sTCP:LISTEN -P -n
 sudo lsof -iTCP -sTCP:LISTEN -P -n</code></pre>
 <p><code>lsof</code> shows the command, PID and user for each listening socket; <code>-P</code> and <code>-n</code> skip port-name and DNS lookups. If it's missing, install it with <code>sudo apt install lsof</code>.</p>
 <p><code>netstat -tulpn</code> gives similar output but is legacy. It's in the <code>net-tools</code> package, which current Ubuntu and Debian don't install by default; use <code>ss</code> instead.</p>
 <h2 id="127-0-0-1-0-0-0-0-and">127.0.0.1, 0.0.0.0 and ::</h2>
 <p>The local address tells you <strong>who</strong> can reach the port:</p>
-<div class="table"><table><thead><tr><th scope="col">Local address</th><th scope="col">Reachable from</th></tr></thead><tbody><tr><td><code>127.0.0.1:5432</code></td><td>This machine only</td></tr><tr><td><code>0.0.0.0:22</code></td><td>Every IPv4 address on the server</td></tr><tr><td><code>[::]:22</code></td><td>Every IPv6 address, and usually IPv4 too</td></tr><tr><td><code>*:80</code></td><td>All addresses</td></tr><tr><td><code>10.0.0.5:6379</code></td><td>Only the network that address belongs to</td></tr></tbody></table></div>
-<p>A database showing <code>127.0.0.1</code> is not exposed to the internet, whatever the firewall says. On Ubuntu you'll also see <code>127.0.0.53:53</code>: that is the local DNS stub of <code>systemd-resolved</code>, not a public DNS server.</p>
+<div class="table"><table><thead><tr><th scope="col">Local address</th><th scope="col">Reachable from</th></tr></thead><tbody><tr><td><code>127.0.0.1:5432</code></td><td>This machine only</td></tr><tr><td><code>0.0.0.0:22</code></td><td>Every IPv4 address on the server</td></tr><tr><td><code>[::]:22</code></td><td>Every IPv6 address, and usually IPv4 too</td></tr><tr><td><code>*:80</code></td><td>All addresses</td></tr><tr><td><code>10.0.0.5:6379</code></td><td>Connections to that one local address, subject to routing and firewall rules</td></tr></tbody></table></div>
+<p>Binding to one address does not limit which networks can connect to it; only firewall rules restrict the source. A database showing <code>127.0.0.1</code> is not exposed to the internet, whatever the firewall says. On Ubuntu you'll also see <code>127.0.0.53:53</code>: that is the local DNS stub of <code>systemd-resolved</code>, not a public DNS server.</p>
 <h2 id="test-a-port-from-another-machine">Test a port from another machine</h2>
 <p>A socket listening on the server doesn't prove it's reachable: a firewall can still drop the traffic. Test from <strong>another</strong> computer:</p>
 <pre class="code" data-lang="bash"><code>nc -zv 203.0.113.10 443</code></pre>

@@ -9,14 +9,25 @@ related: "delete-file-linux, find-files-linux, linux-backups, linux-commands-che
 updated: 2026-12-23
 ---
 
-Remove an empty directory with `rmdir`, or a directory and everything inside it with `rm -r`:
+Look inside the directory first, including hidden files:
+
+```bash
+ls -A old-logs
+```
+
+If it lists nothing, remove it with `rmdir`, which refuses to delete a directory that still has contents:
 
 ```bash
 rmdir old-logs
+```
+
+If it lists files you also want gone, remove the directory and everything in it with `rm -r`:
+
+```bash
 rm -r old-logs
 ```
 
-There is no trash or undo on the command line. Check the path with `ls old-logs` before you run `rm -r`.
+There is no trash or undo on the command line.
 
 <!-- cx -->
 
@@ -78,7 +89,19 @@ Then delete it:
 find old-logs -mindepth 1 -delete
 ```
 
-`-mindepth 1` keeps `old-logs` itself. To find and remove every empty directory under a path, preview with `find /srv/data -type d -empty` and only then add `-delete`.
+`-mindepth 1` keeps `old-logs` itself.
+
+To remove empty directories under a path, preview them with `-mindepth 1` so the starting directory is never included:
+
+```bash
+find /srv/data -mindepth 1 -type d -empty
+```
+
+```bash
+find /srv/data -mindepth 1 -type d -empty -delete
+```
+
+`-delete` works from the deepest level up, so a parent that becomes empty once its empty children are gone is removed too. Expect it to remove more than the preview listed.
 
 ## Common errors
 

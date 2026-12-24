@@ -35,19 +35,27 @@ Both use the same package database and repositories. `apt` is the newer command 
 
 ## Install, remove and clean up
 
-Preview every change with `-s` first, then run it for real:
+Preview each change with `-s` immediately before you run it. First the removal:
 
 ```bash
-apt-get -s remove nginx
 apt-get -s purge nginx
+```
+
+```bash
+sudo apt purge nginx
+```
+
+Then preview what `autoremove` would take now that `nginx` is gone, and run it only if the list looks right:
+
+```bash
 apt-get -s autoremove
 ```
 
 ```bash
-sudo apt remove nginx
-sudo apt purge nginx
 sudo apt autoremove
 ```
+
+Use `remove` instead of `purge` to keep the package's configuration files.
 
 | Command | What it does |
 |---|---|
@@ -64,7 +72,7 @@ apt-mark showmanual
 sudo apt-mark manual python3-venv
 ```
 
-Neither `remove` nor `purge` touches data in your home directory or databases under `/var/lib`.
+Neither command touches your home directory. What happens to data under `/var/lib` depends on the package: some purge scripts ask whether to delete databases (MariaDB does). Back up application data first and read every prompt before you answer.
 
 ## Search and inspect packages
 

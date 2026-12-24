@@ -29,7 +29,7 @@ Work down this list and stop at the first option that has the program in the ver
 | APT, distribution repositories | With your normal system updates | The program is packaged (most server software is) |
 | APT, vendor repository | With your normal system updates | You need the vendor's newer version (Docker, PostgreSQL, Node.js) |
 | `.deb` file | Manual, unless it adds a repository | The vendor ships only a download |
-| Snap or Flatpak | Automatic, sandboxed | Desktop apps, or snaps the vendor maintains |
+| Snap or Flatpak | Snap automatic; Flatpak via `flatpak update` | Desktop apps, or snaps the vendor maintains |
 | AppImage | Manual | A single portable desktop app |
 | Build from source | Manual | Nothing else exists |
 
@@ -79,7 +79,7 @@ sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flat
 flatpak install flathub org.gimp.GIMP
 ```
 
-Both run apps in a sandbox and update them automatically. Check the publisher on the store page: a verified publisher is the vendor itself.
+Both run apps in a sandbox. Snaps update automatically; Flatpak apps stay at their installed version until you run `flatpak update` or a desktop software updater applies updates. Check the publisher on the store page: a verified publisher is the vendor itself.
 
 ## AppImage
 

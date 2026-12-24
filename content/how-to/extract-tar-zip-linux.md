@@ -43,11 +43,10 @@ tar -tzf backup.tar.gz | head -n 20
 unzip -l site.zip
 ```
 
-If the paths are what you expect, extract into a fresh directory so nothing gets overwritten:
+If the paths are what you expect, extract into a new directory so nothing gets overwritten. Without `-p`, `mkdir` fails if `restore` already exists, and `&&` then stops `tar` from running:
 
 ```bash
-mkdir -p restore
-tar -xzf backup.tar.gz -C restore
+mkdir restore && tar -xzf backup.tar.gz -C restore
 ```
 
 The `-C` target must already exist. To extract one file, name its path exactly as the listing shows it: `tar -xzf backup.tar.gz mydir/config.yml`. Add `-k` (`--keep-old-files`) to make tar refuse to replace existing files.

@@ -80,10 +80,10 @@ mv -i notes.txt notes-2026.txt</code></pre>
 <p>With <code>-T</code>, <code>mv</code> refuses if <code>new-project</code> is a directory that isn't empty.</p>
 <h2 id="batch-rename-with-a-bash-loop">Batch rename with a bash loop</h2>
 <p>To change every <code>.jpeg</code> to <code>.jpg</code>, print the commands first by putting <code>echo</code> in front of <code>mv</code>:</p>
-<pre class="code" data-lang="bash"><code>for f in *.jpeg; do echo mv -n -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;; done</code></pre>
+<pre class="code" data-lang="bash"><code>for f in *.jpeg; do echo mv -nT -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;; done</code></pre>
 <p>Read the output. When every line is right, run it without <code>echo</code>:</p>
-<pre class="code" data-lang="bash"><code>for f in *.jpeg; do mv -n -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;; done</code></pre>
-<p><code>${f%.jpeg}</code> is the name with <code>.jpeg</code> removed from the end. The quotes keep names with spaces intact, and <code>-n</code> stops two files from landing on the same name. See <a href="/how-to/bash-scripting-linux">bash scripting</a> for more loops.</p>
+<pre class="code" data-lang="bash"><code>for f in *.jpeg; do mv -nT -- &quot;$f&quot; &quot;${f%.jpeg}.jpg&quot;; done</code></pre>
+<p><code>${f%.jpeg}</code> is the name with <code>.jpeg</code> removed from the end. The quotes keep names with spaces intact, <code>-n</code> stops two files from landing on the same name, and <code>-T</code> stops a file being moved into a directory that happens to have the new name. See <a href="/how-to/bash-scripting-linux">bash scripting</a> for more loops.</p>
 <h2 id="batch-rename-with-the-rename-command">Batch rename with the rename command</h2>
 <p>The Perl <code>rename</code> utility applies a substitution to every file name. Install it on Ubuntu or Debian:</p>
 <pre class="code" data-lang="bash"><code>sudo apt install rename</code></pre>

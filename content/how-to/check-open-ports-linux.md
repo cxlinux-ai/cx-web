@@ -38,10 +38,10 @@ tcp   LISTEN 0      4096         0.0.0.0:22        0.0.0.0:*     users:(("sshd",
 
 ## Check one port
 
-The filter in the opening example shows only sockets whose local port is 443. Grepping works too:
+The filter in the opening example shows only sockets whose local port is exactly 443 (a plain `grep ':443'` would also match port 4430). `lsof` can filter the same way:
 
 ```bash
-sudo ss -tulpn | grep ':443'
+sudo ss -tulpn 'sport = :443'
 sudo lsof -iTCP:443 -sTCP:LISTEN -P -n
 sudo lsof -iTCP -sTCP:LISTEN -P -n
 ```
@@ -60,9 +60,9 @@ The local address tells you **who** can reach the port:
 | `0.0.0.0:22` | Every IPv4 address on the server |
 | `[::]:22` | Every IPv6 address, and usually IPv4 too |
 | `*:80` | All addresses |
-| `10.0.0.5:6379` | Only the network that address belongs to |
+| `10.0.0.5:6379` | Connections to that one local address, subject to routing and firewall rules |
 
-A database showing `127.0.0.1` is not exposed to the internet, whatever the firewall says. On Ubuntu you'll also see `127.0.0.53:53`: that is the local DNS stub of `systemd-resolved`, not a public DNS server.
+Binding to one address does not limit which networks can connect to it; only firewall rules restrict the source. A database showing `127.0.0.1` is not exposed to the internet, whatever the firewall says. On Ubuntu you'll also see `127.0.0.53:53`: that is the local DNS stub of `systemd-resolved`, not a public DNS server.
 
 ## Test a port from another machine
 

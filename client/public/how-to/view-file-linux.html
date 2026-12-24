@@ -88,8 +88,9 @@ tail -n 100 /var/log/dpkg.log
 sudo tail -f /var/log/nginx/error.log
 sudo tail -F /var/log/nginx/access.log</code></pre>
 <p><code>tail -f</code> follows the open file. <code>tail -F</code> follows the file name and reopens it, so it keeps working after log rotation replaces the file. Press <code>Ctrl+C</code> to stop.</p>
-<p>Combine them to show a range, here lines 50 to 60:</p>
-<pre class="code" data-lang="bash"><code>head -n 60 file | tail -n 11</code></pre>
+<p>To show a range of lines, here lines 50 to 60, use <code>sed</code>:</p>
+<pre class="code" data-lang="bash"><code>sed -n '50,60p' file</code></pre>
+<p>It prints only lines that exist in that range, so a 55-line file gives lines 50 to 55.</p>
 <h2 id="compressed-and-rotated-logs">Compressed and rotated logs</h2>
 <p>Older logs are rotated and gzipped, for example <code>/var/log/syslog.2.gz</code> on Ubuntu or <code>/var/log/dpkg.log.2.gz</code> on both systems. Read them without unpacking:</p>
 <div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>zcat file.gz</code></td><td>Print the decompressed contents</td></tr><tr><td><code>zless file.gz</code></td><td>Page through it like <code>less</code></td></tr><tr><td><code>zgrep &quot;error&quot; file.gz</code></td><td>Search inside it like <code>grep</code></td></tr></tbody></table></div>

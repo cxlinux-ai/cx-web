@@ -23,23 +23,23 @@ df -h /data
 ## Identify the right disk
 
 ```bash
-lsblk -f
+lsblk -o NAME,SIZE,MODEL,SERIAL,FSTYPE,LABEL,UUID,MOUNTPOINTS
 sudo blkid
 ```
 
-`lsblk -f` shows every disk and partition with its filesystem type, label, UUID and current mount point. Pick the new disk by its size and by the fact that nothing is mounted from it. Names like `/dev/sdb`, `/dev/vdb` or `/dev/nvme1n1` depend on the hardware and can change between boots, which is why the permanent setup below uses the UUID.
+This lists every disk and partition with its size, model, serial number, filesystem type, label, UUID and current mount point. Pick the new disk by its size and serial number and by the fact that nothing is mounted from it. Names like `/dev/sdb`, `/dev/vdb` or `/dev/nvme1n1` depend on the hardware and can change between boots, which is why the permanent setup below uses the UUID.
 
-If the `FSTYPE` column is empty for the new disk and it has no partitions, it's blank and needs a filesystem before you can mount it.
+An empty `FSTYPE` means no filesystem was recognised, not that the disk is empty: a disk can hold raw data that `lsblk` can't identify. Before formatting, confirm from where the disk came from (a volume you just created in your provider's console, a new drive you just installed) that it holds nothing you need.
 
 ## Format a new, empty disk
 
-Formatting erases everything on the target. Only do this to a disk that `lsblk -f` showed as blank, and double-check the device name; formatting the wrong one destroys its data.
+Formatting erases everything on the target. Only do this to a disk you have confirmed is new and holds nothing you need, and double-check the device name; formatting the wrong one destroys its data.
 
 ```bash
 sudo mkfs.ext4 -L data /dev/sdb
 ```
 
-This puts an ext4 filesystem on the whole disk with the label `data`. If `mkfs` warns that the device already contains a filesystem or partition table, answer **no** and recheck: the disk isn't empty.
+This puts an ext4 filesystem on the whole disk with the label `data`. If `mkfs` warns that the device already contains a filesystem or partition table, answer **no** and recheck: the disk isn't empty. No warning does not prove the disk is empty, because `mkfs` doesn't recognise every kind of existing data.
 
 Then mount it. For a whole-disk filesystem use `/dev/sdb`, for a partition `/dev/sdb1`:
 
@@ -52,10 +52,10 @@ The `chown` lets your user write to the new filesystem, which is owned by root w
 
 ## Mount it at every boot with /etc/fstab
 
-First get the filesystem's UUID:
+First get the filesystem's UUID. Query the same device you mounted: `/dev/sdb1` for a partition, `/dev/sdb` for a whole-disk filesystem:
 
 ```bash
-sudo blkid -s UUID -o value /dev/sdb
+sudo blkid -s UUID -o value /dev/sdb1
 ```
 
 Then add one line to `/etc/fstab`, using that UUID:

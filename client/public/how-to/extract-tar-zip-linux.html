@@ -77,9 +77,8 @@ zip -r mydir.zip mydir/</code></pre>
 <p>Extracting overwrites existing files with the same names. List the archive first and check where its paths lead:</p>
 <pre class="code" data-lang="bash"><code>tar -tzf backup.tar.gz | head -n 20
 unzip -l site.zip</code></pre>
-<p>If the paths are what you expect, extract into a fresh directory so nothing gets overwritten:</p>
-<pre class="code" data-lang="bash"><code>mkdir -p restore
-tar -xzf backup.tar.gz -C restore</code></pre>
+<p>If the paths are what you expect, extract into a new directory so nothing gets overwritten. Without <code>-p</code>, <code>mkdir</code> fails if <code>restore</code> already exists, and <code>&amp;&amp;</code> then stops <code>tar</code> from running:</p>
+<pre class="code" data-lang="bash"><code>mkdir restore &amp;&amp; tar -xzf backup.tar.gz -C restore</code></pre>
 <p>The <code>-C</code> target must already exist. To extract one file, name its path exactly as the listing shows it: <code>tar -xzf backup.tar.gz mydir/config.yml</code>. Add <code>-k</code> (<code>--keep-old-files</code>) to make tar refuse to replace existing files.</p>
 <h2 id="zip-and-unzip">zip and unzip</h2>
 <p>Neither is always installed on minimal servers:</p>

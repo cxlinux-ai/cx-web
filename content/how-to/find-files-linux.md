@@ -39,7 +39,7 @@ The second line lists `.conf` files under `/etc` modified in the last 7 days.
 | You want | Command |
 |---|---|
 | Larger than 100 MB | `find / -type f -size +100M` |
-| Smaller than 1 KB | `find . -type f -size -1k` |
+| Smaller than 1 KB | `find . -type f -size -1024c` |
 | Modified in the last 7 days | `find . -mtime -7` |
 | Modified more than 30 days ago | `find . -mtime +30` |
 | Modified in the last 30 minutes | `find . -mmin -30` |
@@ -64,10 +64,10 @@ find /etc -name "*.conf" -mtime -7 -exec ls -l {} +
 find /etc/nginx -type f -exec grep -l "timeout" {} +
 ```
 
-To pipe names to another program, use `-print0` with `xargs -0` so names with spaces or newlines survive:
+To pipe names to another program, use `-print0` with `xargs -0` so names with spaces or newlines survive (`-r` skips the command when nothing matched):
 
 ```bash
-find . -name "*.log" -print0 | xargs -0 du -ch
+find . -name "*.log" -print0 | xargs -r -0 du -ch
 ```
 
 To delete matches, always list them first and read the list:

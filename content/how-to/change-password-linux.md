@@ -58,6 +58,11 @@ Defaults for new accounts come from `PASS_MAX_DAYS` and related settings in `/et
 
 ```bash
 sudo passwd -l alice
+```
+
+To undo the lock later and restore the previous password:
+
+```bash
 sudo passwd -u alice
 ```
 
@@ -74,7 +79,7 @@ The `chage -l` line confirms the account now shows an expiry date in 1970. To re
 sudo usermod --expiredate '' alice
 ```
 
-Alternatively, remove or rename the user's `authorized_keys` file, or delete the account if it's no longer needed.
+Removing or renaming the user's `authorized_keys` file revokes key login only; password login still works if the account has a usable password. To remove access for good, delete the account.
 
 ## Set the root password
 

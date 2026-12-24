@@ -13,10 +13,10 @@ List every account name on the system, then only the human accounts:
 
 ```bash
 getent passwd | cut -d: -f1
-getent passwd | awk -F: '$3>=1000 && $3<65534 {print $1}'
+getent passwd | awk -F: '$3>=1000 && $3<=60000 {print $1}'
 ```
 
-Accounts with a user ID (UID) below 1000 are system accounts created by packages; 65534 is `nobody`.
+Accounts with a user ID (UID) below 1000 are system accounts created by packages. Regular users get UIDs from 1000 to 60000 by default (`UID_MIN` and `UID_MAX` in `/etc/login.defs`); higher IDs belong to `nobody` (65534) and systemd's dynamic service accounts.
 
 <!-- cx -->
 
@@ -27,7 +27,7 @@ getent passwd
 cut -d: -f1 /etc/passwd
 ```
 
-`getent passwd` asks the system's account database, so it also shows users from LDAP, Active Directory or SSSD if the server uses them. Reading `/etc/passwd` directly shows only local accounts. For one user, run `getent passwd alice`.
+`getent passwd` asks the system's account database, so it can also show users from LDAP, Active Directory or SSSD. Directory users appear in the full list only if the provider allows enumeration, which SSSD disables by default; a named lookup such as `getent passwd alice` works either way. Reading `/etc/passwd` directly shows only local accounts. For one user, run `getent passwd alice`.
 
 ## What the fields in /etc/passwd mean
 
@@ -48,7 +48,7 @@ A shell of `/usr/sbin/nologin` or `/bin/false` means the account can't open an i
 ## Human users and accounts that can log in
 
 ```bash
-getent passwd | awk -F: '$3>=1000 && $3<65534 {print $1, $6, $7}'
+getent passwd | awk -F: '$3>=1000 && $3<=60000 {print $1, $6, $7}'
 grep -vE 'nologin|/bin/false' /etc/passwd
 lslogins -u
 ```
@@ -105,7 +105,7 @@ sudo usermod -aG sudo alice
 
 ### How do I count the users on a server?
 
-`getent passwd | awk -F: '$3>=1000 && $3<65534' | wc -l` counts human accounts. Drop the `awk` step to count every account, including system ones.
+`getent passwd | awk -F: '$3>=1000 && $3<=60000' | wc -l` counts human accounts. Drop the `awk` step to count every account, including system ones.
 
 ### What are all these users I didn't create?
 

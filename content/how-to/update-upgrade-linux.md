@@ -64,10 +64,14 @@ sudo snap refresh
 
 Ubuntu upgrades one release at a time. By default, an LTS release such as 24.04 is offered only the next LTS, and only once that release's first point release (for example 26.04.1) is out.
 
-Back up first (see [Linux backups](/how-to/linux-backups)), then bring the current release fully up to date and reboot:
+Back up first (see [Linux backups](/how-to/linux-backups)), then bring the current release fully up to date and reboot. Preview first and read the removals:
 
 ```bash
 sudo apt update
+apt-get -s dist-upgrade
+```
+
+```bash
 sudo apt full-upgrade
 sudo reboot
 ```
@@ -101,6 +105,12 @@ Debian has no upgrade tool; you point APT at the new release's codename. For Deb
 
 ```bash
 sudo apt update
+apt-get -s dist-upgrade
+```
+
+If the preview looks right, finish the current release and save a copy of the APT configuration:
+
+```bash
 sudo apt full-upgrade
 sudo cp -a /etc/apt /root/apt-backup-bookworm
 grep -rn bookworm /etc/apt/sources.list /etc/apt/sources.list.d/
@@ -112,11 +122,20 @@ The `grep` shows every repository line you need to change. Replace `bookworm` wi
 sudo sed -i 's/bookworm/trixie/g' /etc/apt/sources.list
 ```
 
-Check third-party repositories separately: change them only if the vendor publishes a trixie repository. Then upgrade in two steps:
+Check third-party repositories separately: change them only if the vendor publishes a trixie repository. Then upgrade in two steps. First the minimal upgrade:
 
 ```bash
 sudo apt update
 sudo apt upgrade --without-new-pkgs
+```
+
+Then preview the full upgrade against the new release and read every package it would remove:
+
+```bash
+apt-get -s dist-upgrade
+```
+
+```bash
 sudo apt full-upgrade
 sudo reboot
 ```

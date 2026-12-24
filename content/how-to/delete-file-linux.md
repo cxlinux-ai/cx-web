@@ -9,14 +9,17 @@ related: "remove-directory-linux, find-files-linux, linux-backups, linux-command
 updated: 2026-12-23
 ---
 
-Delete a file with `rm`, or add `-i` to be asked before it goes:
+Check the file first, then delete it with `rm`. Adding `-i` makes `rm` ask before it deletes:
 
 ```bash
-rm report.tmp
+ls -l report.tmp
+```
+
+```bash
 rm -i report.tmp
 ```
 
-`rm` deletes immediately. Nothing goes to a trash folder, so there's no undo.
+Without `-i`, `rm report.tmp` deletes immediately. Nothing goes to a trash folder, so there's no undo.
 
 <!-- cx -->
 
@@ -76,6 +79,12 @@ find /var/tmp/myapp -type f -name '*.tmp' -mtime +7 -delete
 `-mtime +7` means last modified more than seven days ago. Keep `-delete` at the end: `find` reads its arguments in order, so `-delete` placed before `-name` deletes every file it visits. `find` also avoids the "Argument list too long" error you get from `rm` with very large wildcards. More patterns are in [find files](/how-to/find-files-linux).
 
 ## Securely erasing a file
+
+Confirm it is the right file before overwriting it:
+
+```bash
+ls -l secret.txt
+```
 
 ```bash
 shred -u secret.txt

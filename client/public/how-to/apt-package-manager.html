@@ -75,18 +75,18 @@ sudo apt install nginx</code></pre>
 <p>Both use the same package database and repositories. <code>apt</code> is the newer command for people at a terminal: it shows a progress bar, colour and friendlier output. <code>apt-get</code> and <code>apt-cache</code> have a stable output format, so use them in scripts. <code>apt</code> prints &quot;WARNING: apt does not have a stable CLI interface&quot; when its output is piped for that reason.</p>
 <div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">Interactive</th><th scope="col">Scripts</th></tr></thead><tbody><tr><td>Refresh package lists</td><td><code>sudo apt update</code></td><td><code>sudo apt-get update</code></td></tr><tr><td>Install</td><td><code>sudo apt install pkg</code></td><td><code>sudo apt-get install -y pkg</code></td></tr><tr><td>Search</td><td><code>apt search word</code></td><td><code>apt-cache search word</code></td></tr><tr><td>Details</td><td><code>apt show pkg</code></td><td><code>apt-cache show pkg</code></td></tr><tr><td>Versions and source repo</td><td><code>apt policy pkg</code></td><td><code>apt-cache policy pkg</code></td></tr></tbody></table></div>
 <h2 id="install-remove-and-clean-up">Install, remove and clean up</h2>
-<p>Preview every change with <code>-s</code> first, then run it for real:</p>
-<pre class="code" data-lang="bash"><code>apt-get -s remove nginx
-apt-get -s purge nginx
-apt-get -s autoremove</code></pre>
-<pre class="code" data-lang="bash"><code>sudo apt remove nginx
-sudo apt purge nginx
-sudo apt autoremove</code></pre>
+<p>Preview each change with <code>-s</code> immediately before you run it. First the removal:</p>
+<pre class="code" data-lang="bash"><code>apt-get -s purge nginx</code></pre>
+<pre class="code" data-lang="bash"><code>sudo apt purge nginx</code></pre>
+<p>Then preview what <code>autoremove</code> would take now that <code>nginx</code> is gone, and run it only if the list looks right:</p>
+<pre class="code" data-lang="bash"><code>apt-get -s autoremove</code></pre>
+<pre class="code" data-lang="bash"><code>sudo apt autoremove</code></pre>
+<p>Use <code>remove</code> instead of <code>purge</code> to keep the package's configuration files.</p>
 <div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>sudo apt install pkg</code></td><td>Installs a package and its dependencies</td></tr><tr><td><code>sudo apt remove pkg</code></td><td>Removes the program, keeps its configuration files in <code>/etc</code></td></tr><tr><td><code>sudo apt purge pkg</code></td><td>Removes the program and its system configuration files</td></tr><tr><td><code>sudo apt autoremove</code></td><td>Removes dependencies that nothing installed manually needs any more</td></tr><tr><td><code>sudo apt reinstall pkg</code></td><td>Reinstalls the same version (repairs deleted files)</td></tr></tbody></table></div>
 <p><code>autoremove</code> only removes packages marked as automatically installed. Read its list before you confirm: if something you rely on appears, mark it as manual so APT keeps it:</p>
 <pre class="code" data-lang="bash"><code>apt-mark showmanual
 sudo apt-mark manual python3-venv</code></pre>
-<p>Neither <code>remove</code> nor <code>purge</code> touches data in your home directory or databases under <code>/var/lib</code>.</p>
+<p>Neither command touches your home directory. What happens to data under <code>/var/lib</code> depends on the package: some purge scripts ask whether to delete databases (MariaDB does). Back up application data first and read every prompt before you answer.</p>
 <h2 id="search-and-inspect-packages">Search and inspect packages</h2>
 <pre class="code" data-lang="bash"><code>apt search &quot;web server&quot;
 apt show nginx

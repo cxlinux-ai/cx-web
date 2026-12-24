@@ -51,7 +51,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to List Users in Linux","description":"List every user account on a Linux server, show only real human users, see who is logged in now, and check group and sudo membership on Ubuntu and Debian.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/list-users-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"show users linux"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to List Users in Linux","item":"https://cxlinux.com/how-to/list-users-linux"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I count the users on a server?","acceptedAnswer":{"@type":"Answer","text":"getent passwd | awk -F: '$3>=1000 && $3\u003c65534' | wc -l counts human accounts. Drop the awk step to count every account, including system ones."}},{"@type":"Question","name":"What are all these users I didn't create?","acceptedAnswer":{"@type":"Answer","text":"Accounts like www-data, systemd-network and syslog are created by packages so their services run with limited rights. They have UIDs below 1000 and usually a nologin shell; don't delete them."}},{"@type":"Question","name":"How do I see which users have sudo rights?","acceptedAnswer":{"@type":"Answer","text":"Run getent group sudo, then check for extra rules with sudo grep -r . /etc/sudoers.d/ and sudo grep -v '^#' /etc/sudoers, since sudo access can also be granted per user there."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I count the users on a server?","acceptedAnswer":{"@type":"Answer","text":"getent passwd | awk -F: '$3>=1000 && $3\u003c=60000' | wc -l counts human accounts. Drop the awk step to count every account, including system ones."}},{"@type":"Question","name":"What are all these users I didn't create?","acceptedAnswer":{"@type":"Answer","text":"Accounts like www-data, systemd-network and syslog are created by packages so their services run with limited rights. They have UIDs below 1000 and usually a nologin shell; don't delete them."}},{"@type":"Question","name":"How do I see which users have sudo rights?","acceptedAnswer":{"@type":"Answer","text":"Run getent group sudo, then check for extra rules with sudo grep -r . /etc/sudoers.d/ and sudo grep -v '^#' /etc/sudoers, since sudo access can also be granted per user there."}}]}</script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
@@ -63,8 +63,8 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
 <p>List every account name on the system, then only the human accounts:</p>
 <pre class="code" data-lang="bash"><code>getent passwd | cut -d: -f1
-getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;65534 {print $1}'</code></pre>
-<p>Accounts with a user ID (UID) below 1000 are system accounts created by packages; 65534 is <code>nobody</code>.</p>
+getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;=60000 {print $1}'</code></pre>
+<p>Accounts with a user ID (UID) below 1000 are system accounts created by packages. Regular users get UIDs from 1000 to 60000 by default (<code>UID_MIN</code> and <code>UID_MAX</code> in <code>/etc/login.defs</code>); higher IDs belong to <code>nobody</code> (65534) and systemd's dynamic service accounts.</p>
 <aside class="cx" aria-label="CX Terminal">
 <p class="cx-kicker">Prefer plain English?</p>
 <p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;who has accounts on this server&rdquo; start from a sentence instead of a man page.</p>
@@ -73,13 +73,13 @@ getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;65534 {print $1}'</code></
 <h2 id="all-accounts-getent-and-etc-passwd">All accounts: getent and /etc/passwd</h2>
 <pre class="code" data-lang="bash"><code>getent passwd
 cut -d: -f1 /etc/passwd</code></pre>
-<p><code>getent passwd</code> asks the system's account database, so it also shows users from LDAP, Active Directory or SSSD if the server uses them. Reading <code>/etc/passwd</code> directly shows only local accounts. For one user, run <code>getent passwd alice</code>.</p>
+<p><code>getent passwd</code> asks the system's account database, so it can also show users from LDAP, Active Directory or SSSD. Directory users appear in the full list only if the provider allows enumeration, which SSSD disables by default; a named lookup such as <code>getent passwd alice</code> works either way. Reading <code>/etc/passwd</code> directly shows only local accounts. For one user, run <code>getent passwd alice</code>.</p>
 <h2 id="what-the-fields-in-etc-passwd-mean">What the fields in /etc/passwd mean</h2>
 <p>Each line has seven fields separated by colons, for example <code>alice:x:1000:1000:Alice Smith:/home/alice:/bin/bash</code>.</p>
 <div class="table"><table><thead><tr><th scope="col">Field</th><th scope="col">Example</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>1</td><td><code>alice</code></td><td>User name</td></tr><tr><td>2</td><td><code>x</code></td><td>Password placeholder; the hash is in <code>/etc/shadow</code></td></tr><tr><td>3</td><td><code>1000</code></td><td>User ID (UID)</td></tr><tr><td>4</td><td><code>1000</code></td><td>Primary group ID (GID)</td></tr><tr><td>5</td><td><code>Alice Smith</code></td><td>Full name or comment (GECOS)</td></tr><tr><td>6</td><td><code>/home/alice</code></td><td>Home directory</td></tr><tr><td>7</td><td><code>/bin/bash</code></td><td>Login shell</td></tr></tbody></table></div>
 <p>A shell of <code>/usr/sbin/nologin</code> or <code>/bin/false</code> means the account can't open an interactive shell, which is normal for service accounts. The UID range for human users comes from <code>UID_MIN</code> and <code>UID_MAX</code> in <code>/etc/login.defs</code> (1000 and 60000 by default).</p>
 <h2 id="human-users-and-accounts-that-can-log-in">Human users and accounts that can log in</h2>
-<pre class="code" data-lang="bash"><code>getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;65534 {print $1, $6, $7}'
+<pre class="code" data-lang="bash"><code>getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;=60000 {print $1, $6, $7}'
 grep -vE 'nologin|/bin/false' /etc/passwd
 lslogins -u</code></pre>
 <p>The first line prints name, home directory and shell for each human account. The second lists local accounts with a real login shell. <code>lslogins -u</code> prints user accounts in a table; run <code>sudo lslogins alice</code> for one account's details, including password status.</p>
@@ -104,7 +104,7 @@ sudo usermod -aG sudo alice</code></pre>
 <p><strong>&quot;Permission denied&quot; reading /etc/shadow.</strong> Only root can read password hashes. Use <code>sudo</code>, or <code>sudo passwd -S alice</code> for one account's password status.</p>
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <h3 id="how-do-i-count-the-users-on-a-server">How do I count the users on a server?</h3>
-<p><code>getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;65534' | wc -l</code> counts human accounts. Drop the <code>awk</code> step to count every account, including system ones.</p>
+<p><code>getent passwd | awk -F: '$3&gt;=1000 &amp;&amp; $3&lt;=60000' | wc -l</code> counts human accounts. Drop the <code>awk</code> step to count every account, including system ones.</p>
 <h3 id="what-are-all-these-users-i-didn-t-create">What are all these users I didn't create?</h3>
 <p>Accounts like <code>www-data</code>, <code>systemd-network</code> and <code>syslog</code> are created by packages so their services run with limited rights. They have UIDs below 1000 and usually a <code>nologin</code> shell; don't delete them.</p>
 <h3 id="how-do-i-see-which-users-have-sudo-rights">How do I see which users have sudo rights?</h3>

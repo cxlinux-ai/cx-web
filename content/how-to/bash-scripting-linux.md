@@ -123,6 +123,7 @@ days=$2
 mode=${3:-}
 
 [[ -d "$dir" ]] || { echo "Not a directory: $dir" >&2; exit 1; }
+[[ "$dir" == /* ]] || dir="./$dir"   # a name like "-delete" must not reach find as an option
 [[ "$days" =~ ^[0-9]+$ ]] || { echo "DAYS must be a whole number" >&2; exit 1; }
 
 if [[ "$mode" == "--delete" ]]; then
@@ -135,13 +136,20 @@ else
 fi
 ```
 
+Make it executable and run the preview:
+
 ```bash
 chmod +x clean-logs.sh
 ./clean-logs.sh /var/log/myapp 14
+```
+
+Read the list. Only when it shows exactly the files you want gone, run the deletion:
+
+```bash
 sudo ./clean-logs.sh /var/log/myapp 14 --delete
 ```
 
-Run the preview first. To schedule it, use full paths in cron; see [Cron jobs on Linux](/how-to/cron-jobs-linux).
+To schedule it, use full paths in cron; see [Cron jobs on Linux](/how-to/cron-jobs-linux).
 
 ## Check scripts with shellcheck
 

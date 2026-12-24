@@ -127,6 +127,7 @@ days=$2
 mode=${3:-}
 
 [[ -d &quot;$dir&quot; ]] || { echo &quot;Not a directory: $dir&quot; &gt;&amp;2; exit 1; }
+[[ &quot;$dir&quot; == /* ]] || dir=&quot;./$dir&quot;   # a name like &quot;-delete&quot; must not reach find as an option
 [[ &quot;$days&quot; =~ ^[0-9]+$ ]] || { echo &quot;DAYS must be a whole number&quot; &gt;&amp;2; exit 1; }
 
 if [[ &quot;$mode&quot; == &quot;--delete&quot; ]]; then
@@ -137,10 +138,12 @@ elif [[ -z &quot;$mode&quot; ]]; then
 else
   usage
 fi</code></pre>
+<p>Make it executable and run the preview:</p>
 <pre class="code" data-lang="bash"><code>chmod +x clean-logs.sh
-./clean-logs.sh /var/log/myapp 14
-sudo ./clean-logs.sh /var/log/myapp 14 --delete</code></pre>
-<p>Run the preview first. To schedule it, use full paths in cron; see <a href="/how-to/cron-jobs-linux">Cron jobs on Linux</a>.</p>
+./clean-logs.sh /var/log/myapp 14</code></pre>
+<p>Read the list. Only when it shows exactly the files you want gone, run the deletion:</p>
+<pre class="code" data-lang="bash"><code>sudo ./clean-logs.sh /var/log/myapp 14 --delete</code></pre>
+<p>To schedule it, use full paths in cron; see <a href="/how-to/cron-jobs-linux">Cron jobs on Linux</a>.</p>
 <h2 id="check-scripts-with-shellcheck">Check scripts with shellcheck</h2>
 <p><code>shellcheck</code> flags missing quotes and common bugs:</p>
 <pre class="code" data-lang="bash"><code>sudo apt install -y shellcheck

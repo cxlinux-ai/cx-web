@@ -73,7 +73,7 @@ sudo apt install htop</code></pre>
 </aside>
 <h2 id="which-method-to-use">Which method to use</h2>
 <p>Work down this list and stop at the first option that has the program in the version you need:</p>
-<div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Updates</th><th scope="col">Use it when</th></tr></thead><tbody><tr><td>APT, distribution repositories</td><td>With your normal system updates</td><td>The program is packaged (most server software is)</td></tr><tr><td>APT, vendor repository</td><td>With your normal system updates</td><td>You need the vendor's newer version (Docker, PostgreSQL, Node.js)</td></tr><tr><td><code>.deb</code> file</td><td>Manual, unless it adds a repository</td><td>The vendor ships only a download</td></tr><tr><td>Snap or Flatpak</td><td>Automatic, sandboxed</td><td>Desktop apps, or snaps the vendor maintains</td></tr><tr><td>AppImage</td><td>Manual</td><td>A single portable desktop app</td></tr><tr><td>Build from source</td><td>Manual</td><td>Nothing else exists</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Updates</th><th scope="col">Use it when</th></tr></thead><tbody><tr><td>APT, distribution repositories</td><td>With your normal system updates</td><td>The program is packaged (most server software is)</td></tr><tr><td>APT, vendor repository</td><td>With your normal system updates</td><td>You need the vendor's newer version (Docker, PostgreSQL, Node.js)</td></tr><tr><td><code>.deb</code> file</td><td>Manual, unless it adds a repository</td><td>The vendor ships only a download</td></tr><tr><td>Snap or Flatpak</td><td>Snap automatic; Flatpak via <code>flatpak update</code></td><td>Desktop apps, or snaps the vendor maintains</td></tr><tr><td>AppImage</td><td>Manual</td><td>A single portable desktop app</td></tr><tr><td>Build from source</td><td>Manual</td><td>Nothing else exists</td></tr></tbody></table></div>
 <p>Packages from the distribution are built and signed by Ubuntu or Debian and receive security updates through <code>apt upgrade</code>. Everything further down the list is trusted only as far as you trust whoever published it.</p>
 <h2 id="install-from-the-distribution-repositories">Install from the distribution repositories</h2>
 <pre class="code" data-lang="bash"><code>apt show nginx
@@ -97,7 +97,7 @@ snap list</code></pre>
 <pre class="code" data-lang="bash"><code>sudo apt install flatpak
 sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub org.gimp.GIMP</code></pre>
-<p>Both run apps in a sandbox and update them automatically. Check the publisher on the store page: a verified publisher is the vendor itself.</p>
+<p>Both run apps in a sandbox. Snaps update automatically; Flatpak apps stay at their installed version until you run <code>flatpak update</code> or a desktop software updater applies updates. Check the publisher on the store page: a verified publisher is the vendor itself.</p>
 <h2 id="appimage">AppImage</h2>
 <p>An AppImage is one executable file. Make it executable and run it:</p>
 <pre class="code" data-lang="bash"><code>chmod +x ./App.AppImage

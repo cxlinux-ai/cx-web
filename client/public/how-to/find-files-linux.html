@@ -74,7 +74,7 @@ find /etc -name &quot;*.conf&quot; -mtime -7</code></pre>
 <div class="table"><table><thead><tr><th scope="col">You want</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Exact name, case-sensitive</td><td><code>find / -name &quot;nginx.conf&quot;</code></td></tr><tr><td>Name, any case</td><td><code>find . -iname &quot;readme*&quot;</code></td></tr><tr><td>Only regular files</td><td><code>find /var/log -type f -name &quot;*.log&quot;</code></td></tr><tr><td>Only directories</td><td><code>find /home -type d -name &quot;backup*&quot;</code></td></tr><tr><td>Only symbolic links</td><td><code>find /usr/bin -type l</code></td></tr><tr><td>Match on the full path</td><td><code>find / -path &quot;*/sites-enabled/*&quot;</code></td></tr><tr><td>Empty files or directories</td><td><code>find /tmp -empty</code></td></tr></tbody></table></div>
 <p><code>.</code> means the current directory. With no path, GNU find starts in the current directory.</p>
 <h2 id="find-by-size-and-time">Find by size and time</h2>
-<div class="table"><table><thead><tr><th scope="col">You want</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Larger than 100 MB</td><td><code>find / -type f -size +100M</code></td></tr><tr><td>Smaller than 1 KB</td><td><code>find . -type f -size -1k</code></td></tr><tr><td>Modified in the last 7 days</td><td><code>find . -mtime -7</code></td></tr><tr><td>Modified more than 30 days ago</td><td><code>find . -mtime +30</code></td></tr><tr><td>Modified in the last 30 minutes</td><td><code>find . -mmin -30</code></td></tr><tr><td>Newer than another file</td><td><code>find . -newer /etc/hosts</code></td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">You want</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Larger than 100 MB</td><td><code>find / -type f -size +100M</code></td></tr><tr><td>Smaller than 1 KB</td><td><code>find . -type f -size -1024c</code></td></tr><tr><td>Modified in the last 7 days</td><td><code>find . -mtime -7</code></td></tr><tr><td>Modified more than 30 days ago</td><td><code>find . -mtime +30</code></td></tr><tr><td>Modified in the last 30 minutes</td><td><code>find . -mmin -30</code></td></tr><tr><td>Newer than another file</td><td><code>find . -newer /etc/hosts</code></td></tr></tbody></table></div>
 <p><code>-mtime</code> counts in 24-hour periods and <code>-mmin</code> in minutes. A minus sign means &quot;less than&quot;, a plus sign &quot;more than&quot;.</p>
 <h2 id="limit-how-deep-find-goes">Limit how deep find goes</h2>
 <pre class="code" data-lang="bash"><code>find /etc -maxdepth 1 -name &quot;*.conf&quot;</code></pre>
@@ -83,8 +83,8 @@ find /etc -name &quot;*.conf&quot; -mtime -7</code></pre>
 <p>Run a command on every match. Ending with <code>{} +</code> passes many files to one command, which is much faster than <code>\;</code> (one command per file):</p>
 <pre class="code" data-lang="bash"><code>find /etc -name &quot;*.conf&quot; -mtime -7 -exec ls -l {} +
 find /etc/nginx -type f -exec grep -l &quot;timeout&quot; {} +</code></pre>
-<p>To pipe names to another program, use <code>-print0</code> with <code>xargs -0</code> so names with spaces or newlines survive:</p>
-<pre class="code" data-lang="bash"><code>find . -name &quot;*.log&quot; -print0 | xargs -0 du -ch</code></pre>
+<p>To pipe names to another program, use <code>-print0</code> with <code>xargs -0</code> so names with spaces or newlines survive (<code>-r</code> skips the command when nothing matched):</p>
+<pre class="code" data-lang="bash"><code>find . -name &quot;*.log&quot; -print0 | xargs -r -0 du -ch</code></pre>
 <p>To delete matches, always list them first and read the list:</p>
 <pre class="code" data-lang="bash"><code>find /var/tmp/cache -type f -mtime +30 -print</code></pre>
 <p>Only when the list is right, run the same command with <code>-delete</code> at the end:</p>
