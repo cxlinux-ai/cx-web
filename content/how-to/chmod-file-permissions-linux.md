@@ -33,7 +33,7 @@ chmod 644 notes.txt
 
 `ls -l` starts each line with something like `-rwxr-x---`. After the first character, which is `d` for a directory and `-` for a file, there are three groups of three:
 
-| Part | Applies to | In `rwxr-x---` |
+| Part | Applies to | In this example |
 |---|---|---|
 | Characters 1 to 3 | Owner (`u`) | Read, write, execute |
 | Characters 4 to 6 | Group (`g`) | Read, execute |

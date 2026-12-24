@@ -74,7 +74,7 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 </aside>
 <h2 id="read-the-permissions">Read the permissions</h2>
 <p><code>ls -l</code> starts each line with something like <code>-rwxr-x---</code>. After the first character, which is <code>d</code> for a directory and <code>-</code> for a file, there are three groups of three:</p>
-<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">Applies to</th><th scope="col">In <code>rwxr-x---</code></th></tr></thead><tbody><tr><td>Characters 1 to 3</td><td>Owner (<code>u</code>)</td><td>Read, write, execute</td></tr><tr><td>Characters 4 to 6</td><td>Group (<code>g</code>)</td><td>Read, execute</td></tr><tr><td>Characters 7 to 9</td><td>Others (<code>o</code>)</td><td>Nothing</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">Applies to</th><th scope="col">In this example</th></tr></thead><tbody><tr><td>Characters 1 to 3</td><td>Owner (<code>u</code>)</td><td>Read, write, execute</td></tr><tr><td>Characters 4 to 6</td><td>Group (<code>g</code>)</td><td>Read, execute</td></tr><tr><td>Characters 7 to 9</td><td>Others (<code>o</code>)</td><td>Nothing</td></tr></tbody></table></div>
 <p>On a directory, <code>r</code> lets you list names, <code>w</code> lets you create and delete entries, and <code>x</code> lets you enter it and reach files inside. That's why you can delete a file you can't read: deleting depends on the directory.</p>
 <h2 id="what-the-numbers-mean">What the numbers mean</h2>
 <p>Add 4 for read, 2 for write and 1 for execute, once each for owner, group and others:</p>
