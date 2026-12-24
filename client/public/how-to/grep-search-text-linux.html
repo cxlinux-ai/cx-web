@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Search Text in Files with grep in Linux | CX Linux</title>
+<meta name="description" content="Search inside files on Linux with grep: recursive search, ignore case, whole words, line numbers, context lines, file filters, regex, and ripgrep.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/grep-search-text-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/grep-search-text-linux">
+<meta property="og:title" content="How to Search Text in Files with grep in Linux | CX Linux">
+<meta property="og:description" content="Search inside files on Linux with grep: recursive search, ignore case, whole words, line numbers, context lines, file filters, regex, and ripgrep.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Search Text in Files with grep","description":"Search inside files on Linux with grep: recursive search, ignore case, whole words, line numbers, context lines, file filters, regex, and ripgrep.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/grep-search-text-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"find in file linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Search Text in Files with grep","item":"https://cxlinux.com/how-to/grep-search-text-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I search all files in a directory for a string?","acceptedAnswer":{"@type":"Answer","text":"grep -rn \"string\" /path/to/dir. Add -i to ignore case or -l to list just the file names."}},{"@type":"Question","name":"What is the difference between grep -r and grep -R?","acceptedAnswer":{"@type":"Answer","text":"Both search recursively. -r follows symbolic links only when they are named on the command line; -R follows every symbolic link it finds."}},{"@type":"Question","name":"How do I find files by name rather than content?","acceptedAnswer":{"@type":"Answer","text":"Use find /path -name \"*.conf\" instead. See finding files."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Search Text in Files with grep</li></ol></nav>
+<article>
+<h1>How to Search Text in Files with grep</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>Search every file under a directory for a word, with line numbers, or list only the files that contain it:</p>
+<pre class="code" data-lang="bash"><code>grep -rn &quot;timeout&quot; /etc/nginx/
+grep -rli &quot;timeout&quot; /etc</code></pre>
+<p>grep prints each matching line with its file name. Use <code>sudo</code> for files your user can't read.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;find which files mention timeout&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="the-options-you-ll-use-most">The options you'll use most</h2>
+<div class="table"><table><thead><tr><th scope="col">Option</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>-r</code></td><td>Search directories recursively</td></tr><tr><td><code>-R</code></td><td>Recursive, and follow every symbolic link</td></tr><tr><td><code>-i</code></td><td>Ignore case</td></tr><tr><td><code>-n</code></td><td>Show line numbers</td></tr><tr><td><code>-l</code></td><td>Print only the names of matching files</td></tr><tr><td><code>-L</code></td><td>Print only the names of files without a match</td></tr><tr><td><code>-w</code></td><td>Match whole words only (<code>port</code> but not <code>export</code>)</td></tr><tr><td><code>-v</code></td><td>Show lines that do <strong>not</strong> match</td></tr><tr><td><code>-c</code></td><td>Count matching lines per file</td></tr><tr><td><code>-o</code></td><td>Print only the matched part</td></tr><tr><td><code>-E</code></td><td>Extended regex: <code>|</code>, <code>+</code>, <code>?</code> and <code>()</code> without backslashes</td></tr><tr><td><code>-F</code></td><td>Treat the pattern as a literal string</td></tr><tr><td><code>-s</code></td><td>Hide &quot;No such file&quot; and &quot;Permission denied&quot; messages</td></tr></tbody></table></div>
+<p>Options combine: <code>grep -rinw &quot;timeout&quot; /etc</code> is recursive, case-insensitive, numbered and whole-word.</p>
+<h2 id="search-only-some-files">Search only some files</h2>
+<p>Filter by file name while searching recursively. Quote the patterns so the shell leaves them alone:</p>
+<pre class="code" data-lang="bash"><code>grep -rn &quot;timeout&quot; /etc --include=&quot;*.conf&quot;
+grep -rn &quot;TODO&quot; . --exclude=&quot;*.min.js&quot; --exclude-dir=node_modules</code></pre>
+<p><code>--include</code> and <code>--exclude</code> can be repeated. <code>--exclude-dir</code> skips whole directories, which speeds up searches in code projects.</p>
+<h2 id="show-lines-around-each-match">Show lines around each match</h2>
+<div class="table"><table><thead><tr><th scope="col">Option</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><code>-A 3</code></td><td>3 lines after each match</td></tr><tr><td><code>-B 2</code></td><td>2 lines before each match</td></tr><tr><td><code>-C 2</code></td><td>2 lines before and after</td></tr></tbody></table></div>
+<pre class="code" data-lang="bash"><code>grep -n -C 2 &quot;server_name&quot; /etc/nginx/sites-available/default</code></pre>
+<h2 id="patterns-and-regular-expressions">Patterns and regular expressions</h2>
+<pre class="code" data-lang="bash"><code>grep -E &quot;error|warn|fail&quot; app.log
+sudo grep -F &quot;192.168.1.10&quot; /var/log/nginx/access.log
+grep -v -E &quot;^\s*(#|$)&quot; /etc/ssh/sshd_config</code></pre>
+<p>The first matches any of three words. The second searches for the address literally; without <code>-F</code> each dot would match any character. The third hides comments and blank lines, which is the quickest way to see a config file's active settings.</p>
+<div class="table"><table><thead><tr><th scope="col">Pattern</th><th scope="col">Matches</th></tr></thead><tbody><tr><td><code>^Port</code></td><td>Lines starting with <code>Port</code></td></tr><tr><td><code>;$</code></td><td>Lines ending with <code>;</code></td></tr><tr><td><code>fail.*root</code></td><td><code>fail</code>, then later <code>root</code>, on one line</td></tr><tr><td><code>[0-9]+</code> (with <code>-E</code>)</td><td>One or more digits</td></tr></tbody></table></div>
+<h2 id="grep-in-pipes">grep in pipes</h2>
+<p>grep filters the output of any command:</p>
+<pre class="code" data-lang="bash"><code>ps aux | grep -i nginx
+journalctl -u ssh | grep -i &quot;failed password&quot;
+sudo ss -ltnp | grep &quot;:443&quot;</code></pre>
+<p>For system logs, journalctl has its own filters; see <a href="/how-to/linux-logs-journalctl">journalctl</a>.</p>
+<h2 id="ripgrep-a-faster-alternative">ripgrep: a faster alternative</h2>
+<p>ripgrep (<code>rg</code>) searches recursively by default, skips files listed in <code>.gitignore</code>, hidden files and binaries, and is usually much faster on large trees:</p>
+<pre class="code" data-lang="bash"><code>sudo apt install ripgrep
+rg &quot;timeout&quot; /etc/nginx
+rg -i -l &quot;timeout&quot; .
+rg &quot;timeout&quot; -g &quot;*.conf&quot;</code></pre>
+<p>It's in the repositories of Ubuntu 24.04 and Debian 12 and 13. Most grep options such as <code>-i</code>, <code>-n</code>, <code>-l</code>, <code>-w</code> and <code>-C</code> work the same way.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;Is a directory&quot;.</strong> You gave grep a directory without <code>-r</code>. Add <code>-r</code> to search inside it.</p>
+<p><strong>&quot;binary file matches&quot;.</strong> The match is in a file grep treats as binary, so it won't print the line. Add <code>-a</code> to search it as text, or <code>-I</code> to skip binary files.</p>
+<p><strong>&quot;Permission denied&quot;.</strong> Your user can't read some files. Run the search with <code>sudo</code>, or add <code>-s</code> to hide the messages.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-do-i-search-all-files-in-a-directory-for-a-string">How do I search all files in a directory for a string?</h3>
+<p><code>grep -rn &quot;string&quot; /path/to/dir</code>. Add <code>-i</code> to ignore case or <code>-l</code> to list just the file names.</p>
+<h3 id="what-is-the-difference-between-grep-r-and-grep-r">What is the difference between grep -r and grep -R?</h3>
+<p>Both search recursively. <code>-r</code> follows symbolic links only when they are named on the command line; <code>-R</code> follows every symbolic link it finds.</p>
+<h3 id="how-do-i-find-files-by-name-rather-than-content">How do I find files by name rather than content?</h3>
+<p>Use <code>find /path -name &quot;*.conf&quot;</code> instead. See <a href="/how-to/find-files-linux">finding files</a>.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/find-files-linux">How to Find Files in Linux</a></li><li><a href="/how-to/view-file-linux">How to View a File in Linux (cat, less, head, tail)</a></li><li><a href="/how-to/linux-logs-journalctl">How to Read Logs on Linux (journalctl, syslog, dmesg)</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

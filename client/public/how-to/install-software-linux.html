@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Install Software on Ubuntu and Debian | CX Linux</title>
+<meta name="description" content="Install programs on Ubuntu and Debian the safe way: apt from the official repos, vendor repositories, .deb files, snap, flatpak, AppImage or source.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/install-software-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/install-software-linux">
+<meta property="og:title" content="How to Install Software on Ubuntu and Debian | CX Linux">
+<meta property="og:description" content="Install programs on Ubuntu and Debian the safe way: apt from the official repos, vendor repositories, .deb files, snap, flatpak, AppImage or source.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Install a Program on Linux (Ubuntu & Debian)","description":"Install programs on Ubuntu and Debian the safe way: apt from the official repos, vendor repositories, .deb files, snap, flatpak, AppImage or source.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/install-software-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"how to install a program linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Install a Program on Linux (Ubuntu & Debian)","item":"https://cxlinux.com/how-to/install-software-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need sudo to install software?","acceptedAnswer":{"@type":"Answer","text":"Yes, for APT, .deb files and Snap, because they install system-wide. An AppImage runs from your home directory without root."}},{"@type":"Question","name":"Snap or APT: which is better?","acceptedAnswer":{"@type":"Answer","text":"On a server, prefer APT packages: they update with the rest of the system and behave like everything else. Use a snap when the vendor publishes it as their official package."}},{"@type":"Question","name":"Is it safe to run a curl | bash install script?","acceptedAnswer":{"@type":"Answer","text":"It runs code from the internet as root without review. Download the script first, read it, and prefer the vendor's APT repository when one is offered."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Install a Program on Linux (Ubuntu &amp; Debian)</li></ol></nav>
+<article>
+<h1>How to Install a Program on Linux (Ubuntu &amp; Debian)</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>Install software from your distribution's repositories with APT whenever the program is there. Search for it, preview the install, then install:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+apt search htop
+apt-get -s install htop
+sudo apt install htop</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;install docker&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="which-method-to-use">Which method to use</h2>
+<p>Work down this list and stop at the first option that has the program in the version you need:</p>
+<div class="table"><table><thead><tr><th scope="col">Method</th><th scope="col">Updates</th><th scope="col">Use it when</th></tr></thead><tbody><tr><td>APT, distribution repositories</td><td>With your normal system updates</td><td>The program is packaged (most server software is)</td></tr><tr><td>APT, vendor repository</td><td>With your normal system updates</td><td>You need the vendor's newer version (Docker, PostgreSQL, Node.js)</td></tr><tr><td><code>.deb</code> file</td><td>Manual, unless it adds a repository</td><td>The vendor ships only a download</td></tr><tr><td>Snap or Flatpak</td><td>Snap automatic; Flatpak via <code>flatpak update</code></td><td>Desktop apps, or snaps the vendor maintains</td></tr><tr><td>AppImage</td><td>Manual</td><td>A single portable desktop app</td></tr><tr><td>Build from source</td><td>Manual</td><td>Nothing else exists</td></tr></tbody></table></div>
+<p>Packages from the distribution are built and signed by Ubuntu or Debian and receive security updates through <code>apt upgrade</code>. Everything further down the list is trusted only as far as you trust whoever published it.</p>
+<h2 id="install-from-the-distribution-repositories">Install from the distribution repositories</h2>
+<pre class="code" data-lang="bash"><code>apt show nginx
+apt policy nginx
+sudo apt install nginx</code></pre>
+<p><code>apt show</code> describes the package and <code>apt policy</code> shows which version would be installed and from which repository. See <a href="/how-to/apt-package-manager">the APT package manager</a> for the full set of commands.</p>
+<h2 id="add-a-vendor-s-repository">Add a vendor's repository</h2>
+<p>When the distribution's version is too old, many vendors publish their own APT repository with a signing key. Once it is added, <code>apt install</code> and <code>apt upgrade</code> handle it like any other package. Follow the vendor's official instructions and see <a href="/how-to/add-apt-repository">add-apt-repository</a> for how keys and repository files work, and <a href="/how-to/install-docker-linux">installing Docker</a> for a complete example.</p>
+<h2 id="install-a-deb-file">Install a .deb file</h2>
+<p>Inspect the file first, then let APT install it so dependencies are resolved:</p>
+<pre class="code" data-lang="bash"><code>dpkg -I ./package.deb
+dpkg -c ./package.deb
+sudo apt install ./package.deb</code></pre>
+<p><code>dpkg -I</code> shows the package name, version and dependencies; <code>dpkg -c</code> lists the files it would install. The <code>./</code> matters: without a path, APT searches the repositories for a package with that name. Prefer <code>apt install ./file.deb</code> over <code>dpkg -i</code>, which doesn't fetch missing dependencies and leaves the package half-configured. Download <code>.deb</code> files only from the vendor's own site over HTTPS.</p>
+<h2 id="snap-and-flatpak">Snap and Flatpak</h2>
+<p>Snap is installed by default on Ubuntu. On Debian, install it first with <code>sudo apt install snapd</code>.</p>
+<pre class="code" data-lang="bash"><code>snap find vlc
+sudo snap install vlc
+snap list</code></pre>
+<p>Flatpak is used mostly for desktop apps, with Flathub as the main source:</p>
+<pre class="code" data-lang="bash"><code>sudo apt install flatpak
+sudo flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
+flatpak install flathub org.gimp.GIMP</code></pre>
+<p>Both run apps in a sandbox. Snaps update automatically; Flatpak apps stay at their installed version until you run <code>flatpak update</code> or a desktop software updater applies updates. Check the publisher on the store page: a verified publisher is the vendor itself.</p>
+<h2 id="appimage">AppImage</h2>
+<p>An AppImage is one executable file. Make it executable and run it:</p>
+<pre class="code" data-lang="bash"><code>chmod +x ./App.AppImage
+./App.AppImage</code></pre>
+<p>AppImages need FUSE 2. Install <code>libfuse2t64</code> on Ubuntu 24.04 and Debian 13, or <code>libfuse2</code> on Debian 12.</p>
+<h2 id="build-from-source">Build from source</h2>
+<p>Use this only as a last resort, because nothing updates the result for you:</p>
+<pre class="code" data-lang="bash"><code>sudo apt install build-essential
+./configure
+make
+sudo make install</code></pre>
+<p>Most projects install into <code>/usr/local</code>, so they don't collide with APT's files. Read the project's README for its own dependencies and build steps.</p>
+<h2 id="check-what-s-installed-and-uninstall">Check what's installed and uninstall</h2>
+<div class="table"><table><thead><tr><th scope="col">Installed with</th><th scope="col">Check</th><th scope="col">Uninstall</th></tr></thead><tbody><tr><td>APT or <code>.deb</code></td><td><code>apt list --installed nginx</code> or <code>dpkg -l | grep nginx</code></td><td><code>sudo apt remove nginx</code></td></tr><tr><td>Snap</td><td><code>snap list</code></td><td><code>sudo snap remove vlc</code></td></tr><tr><td>Flatpak</td><td><code>flatpak list</code></td><td><code>flatpak uninstall org.gimp.GIMP</code></td></tr><tr><td>AppImage</td><td>The file itself</td><td>Delete the file</td></tr></tbody></table></div>
+<p><code>command -v nginx</code> prints the path of a command if one is on your <code>PATH</code>, whichever way it was installed.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;E: Unable to locate package&quot;.</strong> Run <code>sudo apt update</code> and check the exact name with <code>apt search</code>. If it still isn't found, it isn't in your enabled repositories.</p>
+<p><strong>&quot;Download is performed unsandboxed as root&quot;.</strong> A harmless notice when you install a local <code>.deb</code>: APT's download user can't read the file where it is. The install still works.</p>
+<p><strong>&quot;dlopen(): error loading libfuse.so.2&quot;.</strong> The AppImage needs FUSE 2; install the package listed in the AppImage section above.</p>
+<p><strong>&quot;dependency problems - leaving unconfigured&quot;.</strong> A <code>.deb</code> was installed with <code>dpkg -i</code>. Run <code>sudo apt -f install</code> to fetch the missing dependencies.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="do-i-need-sudo-to-install-software">Do I need sudo to install software?</h3>
+<p>Yes, for APT, <code>.deb</code> files and Snap, because they install system-wide. An AppImage runs from your home directory without root.</p>
+<h3 id="snap-or-apt-which-is-better">Snap or APT: which is better?</h3>
+<p>On a server, prefer APT packages: they update with the rest of the system and behave like everything else. Use a snap when the vendor publishes it as their official package.</p>
+<h3 id="is-it-safe-to-run-a-curl-bash-install-script">Is it safe to run a curl | bash install script?</h3>
+<p>It runs code from the internet as root without review. Download the script first, read it, and prefer the vendor's APT repository when one is offered.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/apt-package-manager">How to Use the APT Package Manager on Ubuntu and Debian</a></li><li><a href="/how-to/add-apt-repository">How to Add (and Remove) an APT Repository</a></li><li><a href="/how-to/install-docker-linux">How to Install Docker on Linux (Ubuntu &amp; Debian)</a></li><li><a href="/how-to/update-upgrade-linux">How to Update and Upgrade Ubuntu and Debian</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

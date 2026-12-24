@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bash Scripting on Linux: A Practical Beginner Guide</title>
+<meta name="description" content="Write a Linux shell script in Bash: shebang, chmod +x, variables and quoting, arguments, if tests, loops, functions, exit codes and a safe log-cleanup example.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/bash-scripting-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/bash-scripting-linux">
+<meta property="og:title" content="Bash Scripting on Linux: A Practical Beginner Guide">
+<meta property="og:description" content="Write a Linux shell script in Bash: shebang, chmod +x, variables and quoting, arguments, if tests, loops, functions, exit codes and a safe log-cleanup example.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Bash Scripting Basics on Linux","description":"Write a Linux shell script in Bash: shebang, chmod +x, variables and quoting, arguments, if tests, loops, functions, exit codes and a safe log-cleanup example.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/bash-scripting-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux shell script"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"Bash Scripting Basics on Linux","item":"https://cxlinux.com/how-to/bash-scripting-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I use #!/bin/bash or #!/usr/bin/env bash?","acceptedAnswer":{"@type":"Answer","text":"Both work on Ubuntu and Debian. #!/usr/bin/env bash finds Bash through PATH, which helps on systems that install it elsewhere."}},{"@type":"Question","name":"What's the difference between $@ and $*?","acceptedAnswer":{"@type":"Answer","text":"Quoted, \"$@\" keeps each argument separate, even ones with spaces, while \"$*\" joins them into one string. Use \"$@\" to pass arguments on."}},{"@type":"Question","name":"When should I use Python instead of Bash?","acceptedAnswer":{"@type":"Answer","text":"When it needs complex data structures, JSON parsing or grows past a few hundred lines. Bash is best for gluing commands together."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">Bash Scripting Basics on Linux</li></ol></nav>
+<article>
+<h1>Bash Scripting Basics on Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>A shell script is a text file of commands that starts with a shebang line naming the interpreter. Make it executable, then run it by path.</p>
+<pre class="code" data-lang="bash"><code>printf '#!/usr/bin/env bash\necho &quot;Hello from $(hostname)&quot;\n' &gt; hello.sh
+chmod +x hello.sh
+./hello.sh</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;write a script that rotates these logs&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="shebang-permissions-and-running">Shebang, permissions and running</h2>
+<p>The first line, <code>#!/usr/bin/env bash</code>, tells the kernel to run the file with Bash. <code>chmod +x</code> makes it executable, and <code>./</code> runs it from the current directory, which isn't in <code>PATH</code>. <code>bash hello.sh</code> works without <code>chmod</code>. Don't run a Bash script with <code>sh hello.sh</code>: on Ubuntu and Debian <code>sh</code> is dash, which lacks Bash features such as <code>[[ ]]</code>.</p>
+<h2 id="variables-and-quoting">Variables and quoting</h2>
+<pre class="code" data-lang="bash"><code>name=&quot;web01&quot;
+backup_dir=&quot;/srv/backups/$name&quot;
+today=$(date +%F)
+echo &quot;Backing up $name to $backup_dir on $today&quot;</code></pre>
+<p>No spaces around <code>=</code>. Always quote variables as <code>&quot;$var&quot;</code>: unquoted, a value with spaces or <code>*</code> is split into words or expanded as a filename pattern. Single quotes keep text literal: <code>'$name'</code> prints <code>$name</code>.</p>
+<h2 id="arguments">Arguments</h2>
+<div class="table"><table><thead><tr><th scope="col">Variable</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>$0</code></td><td>The script's name</td></tr><tr><td><code>$1</code>, <code>$2</code> ...</td><td>First, second ... argument</td></tr><tr><td><code>$@</code></td><td>All arguments; use it as <code>&quot;$@&quot;</code></td></tr><tr><td><code>$#</code></td><td>Number of arguments</td></tr><tr><td><code>$?</code></td><td>Exit code of the last command</td></tr></tbody></table></div>
+<h2 id="tests-with-if-and">Tests with if and [[ ]]</h2>
+<pre class="code" data-lang="bash"><code>if [[ -f /etc/os-release ]]; then
+  echo &quot;File exists&quot;
+elif [[ -z &quot;$1&quot; ]]; then
+  echo &quot;No argument given&quot;
+else
+  echo &quot;Something else&quot;
+fi</code></pre>
+<div class="table"><table><thead><tr><th scope="col">Test</th><th scope="col">True when</th></tr></thead><tbody><tr><td><code>-f path</code> / <code>-d path</code></td><td>It's a regular file / a directory</td></tr><tr><td><code>-z &quot;$s&quot;</code> / <code>-n &quot;$s&quot;</code></td><td>The string is empty / not empty</td></tr><tr><td><code>&quot;$a&quot; == &quot;$b&quot;</code></td><td>Strings are equal</td></tr><tr><td><code>$x -eq 5</code>, <code>-lt</code>, <code>-gt</code></td><td>Numeric comparisons</td></tr></tbody></table></div>
+<h2 id="loops">Loops</h2>
+<pre class="code" data-lang="bash"><code>for host in web01 web02 db01; do
+  echo &quot;Checking $host&quot;
+done</code></pre>
+<p>Read a file line by line, keeping spaces and backslashes intact:</p>
+<pre class="code" data-lang="bash"><code>while IFS= read -r line; do
+  echo &quot;Line: $line&quot;
+done &lt; servers.txt</code></pre>
+<h2 id="functions-and-exit-codes">Functions and exit codes</h2>
+<pre class="code" data-lang="bash"><code>log() {
+  local msg=$1
+  echo &quot;$(date +%T) $msg&quot;
+}
+
+if grep -q nginx /etc/passwd; then
+  log &quot;nginx user exists&quot;
+fi</code></pre>
+<p>Every command returns an exit code: 0 means success, anything else is failure. <code>if</code> tests it directly and <code>$?</code> holds it. End a script with <code>exit 0</code> or <code>exit 1</code> so callers such as cron can tell whether it worked.</p>
+<h2 id="set-euo-pipefail">set -euo pipefail</h2>
+<p>Put this under the shebang to stop on errors instead of continuing blindly:</p>
+<ul><li><code>-e</code> exits when a command fails.</li><li><code>-u</code> treats an unset variable as an error.</li><li><code>-o pipefail</code> makes a pipeline fail if any part of it fails.</li></ul>
+<p>The caveat: <code>-e</code> is skipped inside <code>if</code> conditions and <code>&amp;&amp;</code> chains, and a command that legitimately returns non-zero, such as <code>grep</code> finding nothing, will end the script. Put those commands in an <code>if</code>.</p>
+<h2 id="a-complete-example-clean-up-old-logs">A complete example: clean up old logs</h2>
+<p>This script lists <code>.log</code> files older than N days and deletes them only with <code>--delete</code>:</p>
+<pre class="code" data-lang="bash"><code>#!/usr/bin/env bash
+set -euo pipefail
+
+usage() {
+  echo &quot;Usage: $0 DIR DAYS [--delete]&quot; &gt;&amp;2
+  exit 2
+}
+
+[[ $# -ge 2 &amp;&amp; $# -le 3 ]] || usage
+dir=$1
+days=$2
+mode=${3:-}
+
+[[ -d &quot;$dir&quot; ]] || { echo &quot;Not a directory: $dir&quot; &gt;&amp;2; exit 1; }
+[[ &quot;$dir&quot; == /* ]] || dir=&quot;./$dir&quot;   # a name like &quot;-delete&quot; must not reach find as an option
+[[ &quot;$days&quot; =~ ^[0-9]+$ ]] || { echo &quot;DAYS must be a whole number&quot; &gt;&amp;2; exit 1; }
+
+if [[ &quot;$mode&quot; == &quot;--delete&quot; ]]; then
+  find &quot;$dir&quot; -type f -name '*.log' -mtime +&quot;$days&quot; -print -delete
+elif [[ -z &quot;$mode&quot; ]]; then
+  echo &quot;Preview only. Add --delete to remove these files:&quot;
+  find &quot;$dir&quot; -type f -name '*.log' -mtime +&quot;$days&quot; -print
+else
+  usage
+fi</code></pre>
+<p>Make it executable and run the preview:</p>
+<pre class="code" data-lang="bash"><code>chmod +x clean-logs.sh
+./clean-logs.sh /var/log/myapp 14</code></pre>
+<p>Read the list. Only when it shows exactly the files you want gone, run the deletion:</p>
+<pre class="code" data-lang="bash"><code>sudo ./clean-logs.sh /var/log/myapp 14 --delete</code></pre>
+<p>To schedule it, use full paths in cron; see <a href="/how-to/cron-jobs-linux">Cron jobs on Linux</a>.</p>
+<h2 id="check-scripts-with-shellcheck">Check scripts with shellcheck</h2>
+<p><code>shellcheck</code> flags missing quotes and common bugs:</p>
+<pre class="code" data-lang="bash"><code>sudo apt install -y shellcheck
+shellcheck clean-logs.sh</code></pre>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;Permission denied&quot;.</strong> The file isn't executable. Run <code>chmod +x script.sh</code>, or start it with <code>bash script.sh</code>.</p>
+<p><strong>&quot;/bin/bash^M: bad interpreter&quot;.</strong> The file has Windows line endings. Convert it with <code>sed -i 's/\r$//' script.sh</code>.</p>
+<p><strong>&quot;unbound variable&quot;.</strong> <code>set -u</code> caught a variable that was never set, often a missing argument. Use <code>${1:-}</code> for optional values.</p>
+<p><strong>&quot;[[: not found&quot;.</strong> The script ran under <code>sh</code> (dash). Run it with <code>bash</code> or as <code>./script.sh</code> with a Bash shebang.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="should-i-use-bin-bash-or-usr-bin-env-bash">Should I use #!/bin/bash or #!/usr/bin/env bash?</h3>
+<p>Both work on Ubuntu and Debian. <code>#!/usr/bin/env bash</code> finds Bash through <code>PATH</code>, which helps on systems that install it elsewhere.</p>
+<h3 id="what-s-the-difference-between-and">What's the difference between $@ and $*?</h3>
+<p>Quoted, <code>&quot;$@&quot;</code> keeps each argument separate, even ones with spaces, while <code>&quot;$*&quot;</code> joins them into one string. Use <code>&quot;$@&quot;</code> to pass arguments on.</p>
+<h3 id="when-should-i-use-python-instead-of-bash">When should I use Python instead of Bash?</h3>
+<p>When it needs complex data structures, JSON parsing or grows past a few hundred lines. Bash is best for gluing commands together.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/cron-jobs-linux">How to Schedule Jobs on Linux with Cron</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li><li><a href="/how-to/linux-logs-journalctl">How to Read Logs on Linux (journalctl, syslog, dmesg)</a></li><li><a href="/how-to/find-files-linux">How to Find Files in Linux</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

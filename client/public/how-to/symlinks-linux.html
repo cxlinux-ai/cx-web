@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Create a Symbolic Link in Linux (ln -s) | CX Linux</title>
+<meta name="description" content="Create, check, replace and remove symbolic links in Linux with ln -s, swap a release link safely, find broken links, and learn hard vs soft links.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/symlinks-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/symlinks-linux">
+<meta property="og:title" content="How to Create a Symbolic Link in Linux (ln -s) | CX Linux">
+<meta property="og:description" content="Create, check, replace and remove symbolic links in Linux with ln -s, swap a release link safely, find broken links, and learn hard vs soft links.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Create and Manage Symbolic Links in Linux","description":"Create, check, replace and remove symbolic links in Linux with ln -s, swap a release link safely, find broken links, and learn hard vs soft links.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/symlinks-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"symbolic link in linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Create and Manage Symbolic Links in Linux","item":"https://cxlinux.com/how-to/symlinks-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does deleting a symbolic link delete the file?","acceptedAnswer":{"@type":"Answer","text":"No. rm link removes only the link. The target file or directory is untouched."}},{"@type":"Question","name":"Do symbolic links have their own permissions?","acceptedAnswer":{"@type":"Answer","text":"On Linux a symlink always shows lrwxrwxrwx, and those bits are ignored. Access is decided by the target's permissions, and chmod link changes the target."}},{"@type":"Question","name":"Can a symbolic link point to another drive?","acceptedAnswer":{"@type":"Answer","text":"Yes. Symbolic links store a path, so they can point anywhere, including another filesystem. Hard links can't."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Create and Manage Symbolic Links in Linux</li></ol></nav>
+<article>
+<h1>How to Create and Manage Symbolic Links in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>Create a symbolic link with <code>ln -s</code>, giving the target first and the link name second:</p>
+<pre class="code" data-lang="bash"><code>ln -s /opt/app/releases/2026-12-23 /opt/app/current
+ls -l /opt/app/current</code></pre>
+<p><code>ls -l</code> shows the link and where it points: <code>current -&gt; /opt/app/releases/2026-12-23</code>.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;link /opt/app/current to the new release&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="create-links">Create links</h2>
+<div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Link to a file</td><td><code>ln -s /etc/nginx/sites-available/site /etc/nginx/sites-enabled/site</code></td></tr><tr><td>Link to a directory</td><td><code>ln -s /srv/data ~/data</code></td></tr><tr><td>Put a program on your PATH</td><td><code>sudo ln -s /opt/tool/bin/tool /usr/local/bin/tool</code></td></tr><tr><td>Link with the same name in the current folder</td><td><code>ln -s /var/log/nginx</code></td></tr></tbody></table></div>
+<p>Order matters: <code>ln -s TARGET LINK</code>. The target doesn't have to exist; <code>ln</code> creates the link anyway, and it stays broken until the target appears.</p>
+<h2 id="absolute-vs-relative-targets">Absolute vs relative targets</h2>
+<p>A relative target is resolved from the directory the link lives in, not from where you ran <code>ln</code>:</p>
+<pre class="code" data-lang="bash"><code>cd /opt/app
+ln -s releases/2026-12-23 current</code></pre>
+<p>This link keeps working if you move or copy the whole <code>/opt/app</code> tree. An absolute target (<code>/opt/app/releases/2026-12-23</code>) keeps working if you move the link itself. A common mistake is <code>ln -s ../file /tmp/link</code> written from your home directory: the <code>../</code> is resolved from <code>/tmp</code>, so the link is broken.</p>
+<h2 id="check-where-a-link-points">Check where a link points</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Shows</th></tr></thead><tbody><tr><td><code>ls -l link</code></td><td>The link and its stored target</td></tr><tr><td><code>readlink link</code></td><td>The stored target only</td></tr><tr><td><code>readlink -f link</code></td><td>The final, fully resolved absolute path</td></tr><tr><td><code>stat link</code></td><td>Link details, including that it's a symbolic link</td></tr></tbody></table></div>
+<h2 id="replace-a-link">Replace a link</h2>
+<p>To point an existing link at a new target, use <code>-f</code> (replace) and <code>-n</code>:</p>
+<pre class="code" data-lang="bash"><code>ln -sfn /opt/app/releases/2026-12-24 /opt/app/current</code></pre>
+<p><code>-n</code> matters for links to directories. Without it, <code>ln</code> follows <code>current</code> into the old release directory and creates the new link inside it, leaving <code>current</code> unchanged.</p>
+<p>For deploys where nothing may ever see a missing link, create a new link and rename it over the old one, which is a single atomic step:</p>
+<pre class="code" data-lang="bash"><code>ln -sT /opt/app/releases/2026-12-24 /opt/app/current.new &amp;&amp;
+  mv -T /opt/app/current.new /opt/app/current</code></pre>
+<p><code>-T</code> on both commands stops them following an existing link into a directory: if a failed deploy left <code>current.new</code> behind, <code>ln</code> refuses and <code>&amp;&amp;</code> stops the switch, so remove the leftover with <code>rm /opt/app/current.new</code> and run it again. <code>-T</code> also stops <code>mv</code> from moving the new link into the directory that <code>current</code> points to.</p>
+<h2 id="hard-links-vs-symbolic-links">Hard links vs symbolic links</h2>
+<div class="table"><table><thead><tr><th scope="col"></th><th scope="col">Symbolic link</th><th scope="col">Hard link</th></tr></thead><tbody><tr><td>Created with</td><td><code>ln -s target link</code></td><td><code>ln target link</code></td></tr><tr><td>Points to</td><td>A path</td><td>The same file data (inode)</td></tr><tr><td>Works for directories</td><td>Yes</td><td>No</td></tr><tr><td>Crosses filesystems</td><td>Yes</td><td>No</td></tr><tr><td>If the target is deleted</td><td>The link breaks</td><td>The data stays until the last link is removed</td></tr><tr><td><code>ls -l</code> shows</td><td><code>link -&gt; target</code></td><td>A normal file with a link count above 1</td></tr></tbody></table></div>
+<h2 id="find-and-remove-broken-links">Find and remove broken links</h2>
+<p>List links whose target no longer exists:</p>
+<pre class="code" data-lang="bash"><code>find /opt/app -xtype l</code></pre>
+<p>When the list is right, delete them:</p>
+<pre class="code" data-lang="bash"><code>find /opt/app -xtype l -delete</code></pre>
+<p>To remove a single link, use <code>rm current</code> or <code>unlink current</code>. Never add a trailing slash: <code>rm -r current/</code> follows the link and can delete the files inside the target directory.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;ln: failed to create symbolic link 'current': File exists&quot;.</strong> A file or link already has that name. Use <code>ln -sfn</code> to replace a link, or move a real file out of the way first.</p>
+<p><strong>&quot;No such file or directory&quot; when opening the link.</strong> The link is broken, often a relative target resolved from the wrong place. Check with <code>readlink link</code> and recreate it.</p>
+<p><strong>&quot;Too many levels of symbolic links&quot;.</strong> The link points to itself, directly or through other links. Inspect the chain with <code>ls -l</code> and fix the target.</p>
+<p><strong>&quot;ln: failed to create symbolic link: Permission denied&quot;.</strong> You can't write to the directory where the link goes. Use <code>sudo</code> for paths like <code>/usr/local/bin</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="does-deleting-a-symbolic-link-delete-the-file">Does deleting a symbolic link delete the file?</h3>
+<p>No. <code>rm link</code> removes only the link. The target file or directory is untouched.</p>
+<h3 id="do-symbolic-links-have-their-own-permissions">Do symbolic links have their own permissions?</h3>
+<p>On Linux a symlink always shows <code>lrwxrwxrwx</code>, and those bits are ignored. Access is decided by the target's permissions, and <code>chmod link</code> changes the target.</p>
+<h3 id="can-a-symbolic-link-point-to-another-drive">Can a symbolic link point to another drive?</h3>
+<p>Yes. Symbolic links store a path, so they can point anywhere, including another filesystem. Hard links can't.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/copy-files-linux">How to Copy Files and Directories in Linux</a></li><li><a href="/how-to/find-files-linux">How to Find Files in Linux</a></li><li><a href="/how-to/delete-file-linux">How to Delete a File in Linux</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>
