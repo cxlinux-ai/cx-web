@@ -90,13 +90,15 @@ wc -w essay.txt</code></pre>
 <p>With thousands of files, <code>find</code> runs <code>wc</code> more than once, so you can see several <code>total</code> lines. The first command always gives one correct number.</p>
 <h2 id="count-command-output">Count command output</h2>
 <p><code>wc -l</code> counts whatever you send it. For example, count the installed packages:</p>
-<pre class="code" data-lang="bash"><code>dpkg-query -f '.\n' -W | wc -l</code></pre>
+<pre class="code" data-lang="bash"><code>dpkg-query -W -f '${db:Status-Status}\n' | grep -x installed | wc -l</code></pre>
+<p>The <code>grep</code> leaves out removed packages that still have configuration files.</p>
 <p>Count today's error messages in the system journal:</p>
-<pre class="code" data-lang="bash"><code>sudo journalctl -p err --since today -q --no-pager -o cat | wc -l</code></pre>
+<pre class="code" data-lang="bash"><code>sudo journalctl -p err --since today -q --no-pager -o json | wc -l</code></pre>
+<p><code>-o json</code> prints one line per message, so a message that spans several lines counts once.</p>
 <h2 id="count-files-in-a-directory">Count files in a directory</h2>
 <p>Count the files directly inside the current directory, including hidden ones:</p>
 <pre class="code" data-lang="bash"><code>find . -maxdepth 1 -type f -printf '.' | wc -c</code></pre>
-<p>This prints one dot per file and counts the dots, so unusual file names can't throw off the number. Remove <code>-maxdepth 1</code> to include every subfolder, or use <code>-type d</code> to count directories.</p>
+<p>This prints one dot per file and counts the dots, so unusual file names can't throw off the number. Remove <code>-maxdepth 1</code> to include every subfolder, or use <code>-mindepth 1 -type d</code> instead of <code>-type f</code> to count directories. Without <code>-mindepth 1</code>, <code>find</code> also counts the directory you start in.</p>
 <h2 id="find-the-most-common-lines-or-words">Find the most common lines or words</h2>
 <p>Count how often each line appears, most frequent first:</p>
 <pre class="code" data-lang="bash"><code>sort access.log | uniq -c | sort -rn | head</code></pre>

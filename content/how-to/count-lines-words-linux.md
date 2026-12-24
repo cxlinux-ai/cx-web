@@ -83,14 +83,18 @@ With thousands of files, `find` runs `wc` more than once, so you can see several
 `wc -l` counts whatever you send it. For example, count the installed packages:
 
 ```bash
-dpkg-query -f '.\n' -W | wc -l
+dpkg-query -W -f '${db:Status-Status}\n' | grep -x installed | wc -l
 ```
+
+The `grep` leaves out removed packages that still have configuration files.
 
 Count today's error messages in the system journal:
 
 ```bash
-sudo journalctl -p err --since today -q --no-pager -o cat | wc -l
+sudo journalctl -p err --since today -q --no-pager -o json | wc -l
 ```
+
+`-o json` prints one line per message, so a message that spans several lines counts once.
 
 ## Count files in a directory
 
@@ -100,7 +104,7 @@ Count the files directly inside the current directory, including hidden ones:
 find . -maxdepth 1 -type f -printf '.' | wc -c
 ```
 
-This prints one dot per file and counts the dots, so unusual file names can't throw off the number. Remove `-maxdepth 1` to include every subfolder, or use `-type d` to count directories.
+This prints one dot per file and counts the dots, so unusual file names can't throw off the number. Remove `-maxdepth 1` to include every subfolder, or use `-mindepth 1 -type d` instead of `-type f` to count directories. Without `-mindepth 1`, `find` also counts the directory you start in.
 
 ## Find the most common lines or words
 

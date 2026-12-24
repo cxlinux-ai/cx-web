@@ -84,7 +84,10 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <p>If you want all of those gone:</p>
 <pre class="code" data-lang="bash"><code>pkill node</code></pre>
 <div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Matches</th></tr></thead><tbody><tr><td><code>pkill node</code></td><td>Any process name that contains <code>node</code></td></tr><tr><td><code>pkill -x node</code></td><td>Exactly <code>node</code></td></tr><tr><td><code>pkill -f 'node server.js'</code></td><td>The full command line</td></tr><tr><td><code>pkill -u alice</code></td><td>Every process of the user <code>alice</code></td></tr><tr><td><code>killall node</code></td><td>Exactly <code>node</code>, like <code>pkill -x</code></td></tr></tbody></table></div>
-<p>Preview <code>pkill -f</code> with <code>pgrep -af</code> and the same text. It can match more than you expect, such as an editor that has <code>server.js</code> open.</p>
+<p><code>pgrep</code> takes the same options, so preview these two as well. <code>-f</code> can match more than you expect, such as an editor that has <code>server.js</code> open:</p>
+<pre class="code" data-lang="bash"><code>pgrep -af 'node server.js'</code></pre>
+<p><code>-u</code> matches everything the user runs, including their login session:</p>
+<pre class="code" data-lang="bash"><code>pgrep -a -u alice</code></pre>
 <h2 id="kill-the-process-on-a-port">Kill the process on a port</h2>
 <p>This is the fix for &quot;Address already in use&quot;. See what's listening on port 3000:</p>
 <pre class="code" data-lang="bash"><code>sudo ss -ltnp 'sport = :3000'</code></pre>

@@ -85,13 +85,15 @@ sudo ncdu -x /</code></pre>
 <pre class="code" data-lang="bash"><code>sudo find / -xdev -type f -size +500M -exec ls -lh {} +</code></pre>
 <h2 id="free-up-space-safely">Free up space safely</h2>
 <p>Check how much each of these uses before you clear it.</p>
-<p><strong>Downloaded packages.</strong> APT keeps copies that it can download again:</p>
-<pre class="code" data-lang="bash"><code>sudo du -sh /var/cache/apt/archives
-sudo apt clean</code></pre>
+<p><strong>Downloaded packages.</strong> APT keeps copies that it can download again. See their size:</p>
+<pre class="code" data-lang="bash"><code>sudo du -sh /var/cache/apt/archives</code></pre>
+<p>If it's worth clearing, delete them:</p>
+<pre class="code" data-lang="bash"><code>sudo apt clean</code></pre>
 <p><strong>The system journal.</strong> See its size:</p>
 <pre class="code" data-lang="bash"><code>journalctl --disk-usage</code></pre>
-<p>Then keep only the newest 500 MB:</p>
-<pre class="code" data-lang="bash"><code>sudo journalctl --vacuum-size=500M</code></pre>
+<p>Then delete the oldest archived logs until about 500 MB of them is left:</p>
+<pre class="code" data-lang="bash"><code>sudo journalctl --rotate --vacuum-size=500M</code></pre>
+<p>Vacuuming only touches archived files. <code>--rotate</code> archives the current ones first, so they count too.</p>
 <p><strong>Packages nothing needs any more, including old kernels.</strong> Read the preview first:</p>
 <pre class="code" data-lang="bash"><code>apt-get -s autoremove</code></pre>
 <p>If the list looks right, remove them:</p>

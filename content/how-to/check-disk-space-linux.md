@@ -65,10 +65,15 @@ sudo find / -xdev -type f -size +500M -exec ls -lh {} +
 
 Check how much each of these uses before you clear it.
 
-**Downloaded packages.** APT keeps copies that it can download again:
+**Downloaded packages.** APT keeps copies that it can download again. See their size:
 
 ```bash
 sudo du -sh /var/cache/apt/archives
+```
+
+If it's worth clearing, delete them:
+
+```bash
 sudo apt clean
 ```
 
@@ -78,11 +83,13 @@ sudo apt clean
 journalctl --disk-usage
 ```
 
-Then keep only the newest 500 MB:
+Then delete the oldest archived logs until about 500 MB of them is left:
 
 ```bash
-sudo journalctl --vacuum-size=500M
+sudo journalctl --rotate --vacuum-size=500M
 ```
+
+Vacuuming only touches archived files. `--rotate` archives the current ones first, so they count too.
 
 **Packages nothing needs any more, including old kernels.** Read the preview first:
 

@@ -32,13 +32,19 @@ On Ubuntu and Debian, the standard `~/.bashrc` reads `~/.bash_aliases` if that f
 grep -n bash_aliases ~/.bashrc
 ```
 
-If nothing is printed, put your aliases straight into `~/.bashrc`. Open the file, add one alias per line, and save it:
+If it prints a line, open `~/.bash_aliases`, add one alias per line, and save it:
 
 ```bash
 nano ~/.bash_aliases
 ```
 
-New terminals pick up the change. Terminals that are already open need `source ~/.bash_aliases`.
+If nothing is printed, add the aliases at the end of `~/.bashrc` instead:
+
+```bash
+nano ~/.bashrc
+```
+
+New terminals pick up the change. In terminals that are already open, run `source` with the file you edited, such as `source ~/.bash_aliases`.
 
 ## Useful aliases to start with
 

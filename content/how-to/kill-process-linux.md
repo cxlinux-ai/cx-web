@@ -67,7 +67,18 @@ pkill node
 | `pkill -u alice` | Every process of the user `alice` |
 | `killall node` | Exactly `node`, like `pkill -x` |
 
-Preview `pkill -f` with `pgrep -af` and the same text. It can match more than you expect, such as an editor that has `server.js` open.
+`pgrep` takes the same options, so preview these two as well. `-f` can match more than you expect, such as an editor that has `server.js` open:
+
+```bash
+pgrep -af 'node server.js'
+```
+
+`-u` matches everything the user runs, including their login session:
+
+```bash
+pgrep -a -u alice
+```
+
 
 ## Kill the process on a port
 

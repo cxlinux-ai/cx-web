@@ -75,12 +75,14 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Changes</th></tr></thead><tbody><tr><td><code>sudo chown alice file</code></td><td>Owner only</td></tr><tr><td><code>sudo chown alice:devs file</code></td><td>Owner and group</td></tr><tr><td><code>sudo chown alice: file</code></td><td>Owner, and the group to Alice's own login group</td></tr><tr><td><code>sudo chown :devs file</code></td><td>Group only</td></tr><tr><td><code>sudo chown -R alice:devs folder</code></td><td>Everything in the folder</td></tr><tr><td><code>sudo chown --reference=old.txt new.txt</code></td><td>Copies owner and group from another file</td></tr></tbody></table></div>
 <p>You can change the group of your own files without <code>sudo</code>, as long as you belong to the new group: <code>chgrp devs file</code>.</p>
 <h2 id="change-a-whole-folder">Change a whole folder</h2>
-<p>A recursive change has no undo, so look at what would change first. This lists everything that doesn't belong to <code>alice</code> yet:</p>
-<pre class="code" data-lang="bash"><code>sudo find /srv/app ! -user alice -ls</code></pre>
+<p>A recursive change has no undo, so look at what would change first. This lists everything whose owner or group isn't <code>alice</code> yet:</p>
+<pre class="code" data-lang="bash"><code>sudo find /srv/app \( ! -user alice -o ! -group alice \) -ls</code></pre>
 <p>If the path and the list are right, apply it:</p>
 <pre class="code" data-lang="bash"><code>sudo chown -R alice:alice /srv/app</code></pre>
 <ul><li>Type the full path. <code>sudo chown -R alice .</code> in the wrong directory changes the wrong files.</li><li>Never run it on <code>/</code>, <code>/etc</code>, <code>/usr</code> or <code>/var</code>. Programs such as <code>sudo</code> stop working when root no longer owns their files.</li><li>Symbolic links inside the folder are changed themselves, and the files they point to are left alone.</li></ul>
-<p>To change only files that belong to one particular user, and leave the rest:</p>
+<p>To change only files that belong to one particular user, list them first:</p>
+<pre class="code" data-lang="bash"><code>sudo find /srv/app -user bob -ls</code></pre>
+<p>Then change those and leave the rest:</p>
 <pre class="code" data-lang="bash"><code>sudo chown -R --from=bob alice /srv/app</code></pre>
 <h2 id="fix-ownership-for-a-web-server">Fix ownership for a web server</h2>
 <p>Nginx and Apache run as <code>www-data</code> on Ubuntu and Debian. The site's code doesn't have to belong to that account. It's safer when it doesn't, because a break-in then can't rewrite your site. Give <code>www-data</code> only the folders it must write to. Look first:</p>
@@ -91,9 +93,9 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <p>Files written by a container often belong to a number, such as <code>999</code> or <code>1000</code>. Linux stores owners as numbers, and the container's user may have no name on the host. Show the numbers:</p>
 <pre class="code" data-lang="bash"><code>ls -ln ./data</code></pre>
 <p>Find the user ID that the container runs as, then use the number directly:</p>
-<pre class="code" data-lang="bash"><code>docker exec mycontainer id
-sudo chown -R 1000:1000 ./data</code></pre>
-<p>Replace <code>1000:1000</code> with the <code>uid</code> and <code>gid</code> that the first command prints.</p>
+<pre class="code" data-lang="bash"><code>docker exec mycontainer id</code></pre>
+<pre class="code" data-lang="bash"><code>sudo chown -R 1000:1000 ./data</code></pre>
+<p>Replace <code>1000:1000</code> with the <code>uid</code> and <code>gid</code> that <code>id</code> prints.</p>
 <h2 id="fix-files-that-sudo-left-owned-by-root">Fix files that sudo left owned by root</h2>
 <p>If you ran an editor or a build with <code>sudo</code> in your home directory, some files now belong to root. Find them:</p>
 <pre class="code" data-lang="bash"><code>find ~ -user root -ls</code></pre>

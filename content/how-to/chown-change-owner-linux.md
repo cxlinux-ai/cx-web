@@ -40,10 +40,10 @@ You can change the group of your own files without `sudo`, as long as you belong
 
 ## Change a whole folder
 
-A recursive change has no undo, so look at what would change first. This lists everything that doesn't belong to `alice` yet:
+A recursive change has no undo, so look at what would change first. This lists everything whose owner or group isn't `alice` yet:
 
 ```bash
-sudo find /srv/app ! -user alice -ls
+sudo find /srv/app \( ! -user alice -o ! -group alice \) -ls
 ```
 
 If the path and the list are right, apply it:
@@ -56,7 +56,13 @@ sudo chown -R alice:alice /srv/app
 - Never run it on `/`, `/etc`, `/usr` or `/var`. Programs such as `sudo` stop working when root no longer owns their files.
 - Symbolic links inside the folder are changed themselves, and the files they point to are left alone.
 
-To change only files that belong to one particular user, and leave the rest:
+To change only files that belong to one particular user, list them first:
+
+```bash
+sudo find /srv/app -user bob -ls
+```
+
+Then change those and leave the rest:
 
 ```bash
 sudo chown -R --from=bob alice /srv/app
@@ -88,10 +94,13 @@ Find the user ID that the container runs as, then use the number directly:
 
 ```bash
 docker exec mycontainer id
+```
+
+```bash
 sudo chown -R 1000:1000 ./data
 ```
 
-Replace `1000:1000` with the `uid` and `gid` that the first command prints.
+Replace `1000:1000` with the `uid` and `gid` that `id` prints.
 
 ## Fix files that sudo left owned by root
 

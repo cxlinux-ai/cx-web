@@ -105,7 +105,7 @@ sudoedit /etc/ssh/sshd_config</code></pre>
 <p>For your user only, add <code>export EDITOR=vim</code> to <code>~/.profile</code>. <a href="/how-to/environment-variables-path-linux">How to Set Environment Variables</a> explains how that works.</p>
 <h2 id="common-errors">Common errors</h2>
 <p><strong>&quot;File is unwritable&quot; or &quot;Permission denied&quot; when you save.</strong> You opened a protected file without rights. In <code>nano</code>, press <code>Ctrl+O</code> and save it under <code>/tmp/myfile</code>. In <code>vim</code>, use <code>:w /tmp/myfile</code>. Then open the original with <code>sudoedit</code> and copy your changes over.</p>
-<p><strong>&quot;Found a swap file&quot; in vim.</strong> The file is open in another window, or <code>vim</code> was cut off earlier. Press <code>R</code> to recover the changes and save them, then delete the <code>.swp</code> file that the message names.</p>
+<p><strong>&quot;Found a swap file&quot; in vim.</strong> The file is open in another <code>vim</code>, or <code>vim</code> was cut off earlier. If the message says the process is still running, press <code>Q</code> to quit and go back to that session. Only if that session has ended, press <code>R</code> to recover the changes, save them, and then delete the <code>.swp</code> file that the message names.</p>
 <p><strong>The terminal freezes after <code>Ctrl+S</code>.</strong> That key can pause the output. Press <code>Ctrl+Q</code> to continue.</p>
 <p><strong><code>bash\r: No such file or directory</code> when you run a script.</strong> It was saved on Windows with different line endings. Fix it with <code>sed -i 's/\r$//' script.sh</code>.</p>
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>

@@ -74,9 +74,11 @@ source ~/.bash_aliases</code></pre>
 <h2 id="make-aliases-permanent">Make aliases permanent</h2>
 <p>On Ubuntu and Debian, the standard <code>~/.bashrc</code> reads <code>~/.bash_aliases</code> if that file exists. Check that yours does:</p>
 <pre class="code" data-lang="bash"><code>grep -n bash_aliases ~/.bashrc</code></pre>
-<p>If nothing is printed, put your aliases straight into <code>~/.bashrc</code>. Open the file, add one alias per line, and save it:</p>
+<p>If it prints a line, open <code>~/.bash_aliases</code>, add one alias per line, and save it:</p>
 <pre class="code" data-lang="bash"><code>nano ~/.bash_aliases</code></pre>
-<p>New terminals pick up the change. Terminals that are already open need <code>source ~/.bash_aliases</code>.</p>
+<p>If nothing is printed, add the aliases at the end of <code>~/.bashrc</code> instead:</p>
+<pre class="code" data-lang="bash"><code>nano ~/.bashrc</code></pre>
+<p>New terminals pick up the change. In terminals that are already open, run <code>source</code> with the file you edited, such as <code>source ~/.bash_aliases</code>.</p>
 <h2 id="useful-aliases-to-start-with">Useful aliases to start with</h2>
 <pre class="code" data-lang="bash"><code>alias ll='ls -alF'
 alias ..='cd ..'

@@ -49,16 +49,25 @@ sudo loginctl terminate-user alice
 
 A message that the user isn't logged in is fine. If `ps -u alice` still lists anything, end it with `sudo pkill -u alice`.
 
-**Back up the home directory:**
+**Find the home directory.** It's the sixth field, and it isn't always `/home/alice`:
+
+```bash
+getent passwd alice
+```
+
+**Back it up.** `-C` takes the parent folder, so for `/home/staff/alice` use `-C /home/staff alice`:
 
 ```bash
 sudo tar -czf /root/alice-home.tar.gz -C /home alice
-sudo tar -tzf /root/alice-home.tar.gz | head
 ```
 
-The second command lists the start of the archive, so you know it's readable.
+If `tar` reports an error, fix it and run it again. Then read the whole archive to check it:
 
-**Delete the account and the home directory.** Only do this once the backup is good:
+```bash
+sudo tar -tzf /root/alice-home.tar.gz > /dev/null && echo "Archive is readable"
+```
+
+**Delete the account and the home directory.** Only do this once both backup steps finish without errors:
 
 ```bash
 sudo deluser --remove-home alice
@@ -84,6 +93,8 @@ Files outside the home directory stay on disk. Search **before** you delete the 
 ```bash
 sudo find / -xdev -user alice -not -path '/home/alice/*'
 ```
+
+Use the home directory that `getent` showed.
 
 `-xdev` stays on one filesystem, so repeat the search for other mounted drives, such as `/data`.
 

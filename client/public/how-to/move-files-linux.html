@@ -87,20 +87,26 @@ mv -iv -- *.pdf archive/</code></pre>
 <pre class="code" data-lang="bash"><code>find . -maxdepth 1 -type f -name '*.log' -mtime +30 -exec mv -nv -t archive/ {} +</code></pre>
 <p><code>-n</code> skips a file if one with that name is already in <code>archive</code>.</p>
 <h2 id="move-everything-including-hidden-files">Move everything, including hidden files</h2>
-<p><code>*</code> doesn't match names that start with a dot. In bash, turn that on inside parentheses so the setting ends with the command:</p>
+<p><code>*</code> doesn't match names that start with a dot. In bash, turn that on inside parentheses so the setting ends with the command. Preview the list first:</p>
+<pre class="code" data-lang="bash"><code>(shopt -s dotglob; ls -d -- old-site/*)</code></pre>
+<p>Then move everything:</p>
 <pre class="code" data-lang="bash"><code>(shopt -s dotglob; mv -iv -- old-site/* new-site/)</code></pre>
 <p>Check that nothing was left behind:</p>
 <pre class="code" data-lang="bash"><code>ls -A old-site</code></pre>
 <h2 id="move-files-to-another-drive">Move files to another drive</h2>
-<p>Inside one filesystem, <code>mv</code> only changes the name, so it's instant at any size. Between drives, it copies everything and then deletes the original. For a large move, <code>rsync</code> is safer because you can stop it, continue later and check the result:</p>
-<pre class="code" data-lang="bash"><code>rsync -a --info=progress2 /home/alice/videos/ /mnt/backup/videos/</code></pre>
+<p>Inside one filesystem, <code>mv</code> only changes the name, so it's instant at any size. Between drives, it copies everything and then deletes the original. For a large move, <code>rsync</code> is safer because you can stop it, continue later and check the result.</p>
+<p>First stop any program that writes to the folder, and keep it stopped until you've removed the original. Then preview the copy. <code>-n</code> means that nothing is changed:</p>
+<pre class="code" data-lang="bash"><code>rsync -aHAXn --itemize-changes /home/alice/videos/ /mnt/backup/videos/</code></pre>
+<p>Lines with <code>+++++++++</code> are new files. A line such as <code>&gt;f.st......</code> is a file that already exists in the target and would be replaced. Rename or move that one first if you want to keep it. Then copy:</p>
+<pre class="code" data-lang="bash"><code>rsync -aHAX --info=progress2 /home/alice/videos/ /mnt/backup/videos/</code></pre>
 <p>Compare the two sides by content. No output means that they match:</p>
-<pre class="code" data-lang="bash"><code>rsync -anc --itemize-changes /home/alice/videos/ /mnt/backup/videos/</code></pre>
-<p>Only then <a href="/how-to/remove-directory-linux">remove the original directory</a>. To move files to another computer, see <a href="/how-to/transfer-files-scp-rsync">How to Transfer Files with scp and rsync</a>.</p>
+<pre class="code" data-lang="bash"><code>rsync -aHAXnc --itemize-changes /home/alice/videos/ /mnt/backup/videos/</code></pre>
+<p><code>-H</code>, <code>-A</code> and <code>-X</code> keep hard links, access control lists and extended attributes. Use <code>sudo</code> if the files belong to other users. Drives formatted as exFAT or FAT32 can't store owners, permissions or links, so pack the folder into a <a href="/how-to/extract-tar-zip-linux">tar archive</a> if you need to keep those.</p>
+<p>Only when the comparison is empty, <a href="/how-to/remove-directory-linux">remove the original directory</a>. To move files to another computer, see <a href="/how-to/transfer-files-scp-rsync">How to Transfer Files with scp and rsync</a>.</p>
 <h2 id="common-errors">Common errors</h2>
 <p><strong>&quot;mv: cannot stat 'report.pdf': No such file or directory&quot;.</strong> The name or the current folder is wrong. Check with <code>pwd</code> and <code>ls</code>, and put quotes around names with spaces.</p>
 <p><strong>&quot;mv: cannot move 'photos' to a subdirectory of itself&quot;.</strong> The target is inside the folder you're moving. This often happens with <code>mv * new-folder/</code>, where <code>*</code> also matches <code>new-folder</code>. The other files are still moved.</p>
-<p><strong>&quot;mv: cannot overwrite 'dir/photos': Directory not empty&quot;.</strong> <code>mv</code> doesn't merge directories. Copy the contents across with <code>rsync -a photos/ dir/photos/</code>, check them, then remove the original.</p>
+<p><strong>&quot;mv: cannot overwrite 'dir/photos': Directory not empty&quot;.</strong> <code>mv</code> doesn't merge directories. Preview, copy and compare <code>photos/</code> and <code>dir/photos/</code> with the <code>rsync</code> steps above, then remove the original.</p>
 <p><strong>&quot;Permission denied&quot;.</strong> You need write permission on both the source folder and the target folder. For system paths, use <code>sudo</code>.</p>
 <h2 id="frequently-asked-questions">Frequently asked questions</h2>
 <h3 id="what-is-the-difference-between-mv-and-cp">What is the difference between mv and cp?</h3>

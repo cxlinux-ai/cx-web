@@ -44,10 +44,17 @@ If AMD or Intel graphics are slow or missing, update the system first. A very ne
 
 ## Install NVIDIA drivers on Ubuntu
 
-Update the system and restart if a new kernel was installed:
+Refresh the package lists and see what an upgrade would change:
 
 ```bash
-sudo apt update && sudo apt upgrade
+sudo apt update
+apt-get -s --with-new-pkgs upgrade
+```
+
+If the list looks right, upgrade, then restart if a new kernel was installed:
+
+```bash
+sudo apt upgrade
 ```
 
 **Desktop or gaming.** `ubuntu-drivers install` picks the recommended version. To choose one yourself, use a number from the list:
@@ -88,7 +95,19 @@ NVIDIA's driver is in Debian's `non-free` section. Check whether APT can see it:
 apt-cache policy nvidia-driver
 ```
 
-If the candidate is `(none)`, or nothing is printed, add `contrib non-free non-free-firmware` after `main` in your Debian sources. They're in `/etc/apt/sources.list` or `/etc/apt/sources.list.d/debian.sources`. Then install the kernel headers and the driver:
+If the candidate is `(none)`, or nothing is printed, add `contrib non-free non-free-firmware` after `main` in your Debian sources. They're in `/etc/apt/sources.list` or `/etc/apt/sources.list.d/debian.sources`. The driver is built for your kernel, so you need the headers for the same kernel type. Check which one is running:
+
+```bash
+uname -r
+```
+
+| The name ends in | Headers package |
+|---|---|
+| `cloud-amd64` | `linux-headers-cloud-amd64` |
+| `rt-amd64` | `linux-headers-rt-amd64` |
+| `amd64` only | `linux-headers-amd64` |
+
+Install that package with the driver. For the standard kernel:
 
 ```bash
 sudo apt update
@@ -150,7 +169,7 @@ At the next restart, a blue screen appears. Choose **Enroll MOK**, then **Contin
 
 **A black screen after the installation.** Choose recovery mode in the boot menu's advanced options, open a root shell, and remove the driver as shown below.
 
-**The driver stopped working after a kernel update.** The headers for the new kernel are probably missing. On Ubuntu, run `sudo apt install linux-headers-$(uname -r)`. On Debian, install `linux-headers-amd64`.
+**The driver stopped working after a kernel update.** The headers for the new kernel are probably missing. On Ubuntu, run `sudo apt install linux-headers-$(uname -r)`. On Debian, install the headers package that matches your kernel type, as shown in the Debian section above.
 
 ## Remove the NVIDIA driver
 

@@ -78,7 +78,7 @@ sudoedit /etc/environment
 Add plain `NAME=value` lines:
 
 ```text
-HTTP_PROXY=http://proxy.example.com:3128
+http_proxy=http://proxy.example.com:3128
 ```
 
 This file isn't a shell script. Don't write `export`, and don't refer to other variables: `$PATH` isn't filled in. If you need shell syntax, create a file that ends in `.sh` in `/etc/profile.d/`, which login shells read.
@@ -99,12 +99,19 @@ Environment=LOG_LEVEL=info
 EnvironmentFile=/etc/myapp/env
 ```
 
-Create `/etc/myapp/env` before you continue, or leave that line out. A service whose `EnvironmentFile` is missing won't start. Then restart the service and check what it got:
+Create `/etc/myapp/env` before you continue, or leave that line out. A service whose `EnvironmentFile` is missing won't start. Then restart the service:
 
 ```bash
 sudo systemctl restart myapp
-systemctl show myapp -p Environment -p EnvironmentFiles
 ```
+
+Check which variables the running process has. This prints only the names, so no secrets end up on your screen:
+
+```bash
+sudo cat /proc/$(systemctl show -p MainPID --value myapp)/environ | tr '\0' '\n' | cut -d= -f1
+```
+
+`systemctl show myapp -p Environment` isn't enough. It shows what the unit file sets, not what was loaded from the `EnvironmentFile`.
 
 `Environment=` values are visible to every user on the machine. Put secrets in the `EnvironmentFile`, owned by root with mode 600.
 
@@ -113,8 +120,10 @@ systemctl show myapp -p Environment -p EnvironmentFiles
 `sudo` removes most of your variables and uses its own `PATH`. Pass the ones you need by name:
 
 ```bash
-sudo --preserve-env=HTTP_PROXY apt update
+sudo --preserve-env=http_proxy apt update
 ```
+
+Write `http_proxy` in lowercase. APT and `curl` ignore `HTTP_PROXY`.
 
 Cron jobs start with very few variables and a short `PATH`. Set what you need at the top of the crontab, or use full paths. See [How to Schedule Jobs with Cron](/how-to/cron-jobs-linux).
 

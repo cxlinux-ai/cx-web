@@ -53,23 +53,22 @@ The change applies the next time Alice logs in. See [How to Use sudo and root](/
 
 ## Let the user log in with an SSH key
 
-Create the `.ssh` directory with the right owner and permissions:
+Run these steps as the new user with `sudo -u alice`, not as root. Alice controls that folder, and root would follow any link placed in it. Create the `.ssh` directory:
 
 ```bash
-sudo install -d -m 700 -o alice -g alice /home/alice/.ssh
+sudo -u alice mkdir -p -m 700 /home/alice/.ssh
 ```
 
 Add their **public** key, the line that ends in `.pub` on their computer. Replace the example key with theirs:
 
 ```bash
-echo 'ssh-ed25519 AAAAC3example alice@laptop' | sudo tee -a /home/alice/.ssh/authorized_keys
+echo 'ssh-ed25519 AAAAC3example alice@laptop' | sudo -u alice tee -a /home/alice/.ssh/authorized_keys
 ```
 
-Set the owner and permissions, because SSH ignores key files that other users can write to:
+Limit the permissions, because SSH ignores key files that other users can write to:
 
 ```bash
-sudo chown alice:alice /home/alice/.ssh/authorized_keys
-sudo chmod 600 /home/alice/.ssh/authorized_keys
+sudo -u alice chmod 600 /home/alice/.ssh/authorized_keys
 ```
 
 If the user will only ever use a key, create the account without a password:

@@ -77,8 +77,11 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <div class="table"><table><thead><tr><th scope="col">Card</th><th scope="col">Driver</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Intel</td><td><code>i915</code> or <code>xe</code></td><td>Nothing. It's part of Linux</td></tr><tr><td>AMD</td><td><code>amdgpu</code></td><td>Nothing. It's part of Linux</td></tr><tr><td>NVIDIA</td><td><code>nouveau</code></td><td>Works for a basic desktop. Install NVIDIA's driver for games, CUDA and AI</td></tr><tr><td>NVIDIA</td><td><code>nvidia</code></td><td>NVIDIA's driver is already active</td></tr></tbody></table></div>
 <p>If AMD or Intel graphics are slow or missing, update the system first. A very new card may need a newer kernel and firmware than your release has.</p>
 <h2 id="install-nvidia-drivers-on-ubuntu">Install NVIDIA drivers on Ubuntu</h2>
-<p>Update the system and restart if a new kernel was installed:</p>
-<pre class="code" data-lang="bash"><code>sudo apt update &amp;&amp; sudo apt upgrade</code></pre>
+<p>Refresh the package lists and see what an upgrade would change:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+apt-get -s --with-new-pkgs upgrade</code></pre>
+<p>If the list looks right, upgrade, then restart if a new kernel was installed:</p>
+<pre class="code" data-lang="bash"><code>sudo apt upgrade</code></pre>
 <p><strong>Desktop or gaming.</strong> <code>ubuntu-drivers install</code> picks the recommended version. To choose one yourself, use a number from the list:</p>
 <pre class="code" data-lang="bash"><code>sudo ubuntu-drivers install nvidia:595</code></pre>
 <p><strong>Server, CUDA or AI.</strong> Use the server drivers, which are supported for longer:</p>
@@ -92,7 +95,10 @@ footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}f
 <h2 id="install-nvidia-drivers-on-debian">Install NVIDIA drivers on Debian</h2>
 <p>NVIDIA's driver is in Debian's <code>non-free</code> section. Check whether APT can see it:</p>
 <pre class="code" data-lang="bash"><code>apt-cache policy nvidia-driver</code></pre>
-<p>If the candidate is <code>(none)</code>, or nothing is printed, add <code>contrib non-free non-free-firmware</code> after <code>main</code> in your Debian sources. They're in <code>/etc/apt/sources.list</code> or <code>/etc/apt/sources.list.d/debian.sources</code>. Then install the kernel headers and the driver:</p>
+<p>If the candidate is <code>(none)</code>, or nothing is printed, add <code>contrib non-free non-free-firmware</code> after <code>main</code> in your Debian sources. They're in <code>/etc/apt/sources.list</code> or <code>/etc/apt/sources.list.d/debian.sources</code>. The driver is built for your kernel, so you need the headers for the same kernel type. Check which one is running:</p>
+<pre class="code" data-lang="bash"><code>uname -r</code></pre>
+<div class="table"><table><thead><tr><th scope="col">The name ends in</th><th scope="col">Headers package</th></tr></thead><tbody><tr><td><code>cloud-amd64</code></td><td><code>linux-headers-cloud-amd64</code></td></tr><tr><td><code>rt-amd64</code></td><td><code>linux-headers-rt-amd64</code></td></tr><tr><td><code>amd64</code> only</td><td><code>linux-headers-amd64</code></td></tr></tbody></table></div>
+<p>Install that package with the driver. For the standard kernel:</p>
 <pre class="code" data-lang="bash"><code>sudo apt update
 sudo apt install linux-headers-amd64 nvidia-driver nvidia-smi</code></pre>
 <p>Restart afterwards. Debian 13 ships driver 550 and Debian 12 ships 535. Newer cards, such as the GeForce RTX 50 series, need a later driver than either, which NVIDIA offers in its own <a href="/how-to/add-apt-repository">APT repository</a>.</p>
@@ -116,7 +122,7 @@ glxinfo -B</code></pre>
 <p><strong>&quot;NVIDIA-SMI has failed because it couldn't communicate with the NVIDIA driver&quot;.</strong> The driver isn't loaded. Restart first. If it still fails, check Secure Boot, and look for a failed build with <code>sudo dkms status</code>.</p>
 <p><strong>&quot;Failed to initialize NVML: Driver/library version mismatch&quot;.</strong> An update replaced the driver while the old one was running. Restart the computer.</p>
 <p><strong>A black screen after the installation.</strong> Choose recovery mode in the boot menu's advanced options, open a root shell, and remove the driver as shown below.</p>
-<p><strong>The driver stopped working after a kernel update.</strong> The headers for the new kernel are probably missing. On Ubuntu, run <code>sudo apt install linux-headers-$(uname -r)</code>. On Debian, install <code>linux-headers-amd64</code>.</p>
+<p><strong>The driver stopped working after a kernel update.</strong> The headers for the new kernel are probably missing. On Ubuntu, run <code>sudo apt install linux-headers-$(uname -r)</code>. On Debian, install the headers package that matches your kernel type, as shown in the Debian section above.</p>
 <h2 id="remove-the-nvidia-driver">Remove the NVIDIA driver</h2>
 <p>Simulate it first, and read the list for anything you want to keep, such as CUDA packages:</p>
 <pre class="code" data-lang="bash"><code>apt-get -s purge '*nvidia*'</code></pre>

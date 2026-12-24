@@ -90,7 +90,7 @@ printenv</code></pre>
 <p>Edit <code>/etc/environment</code>:</p>
 <pre class="code" data-lang="bash"><code>sudoedit /etc/environment</code></pre>
 <p>Add plain <code>NAME=value</code> lines:</p>
-<pre class="code" data-lang="text"><code>HTTP_PROXY=http://proxy.example.com:3128</code></pre>
+<pre class="code" data-lang="text"><code>http_proxy=http://proxy.example.com:3128</code></pre>
 <p>This file isn't a shell script. Don't write <code>export</code>, and don't refer to other variables: <code>$PATH</code> isn't filled in. If you need shell syntax, create a file that ends in <code>.sh</code> in <code>/etc/profile.d/</code>, which login shells read.</p>
 <h2 id="set-a-variable-for-a-systemd-service">Set a variable for a systemd service</h2>
 <p>Services don't read <code>~/.profile</code> or <code>/etc/environment</code>. Create an override for the unit:</p>
@@ -99,13 +99,16 @@ printenv</code></pre>
 <pre class="code" data-lang="ini"><code>[Service]
 Environment=LOG_LEVEL=info
 EnvironmentFile=/etc/myapp/env</code></pre>
-<p>Create <code>/etc/myapp/env</code> before you continue, or leave that line out. A service whose <code>EnvironmentFile</code> is missing won't start. Then restart the service and check what it got:</p>
-<pre class="code" data-lang="bash"><code>sudo systemctl restart myapp
-systemctl show myapp -p Environment -p EnvironmentFiles</code></pre>
+<p>Create <code>/etc/myapp/env</code> before you continue, or leave that line out. A service whose <code>EnvironmentFile</code> is missing won't start. Then restart the service:</p>
+<pre class="code" data-lang="bash"><code>sudo systemctl restart myapp</code></pre>
+<p>Check which variables the running process has. This prints only the names, so no secrets end up on your screen:</p>
+<pre class="code" data-lang="bash"><code>sudo cat /proc/$(systemctl show -p MainPID --value myapp)/environ | tr '\0' '\n' | cut -d= -f1</code></pre>
+<p><code>systemctl show myapp -p Environment</code> isn't enough. It shows what the unit file sets, not what was loaded from the <code>EnvironmentFile</code>.</p>
 <p><code>Environment=</code> values are visible to every user on the machine. Put secrets in the <code>EnvironmentFile</code>, owned by root with mode 600.</p>
 <h2 id="variables-with-sudo-and-cron">Variables with sudo and cron</h2>
 <p><code>sudo</code> removes most of your variables and uses its own <code>PATH</code>. Pass the ones you need by name:</p>
-<pre class="code" data-lang="bash"><code>sudo --preserve-env=HTTP_PROXY apt update</code></pre>
+<pre class="code" data-lang="bash"><code>sudo --preserve-env=http_proxy apt update</code></pre>
+<p>Write <code>http_proxy</code> in lowercase. APT and <code>curl</code> ignore <code>HTTP_PROXY</code>.</p>
 <p>Cron jobs start with very few variables and a short <code>PATH</code>. Set what you need at the top of the crontab, or use full paths. See <a href="/how-to/cron-jobs-linux">How to Schedule Jobs with Cron</a>.</p>
 <h2 id="remove-a-variable">Remove a variable</h2>
 <pre class="code" data-lang="bash"><code>unset EDITOR</code></pre>

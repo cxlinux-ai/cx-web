@@ -94,7 +94,7 @@ Keep dots out of the file name, because `sudo` skips files in `/etc/sudoers.d` t
 Ubuntu 25.10 and 26.04 use `sudo-rs`, a rewrite of `sudo` in Rust. Everyday commands and the sudoers file work the same. The differences you may notice:
 
 - The prompt reads `[sudo: authenticate] Password:`, and typing shows asterisks.
-- `sudo -E` is ignored with a warning. Name the variables instead: `sudo --preserve-env=HTTP_PROXY command`.
+- `sudo -E` is ignored with a warning. Name the variables instead: `sudo --preserve-env=http_proxy command`.
 - Session recording and LDAP sudoers rules aren't supported.
 - If you have no sudo rights, the message is `I'm sorry alice. I'm afraid I can't do that`.
 

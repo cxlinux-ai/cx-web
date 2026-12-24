@@ -72,7 +72,13 @@ find . -maxdepth 1 -type f -name '*.log' -mtime +30 -exec mv -nv -t archive/ {} 
 
 ## Move everything, including hidden files
 
-`*` doesn't match names that start with a dot. In bash, turn that on inside parentheses so the setting ends with the command:
+`*` doesn't match names that start with a dot. In bash, turn that on inside parentheses so the setting ends with the command. Preview the list first:
+
+```bash
+(shopt -s dotglob; ls -d -- old-site/*)
+```
+
+Then move everything:
 
 ```bash
 (shopt -s dotglob; mv -iv -- old-site/* new-site/)
@@ -86,19 +92,29 @@ ls -A old-site
 
 ## Move files to another drive
 
-Inside one filesystem, `mv` only changes the name, so it's instant at any size. Between drives, it copies everything and then deletes the original. For a large move, `rsync` is safer because you can stop it, continue later and check the result:
+Inside one filesystem, `mv` only changes the name, so it's instant at any size. Between drives, it copies everything and then deletes the original. For a large move, `rsync` is safer because you can stop it, continue later and check the result.
+
+First stop any program that writes to the folder, and keep it stopped until you've removed the original. Then preview the copy. `-n` means that nothing is changed:
 
 ```bash
-rsync -a --info=progress2 /home/alice/videos/ /mnt/backup/videos/
+rsync -aHAXn --itemize-changes /home/alice/videos/ /mnt/backup/videos/
+```
+
+Lines with `+++++++++` are new files. A line such as `>f.st......` is a file that already exists in the target and would be replaced. Rename or move that one first if you want to keep it. Then copy:
+
+```bash
+rsync -aHAX --info=progress2 /home/alice/videos/ /mnt/backup/videos/
 ```
 
 Compare the two sides by content. No output means that they match:
 
 ```bash
-rsync -anc --itemize-changes /home/alice/videos/ /mnt/backup/videos/
+rsync -aHAXnc --itemize-changes /home/alice/videos/ /mnt/backup/videos/
 ```
 
-Only then [remove the original directory](/how-to/remove-directory-linux). To move files to another computer, see [How to Transfer Files with scp and rsync](/how-to/transfer-files-scp-rsync).
+`-H`, `-A` and `-X` keep hard links, access control lists and extended attributes. Use `sudo` if the files belong to other users. Drives formatted as exFAT or FAT32 can't store owners, permissions or links, so pack the folder into a [tar archive](/how-to/extract-tar-zip-linux) if you need to keep those.
+
+Only when the comparison is empty, [remove the original directory](/how-to/remove-directory-linux). To move files to another computer, see [How to Transfer Files with scp and rsync](/how-to/transfer-files-scp-rsync).
 
 ## Common errors
 
@@ -106,7 +122,7 @@ Only then [remove the original directory](/how-to/remove-directory-linux). To mo
 
 **"mv: cannot move 'photos' to a subdirectory of itself".** The target is inside the folder you're moving. This often happens with `mv * new-folder/`, where `*` also matches `new-folder`. The other files are still moved.
 
-**"mv: cannot overwrite 'dir/photos': Directory not empty".** `mv` doesn't merge directories. Copy the contents across with `rsync -a photos/ dir/photos/`, check them, then remove the original.
+**"mv: cannot overwrite 'dir/photos': Directory not empty".** `mv` doesn't merge directories. Preview, copy and compare `photos/` and `dir/photos/` with the `rsync` steps above, then remove the original.
 
 **"Permission denied".** You need write permission on both the source folder and the target folder. For system paths, use `sudo`.
 

@@ -81,11 +81,13 @@ ps -u alice -o pid,etime,cmd</code></pre>
 <p><strong>Stop the user's sessions and processes:</strong></p>
 <pre class="code" data-lang="bash"><code>sudo loginctl terminate-user alice</code></pre>
 <p>A message that the user isn't logged in is fine. If <code>ps -u alice</code> still lists anything, end it with <code>sudo pkill -u alice</code>.</p>
-<p><strong>Back up the home directory:</strong></p>
-<pre class="code" data-lang="bash"><code>sudo tar -czf /root/alice-home.tar.gz -C /home alice
-sudo tar -tzf /root/alice-home.tar.gz | head</code></pre>
-<p>The second command lists the start of the archive, so you know it's readable.</p>
-<p><strong>Delete the account and the home directory.</strong> Only do this once the backup is good:</p>
+<p><strong>Find the home directory.</strong> It's the sixth field, and it isn't always <code>/home/alice</code>:</p>
+<pre class="code" data-lang="bash"><code>getent passwd alice</code></pre>
+<p><strong>Back it up.</strong> <code>-C</code> takes the parent folder, so for <code>/home/staff/alice</code> use <code>-C /home/staff alice</code>:</p>
+<pre class="code" data-lang="bash"><code>sudo tar -czf /root/alice-home.tar.gz -C /home alice</code></pre>
+<p>If <code>tar</code> reports an error, fix it and run it again. Then read the whole archive to check it:</p>
+<pre class="code" data-lang="bash"><code>sudo tar -tzf /root/alice-home.tar.gz &gt; /dev/null &amp;&amp; echo &quot;Archive is readable&quot;</code></pre>
+<p><strong>Delete the account and the home directory.</strong> Only do this once both backup steps finish without errors:</p>
 <pre class="code" data-lang="bash"><code>sudo deluser --remove-home alice</code></pre>
 <h2 id="deluser-or-userdel">deluser or userdel?</h2>
 <div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>sudo deluser alice</code></td><td>Removes the account, keeps the files</td></tr><tr><td><code>sudo deluser --remove-home alice</code></td><td>Also deletes the home directory and mail</td></tr><tr><td><code>sudo userdel alice</code></td><td>Same as plain <code>deluser</code>, on any distribution</td></tr><tr><td><code>sudo userdel -r alice</code></td><td>Also deletes the home directory and mail</td></tr></tbody></table></div>
@@ -94,6 +96,7 @@ sudo tar -tzf /root/alice-home.tar.gz | head</code></pre>
 <h2 id="find-files-the-user-left-behind">Find files the user left behind</h2>
 <p>Files outside the home directory stay on disk. Search <strong>before</strong> you delete the account:</p>
 <pre class="code" data-lang="bash"><code>sudo find / -xdev -user alice -not -path '/home/alice/*'</code></pre>
+<p>Use the home directory that <code>getent</code> showed.</p>
 <p><code>-xdev</code> stays on one filesystem, so repeat the search for other mounted drives, such as <code>/data</code>.</p>
 <p>After the account is gone, its files show a number instead of a name. Find those with:</p>
 <pre class="code" data-lang="bash"><code>sudo find / -xdev -nouser</code></pre>

@@ -131,7 +131,7 @@ For your user only, add `export EDITOR=vim` to `~/.profile`. [How to Set Environ
 
 **"File is unwritable" or "Permission denied" when you save.** You opened a protected file without rights. In `nano`, press `Ctrl+O` and save it under `/tmp/myfile`. In `vim`, use `:w /tmp/myfile`. Then open the original with `sudoedit` and copy your changes over.
 
-**"Found a swap file" in vim.** The file is open in another window, or `vim` was cut off earlier. Press `R` to recover the changes and save them, then delete the `.swp` file that the message names.
+**"Found a swap file" in vim.** The file is open in another `vim`, or `vim` was cut off earlier. If the message says the process is still running, press `Q` to quit and go back to that session. Only if that session has ended, press `R` to recover the changes, save them, and then delete the `.swp` file that the message names.
 
 **The terminal freezes after `Ctrl+S`.** That key can pause the output. Press `Ctrl+Q` to continue.
 
