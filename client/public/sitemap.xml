@@ -157,6 +157,24 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/blog/ai-agent-shell-access-excessive-agency</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/blog/ansible-vs-ai-linux-server-automation</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/blog/review-ai-generated-shell-commands</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/blog/tag/AI</loc>
     <lastmod>2026-09-12</lastmod>
     <changefreq>weekly</changefreq>

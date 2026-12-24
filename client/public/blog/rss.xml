@@ -4,7 +4,7 @@
         <title>CX Linux Blog</title>
         <link>https://cxlinux.com/blog</link>
         <description>Tutorials, architecture deep-dives, and practical guides for AI-powered Linux engineering.</description>
-        <lastBuildDate>Tue, 20 Oct 2026 06:23:36 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 09:24:10 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>en</language>
@@ -14,6 +14,36 @@
             <link>https://cxlinux.com/blog</link>
         </image>
         <copyright>© 2026 AI Venture Holdings LLC</copyright>
+        <item>
+            <title><![CDATA[How to Review AI-Generated Shell Commands Safely]]></title>
+            <link>https://cxlinux.com/blog/review-ai-generated-shell-commands</link>
+            <guid isPermaLink="false">https://cxlinux.com/blog/review-ai-generated-shell-commands</guid>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Review AI-generated shell commands before they touch a server: a six-step checklist covering dry runs, deletes, privileges, and rollback, with real flags.]]></description>
+            <content:encoded><![CDATA[<p>Review AI-generated shell commands before they touch a server: a six-step checklist covering dry runs, deletes, privileges, and rollback, with real flags.</p><p><a href="https://cxlinux.com/blog/review-ai-generated-shell-commands">Read the full article →</a></p>]]></content:encoded>
+            <author>CX Linux Team</author>
+            <enclosure url="https://cxlinux.com/og/review-ai-generated-shell-commands.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[Ansible vs AI for Linux Server Automation]]></title>
+            <link>https://cxlinux.com/blog/ansible-vs-ai-linux-server-automation</link>
+            <guid isPermaLink="false">https://cxlinux.com/blog/ansible-vs-ai-linux-server-automation</guid>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Ansible vs AI for Linux server automation: use Ansible for repeatable fleet state and an AI agent for one-off tasks. Here is where each one fits.]]></description>
+            <content:encoded><![CDATA[<p>Ansible vs AI for Linux server automation: use Ansible for repeatable fleet state and an AI agent for one-off tasks. Here is where each one fits.</p><p><a href="https://cxlinux.com/blog/ansible-vs-ai-linux-server-automation">Read the full article →</a></p>]]></content:encoded>
+            <author>CX Linux Team</author>
+            <enclosure url="https://cxlinux.com/og/ansible-vs-ai-linux-server-automation.png" length="0" type="image/png"/>
+        </item>
+        <item>
+            <title><![CDATA[AI Agents With Shell Access: Excessive Agency Risks]]></title>
+            <link>https://cxlinux.com/blog/ai-agent-shell-access-excessive-agency</link>
+            <guid isPermaLink="false">https://cxlinux.com/blog/ai-agent-shell-access-excessive-agency</guid>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[OWASP names excessive agency as a top LLM risk, and a raw shell is its textbook example. Learn the three causes and the controls that limit the damage.]]></description>
+            <content:encoded><![CDATA[<p>OWASP names excessive agency as a top LLM risk, and a raw shell is its textbook example. Learn the three causes and the controls that limit the damage.</p><p><a href="https://cxlinux.com/blog/ai-agent-shell-access-excessive-agency">Read the full article →</a></p>]]></content:encoded>
+            <author>CX Linux Team</author>
+            <enclosure url="https://cxlinux.com/og/ai-agent-shell-access-excessive-agency.png" length="0" type="image/png"/>
+        </item>
         <item>
             <title><![CDATA[Linux Troubleshooting Common Errors with AI Assistants]]></title>
             <link>https://cxlinux.com/blog/ai-assistants-linux-sysadmin-troubleshooting</link>
