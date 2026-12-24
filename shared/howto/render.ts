@@ -409,7 +409,18 @@ ${renderBody(page)}
 }
 
 /** Ordering of clusters on the hub page. */
-const CLUSTER_ORDER = ["Server operations", "System info & monitoring", "Shell & automation", "Networking", "Learning"];
+const CLUSTER_ORDER = [
+  "Server operations",
+  "Packages & updates",
+  "Files & directories",
+  "Search & text",
+  "Users & permissions",
+  "Storage",
+  "System info & monitoring",
+  "Shell & automation",
+  "Networking",
+  "Learning",
+];
 
 /** The /how-to hub: every guide, grouped by cluster. */
 export function renderHowToIndex(pages: HowToPage[]): string {
@@ -417,7 +428,7 @@ export function renderHowToIndex(pages: HowToPage[]): string {
     (a, b) => (CLUSTER_ORDER.indexOf(a) + 1 || 99) - (CLUSTER_ORDER.indexOf(b) + 1 || 99),
   );
   const description =
-    "Practical Linux how-to guides for Ubuntu and Debian servers: security, firewalls, updates, logs, backups, Docker, services, cron and everyday commands.";
+    "Practical Linux how-to guides for Ubuntu and Debian: security, updates, files, search, users, storage, networking, services, scripting and everyday commands.";
   const groups = clusters
     .map((cluster) => {
       const items = pages

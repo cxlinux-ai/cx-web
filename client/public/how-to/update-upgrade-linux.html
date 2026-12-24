@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Update and Upgrade Ubuntu and Debian | CX Linux</title>
+<meta name="description" content="Update Ubuntu and Debian safely: apt update vs upgrade vs full-upgrade, kernel updates, snap refresh, and upgrading to a new Ubuntu or Debian release.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/update-upgrade-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/update-upgrade-linux">
+<meta property="og:title" content="How to Update and Upgrade Ubuntu and Debian | CX Linux">
+<meta property="og:description" content="Update Ubuntu and Debian safely: apt update vs upgrade vs full-upgrade, kernel updates, snap refresh, and upgrading to a new Ubuntu or Debian release.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Update and Upgrade Ubuntu and Debian","description":"Update Ubuntu and Debian safely: apt update vs upgrade vs full-upgrade, kernel updates, snap refresh, and upgrading to a new Ubuntu or Debian release.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/update-upgrade-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"update linux ubuntu"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Update and Upgrade Ubuntu and Debian","item":"https://cxlinux.com/how-to/update-upgrade-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does apt update upgrade my packages?","acceptedAnswer":{"@type":"Answer","text":"No. apt update only refreshes the list of available versions. Run apt upgrade or apt full-upgrade to install them."}},{"@type":"Question","name":"Is apt full-upgrade safe?","acceptedAnswer":{"@type":"Answer","text":"It's safe for routine use, but it can remove packages to resolve dependency changes. Preview it with apt-get -s dist-upgrade and read the removals first."}},{"@type":"Question","name":"How long is my release supported?","acceptedAnswer":{"@type":"Answer","text":"Ubuntu LTS releases get five years of standard security updates, and Debian stable releases get about three years from the Debian security team plus long-term support after that. Plan release upgrades well before the end date."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Update and Upgrade Ubuntu and Debian</li></ol></nav>
+<article>
+<h1>How to Update and Upgrade Ubuntu and Debian</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>Refresh the package lists, preview the upgrade, then apply it:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+apt-get -s --with-new-pkgs upgrade
+sudo apt upgrade</code></pre>
+<p><code>apt update</code> only downloads the latest package lists; <code>apt upgrade</code> installs the newer versions. The simulation in the middle changes nothing.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;update everything safely&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="update-vs-upgrade-vs-full-upgrade">update vs upgrade vs full-upgrade</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th><th scope="col">Removes packages</th></tr></thead><tbody><tr><td><code>sudo apt update</code></td><td>Downloads current package lists from your repositories</td><td>No, installs nothing</td></tr><tr><td><code>sudo apt upgrade</code></td><td>Upgrades installed packages and installs new dependencies</td><td>No</td></tr><tr><td><code>sudo apt full-upgrade</code></td><td>Same, and removes packages when an upgrade requires it</td><td>Yes, when needed</td></tr></tbody></table></div>
+<p>Preview each one before you run it:</p>
+<pre class="code" data-lang="bash"><code>apt list --upgradable
+apt-get -s --with-new-pkgs upgrade
+apt-get -s dist-upgrade</code></pre>
+<p>The last line previews <code>full-upgrade</code>. Read its list of removals before running it for real. Packages &quot;kept back&quot; by <code>apt upgrade</code> are explained in <a href="/how-to/linux-security-updates">security updates</a>, which also covers automatic security updates with unattended-upgrades.</p>
+<h2 id="kernel-updates-and-reboots">Kernel updates and reboots</h2>
+<p>A new kernel installs alongside the old one and takes effect only after a reboot.</p>
+<pre class="code" data-lang="bash"><code>uname -r
+dpkg -l 'linux-image-*' | grep ^ii
+[ -f /var/run/reboot-required ] &amp;&amp; cat /var/run/reboot-required</code></pre>
+<p><code>uname -r</code> shows the kernel that's running now; the <code>dpkg</code> line lists kernels installed on disk. If the newest installed kernel is newer than the running one, schedule a reboot. Old kernels are cleaned up by <code>sudo apt autoremove</code>, which always keeps the running kernel and the most recent ones.</p>
+<h2 id="update-snaps">Update snaps</h2>
+<p>On Ubuntu, snaps update themselves in the background several times a day. To see pending updates and apply them now:</p>
+<pre class="code" data-lang="bash"><code>snap refresh --list
+sudo snap refresh</code></pre>
+<h2 id="upgrade-to-a-new-ubuntu-release">Upgrade to a new Ubuntu release</h2>
+<p>Ubuntu upgrades one release at a time. By default, an LTS release such as 24.04 is offered only the next LTS, and only once that release's first point release (for example 26.04.1) is out.</p>
+<p>Back up first (see <a href="/how-to/linux-backups">Linux backups</a>), then bring the current release fully up to date and reboot:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+sudo apt full-upgrade
+sudo reboot</code></pre>
+<p>Check which release you're on and whether an upgrade is offered:</p>
+<pre class="code" data-lang="bash"><code>cat /etc/os-release
+do-release-upgrade -c</code></pre>
+<p>Then start the upgrade:</p>
+<pre class="code" data-lang="bash"><code>sudo do-release-upgrade</code></pre>
+<p>It shows a summary of the changes and asks before it starts. Over SSH, it offers to start a second SSH server on port 1022 as a fallback; open that port in your firewall only if you want the fallback. Have console access from your provider ready in case the connection drops.</p>
+<p>Which upgrades are offered is set in <code>/etc/update-manager/release-upgrades</code>:</p>
+<pre class="code" data-lang="ini"><code>Prompt=lts</code></pre>
+<p><code>lts</code> offers only LTS-to-LTS upgrades, <code>normal</code> offers every new release (including interim ones), and <code>never</code> turns the prompt off.</p>
+<h2 id="upgrade-to-a-new-debian-release">Upgrade to a new Debian release</h2>
+<p>Debian has no upgrade tool; you point APT at the new release's codename. For Debian 12 (bookworm) to Debian 13 (trixie), follow the official Debian release notes for your architecture, because they list the known issues. The outline:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+sudo apt full-upgrade
+sudo cp -a /etc/apt /root/apt-backup-bookworm
+grep -rn bookworm /etc/apt/sources.list /etc/apt/sources.list.d/</code></pre>
+<p>The <code>grep</code> shows every repository line you need to change. Replace <code>bookworm</code> with <code>trixie</code> in each file it lists, for example:</p>
+<pre class="code" data-lang="bash"><code>sudo sed -i 's/bookworm/trixie/g' /etc/apt/sources.list</code></pre>
+<p>Check third-party repositories separately: change them only if the vendor publishes a trixie repository. Then upgrade in two steps:</p>
+<pre class="code" data-lang="bash"><code>sudo apt update
+sudo apt upgrade --without-new-pkgs
+sudo apt full-upgrade
+sudo reboot</code></pre>
+<p>Skipping a release (11 straight to 13) isn't supported; upgrade one release at a time.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;No new release found&quot;.</strong> Either you're already on the newest release that <code>Prompt</code> allows, or the next LTS isn't offered yet because its first point release hasn't shipped.</p>
+<p><strong>&quot;Please install all available updates for your release before upgrading&quot;.</strong> Run <code>sudo apt update &amp;&amp; sudo apt full-upgrade</code>, reboot, and try <code>do-release-upgrade</code> again.</p>
+<p><strong>&quot;Could not get lock /var/lib/dpkg/lock-frontend&quot;.</strong> Automatic updates are running. Wait for them to finish; don't delete the lock.</p>
+<p><strong>&quot;dpkg was interrupted&quot;.</strong> A previous run stopped partway. Run <code>sudo dpkg --configure -a</code>, then <code>sudo apt -f install</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="does-apt-update-upgrade-my-packages">Does apt update upgrade my packages?</h3>
+<p>No. <code>apt update</code> only refreshes the list of available versions. Run <code>apt upgrade</code> or <code>apt full-upgrade</code> to install them.</p>
+<h3 id="is-apt-full-upgrade-safe">Is apt full-upgrade safe?</h3>
+<p>It's safe for routine use, but it can remove packages to resolve dependency changes. Preview it with <code>apt-get -s dist-upgrade</code> and read the removals first.</p>
+<h3 id="how-long-is-my-release-supported">How long is my release supported?</h3>
+<p>Ubuntu LTS releases get five years of standard security updates, and Debian stable releases get about three years from the Debian security team plus long-term support after that. Plan release upgrades well before the end date.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/linux-security-updates">How to Install Security Updates on Linux (Ubuntu &amp; Debian)</a></li><li><a href="/how-to/apt-package-manager">How to Use the APT Package Manager on Ubuntu and Debian</a></li><li><a href="/how-to/linux-backups">How to Back Up a Linux Server</a></li><li><a href="/how-to/install-software-linux">How to Install a Program on Linux (Ubuntu &amp; Debian)</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

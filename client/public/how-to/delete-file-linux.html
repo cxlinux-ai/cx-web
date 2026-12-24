@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Delete a File in Linux (rm Command Examples)</title>
+<meta name="description" content="Delete files in Linux with rm: confirm with -i, preview wildcards first, remove names with spaces or a leading dash, and bulk-delete safely with find.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/delete-file-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/delete-file-linux">
+<meta property="og:title" content="How to Delete a File in Linux (rm Command Examples)">
+<meta property="og:description" content="Delete files in Linux with rm: confirm with -i, preview wildcards first, remove names with spaces or a leading dash, and bulk-delete safely with find.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Delete a File in Linux","description":"Delete files in Linux with rm: confirm with -i, preview wildcards first, remove names with spaces or a leading dash, and bulk-delete safely with find.","dateModified":"2026-12-23","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/delete-file-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux remove file"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Delete a File in Linux","item":"https://cxlinux.com/how-to/delete-file-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I recover a file deleted with rm?","acceptedAnswer":{"@type":"Answer","text":"Not reliably. Restore it from a backup; see Linux backups. If you need a safety net, sudo apt install trash-cli gives you trash-put, which moves files to a trash folder instead."}},{"@type":"Question","name":"Why didn't deleting a big file free any disk space?","acceptedAnswer":{"@type":"Answer","text":"A running process still has it open, so the space is released only when that process closes it. sudo lsof +L1 lists deleted files that are still open; restart the process that holds one."}},{"@type":"Question","name":"What is the difference between rm and unlink?","acceptedAnswer":{"@type":"Answer","text":"unlink removes exactly one file and has no options. rm handles several files, prompts and recursion."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Delete a File in Linux</li></ol></nav>
+<article>
+<h1>How to Delete a File in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-23">December 23, 2026</time></p>
+<p>Delete a file with <code>rm</code>, or add <code>-i</code> to be asked before it goes:</p>
+<pre class="code" data-lang="bash"><code>rm report.tmp
+rm -i report.tmp</code></pre>
+<p><code>rm</code> deletes immediately. Nothing goes to a trash folder, so there's no undo.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;delete report.tmp&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="rm-options">rm options</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>rm file.txt</code></td><td>Delete one file</td></tr><tr><td><code>rm a.txt b.txt c.txt</code></td><td>Delete several files</td></tr><tr><td><code>rm -i file.txt</code></td><td>Ask before each file</td></tr><tr><td><code>rm -v file.txt</code></td><td>Print each file as it's removed</td></tr><tr><td><code>rm -f file.txt</code></td><td>Never ask, and no error if it doesn't exist</td></tr><tr><td><code>sudo rm /etc/app/old.conf</code></td><td>Delete a file owned by root</td></tr></tbody></table></div>
+<p>If a file is read-only, <code>rm</code> asks &quot;remove write-protected regular file?&quot;. <code>-f</code> skips that question, so use it only when you've already checked.</p>
+<h2 id="delete-with-wildcards-preview-first">Delete with wildcards: preview first</h2>
+<p>A wildcard can match more than you expect. List what it matches:</p>
+<pre class="code" data-lang="bash"><code>ls *.tmp</code></pre>
+<p>When the list is right, delete with the same pattern:</p>
+<pre class="code" data-lang="bash"><code>rm *.tmp</code></pre>
+<p>Add one stray space and <code>rm * .tmp</code> becomes &quot;delete everything here, then a file called <code>.tmp</code>&quot;. Wildcards also skip hidden files (names starting with <code>.</code>).</p>
+<h2 id="names-with-spaces-or-a-leading-dash">Names with spaces or a leading dash</h2>
+<div class="table"><table><thead><tr><th scope="col">File name</th><th scope="col">Command</th></tr></thead><tbody><tr><td><code>my report.txt</code></td><td><code>rm &quot;my report.txt&quot;</code></td></tr><tr><td><code>-draft.txt</code></td><td><code>rm -- -draft.txt</code> or <code>rm ./-draft.txt</code></td></tr><tr><td>Strange characters</td><td>Type the start of the name and press Tab</td></tr></tbody></table></div>
+<p><code>--</code> tells <code>rm</code> that everything after it is a file name, not an option.</p>
+<h2 id="delete-files-in-bulk-with-find">Delete files in bulk with find</h2>
+<p>To delete by age or type across many folders, run the <code>find</code> command without <code>-delete</code> first and read the list:</p>
+<pre class="code" data-lang="bash"><code>find /var/tmp/myapp -type f -name '*.tmp' -mtime +7</code></pre>
+<p>Then add <code>-delete</code> as the last argument:</p>
+<pre class="code" data-lang="bash"><code>find /var/tmp/myapp -type f -name '*.tmp' -mtime +7 -delete</code></pre>
+<p><code>-mtime +7</code> means last modified more than seven days ago. Keep <code>-delete</code> at the end: <code>find</code> reads its arguments in order, so <code>-delete</code> placed before <code>-name</code> deletes every file it visits. <code>find</code> also avoids the &quot;Argument list too long&quot; error you get from <code>rm</code> with very large wildcards. More patterns are in <a href="/how-to/find-files-linux">find files</a>.</p>
+<h2 id="securely-erasing-a-file">Securely erasing a file</h2>
+<pre class="code" data-lang="bash"><code>shred -u secret.txt</code></pre>
+<p><code>shred</code> overwrites the file before deleting it, but it can't guarantee the old data is gone on SSDs (they write to new blocks), on copy-on-write filesystems such as Btrfs, or where snapshots and backups hold copies. For sensitive data, full-disk encryption is the reliable protection.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;rm: cannot remove 'logs': Is a directory&quot;.</strong> <code>rm</code> alone deletes files only. Use <code>rm -r logs</code>; see <a href="/how-to/remove-directory-linux">removing directories</a>.</p>
+<p><strong>&quot;rm: cannot remove 'file': Permission denied&quot;.</strong> Deleting needs write permission on the directory that holds the file. Use <code>sudo</code> for system files, or check with <code>ls -ld .</code>.</p>
+<p><strong>&quot;rm: cannot remove 'file': Operation not permitted&quot; even with sudo.</strong> The file is probably immutable. Check with <code>lsattr file</code>; if you see an <code>i</code>, run <code>sudo chattr -i file</code> first.</p>
+<p><strong>&quot;rm: invalid option -- 'x'&quot;.</strong> The file name starts with <code>-</code>. Use <code>rm -- -name</code> or <code>rm ./-name</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="can-i-recover-a-file-deleted-with-rm">Can I recover a file deleted with rm?</h3>
+<p>Not reliably. Restore it from a backup; see <a href="/how-to/linux-backups">Linux backups</a>. If you need a safety net, <code>sudo apt install trash-cli</code> gives you <code>trash-put</code>, which moves files to a trash folder instead.</p>
+<h3 id="why-didn-t-deleting-a-big-file-free-any-disk-space">Why didn't deleting a big file free any disk space?</h3>
+<p>A running process still has it open, so the space is released only when that process closes it. <code>sudo lsof +L1</code> lists deleted files that are still open; restart the process that holds one.</p>
+<h3 id="what-is-the-difference-between-rm-and-unlink">What is the difference between rm and unlink?</h3>
+<p><code>unlink</code> removes exactly one file and has no options. <code>rm</code> handles several files, prompts and recursion.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/remove-directory-linux">How to Remove a Directory in Linux</a></li><li><a href="/how-to/find-files-linux">How to Find Files in Linux</a></li><li><a href="/how-to/linux-backups">How to Back Up a Linux Server</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>
