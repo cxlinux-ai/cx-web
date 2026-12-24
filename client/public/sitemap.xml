@@ -428,7 +428,7 @@
   </url>
   <url>
     <loc>https://cxlinux.com/how-to</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -439,8 +439,26 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/how-to/add-user-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/add-user-to-group-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/how-to/apt-package-manager</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/bash-aliases-linux</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -457,6 +475,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/how-to/check-disk-space-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/check-linux-version</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/how-to/check-memory-linux</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -469,8 +499,32 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/how-to/chmod-file-permissions-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/chown-change-owner-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/how-to/copy-files-linux</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/count-lines-words-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/create-directory-linux</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -483,6 +537,30 @@
   <url>
     <loc>https://cxlinux.com/how-to/delete-file-linux</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/delete-user-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/download-files-wget-curl-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/edit-file-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/environment-variables-path-linux</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -517,8 +595,20 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/how-to/install-gpu-drivers-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/how-to/install-software-linux</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/kill-process-linux</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -583,6 +673,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cxlinux.com/how-to/move-files-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/reboot-shutdown-linux</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cxlinux.com/how-to/remove-directory-linux</loc>
     <lastmod>2026-12-23</lastmod>
     <changefreq>monthly</changefreq>
@@ -603,6 +705,12 @@
   <url>
     <loc>https://cxlinux.com/how-to/ssh-into-linux-server</loc>
     <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cxlinux.com/how-to/sudo-root-linux</loc>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>

@@ -5,7 +5,7 @@ h1: "How to Mount a Drive on Linux"
 primary: "linux mount"
 cluster: "Storage"
 cxPrompt: "mount the new 2TB disk at /data"
-related: "linux-backups, linux-system-administration, ubuntu-server-setup, linux-commands-cheat-sheet"
+related: "linux-backups, linux-system-administration, ubuntu-server-setup, linux-commands-cheat-sheet, check-disk-space-linux"
 updated: 2026-12-23
 ---
 

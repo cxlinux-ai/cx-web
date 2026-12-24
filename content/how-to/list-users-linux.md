@@ -5,7 +5,7 @@ h1: "How to List Users in Linux"
 primary: "show users linux"
 cluster: "Users & permissions"
 cxPrompt: "who has accounts on this server"
-related: "change-password-linux, linux-server-security-hardening, secure-linux-vps, ssh-into-linux-server"
+related: "change-password-linux, linux-server-security-hardening, secure-linux-vps, ssh-into-linux-server, add-user-linux, delete-user-linux"
 updated: 2026-12-23
 ---
 

@@ -5,7 +5,7 @@ h1: "How to Change a Password in Linux"
 primary: "change password linux"
 cluster: "Users & permissions"
 cxPrompt: "change my password"
-related: "list-users-linux, ssh-into-linux-server, linux-server-security-hardening, secure-linux-vps"
+related: "list-users-linux, ssh-into-linux-server, linux-server-security-hardening, secure-linux-vps, sudo-root-linux"
 updated: 2026-12-23
 ---
 

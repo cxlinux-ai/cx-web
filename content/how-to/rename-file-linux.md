@@ -5,7 +5,7 @@ h1: "How to Rename Files and Directories in Linux"
 primary: "linux change file name"
 cluster: "Files & directories"
 cxPrompt: "rename notes.txt to notes-2026.txt"
-related: "copy-files-linux, delete-file-linux, bash-scripting-linux, linux-commands-cheat-sheet"
+related: "copy-files-linux, delete-file-linux, bash-scripting-linux, linux-commands-cheat-sheet, move-files-linux"
 updated: 2026-12-23
 ---
 

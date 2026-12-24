@@ -5,7 +5,7 @@ h1: "How to Create and Manage Symbolic Links in Linux"
 primary: "symbolic link in linux"
 cluster: "Files & directories"
 cxPrompt: "link /opt/app/current to the new release"
-related: "copy-files-linux, find-files-linux, delete-file-linux, linux-commands-cheat-sheet"
+related: "copy-files-linux, find-files-linux, delete-file-linux, linux-commands-cheat-sheet, chown-change-owner-linux"
 updated: 2026-12-23
 ---
 

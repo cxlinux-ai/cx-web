@@ -5,7 +5,7 @@ h1: "How to List and Kill Processes in Linux"
 primary: "linux list processes"
 cluster: "System info & monitoring"
 cxPrompt: "what is using the CPU right now"
-related: "systemctl-manage-services, linux-logs-journalctl, linux-system-administration, linux-commands-cheat-sheet"
+related: "systemctl-manage-services, linux-logs-journalctl, linux-system-administration, linux-commands-cheat-sheet, kill-process-linux"
 updated: 2026-11-18
 ---
 

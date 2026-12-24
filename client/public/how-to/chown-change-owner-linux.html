@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chown: How to Change File Owner in Linux | CX Linux</title>
+<meta name="description" content="Change the owner and group of files in Linux with chown, preview a recursive change first, fix web and Docker folders, and solve Operation not permitted errors.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/chown-change-owner-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/chown-change-owner-linux">
+<meta property="og:title" content="chown: How to Change File Owner in Linux | CX Linux">
+<meta property="og:description" content="Change the owner and group of files in Linux with chown, preview a recursive change first, fix web and Docker folders, and solve Operation not permitted errors.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Change File Owner in Linux with chown","description":"Change the owner and group of files in Linux with chown, preview a recursive change first, fix web and Docker folders, and solve Operation not permitted errors.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/chown-change-owner-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"chown linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Change File Owner in Linux with chown","item":"https://cxlinux.com/how-to/chown-change-owner-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between chown and chmod?","acceptedAnswer":{"@type":"Answer","text":"chown changes who owns a file. chmod changes what the owner, the group and everyone else may do with it. Permission problems often need both, starting with the owner."}},{"@type":"Question","name":"Why can't I give my own file to someone else without sudo?","acceptedAnswer":{"@type":"Answer","text":"Linux doesn't allow it, because you could dodge disk quotas or leave files that look like someone else's. Only root can change the owner."}},{"@type":"Question","name":"Does chown change permissions too?","acceptedAnswer":{"@type":"Answer","text":"It can clear two special ones. When the owner of an executable changes, Linux removes the setuid and setgid bits for safety. The normal read, write and execute permissions stay as they were."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Change File Owner in Linux with chown</li></ol></nav>
+<article>
+<h1>How to Change File Owner in Linux with chown</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Check who owns the file now:</p>
+<pre class="code" data-lang="bash"><code>ls -l report.csv</code></pre>
+<p>Then change the owner and the group together, written as <code>owner:group</code>:</p>
+<pre class="code" data-lang="bash"><code>sudo chown alice:alice report.csv</code></pre>
+<p>Changing the owner needs <code>sudo</code>, even for your own files.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;give the uploads folder to www-data&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="chown-syntax">chown syntax</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Changes</th></tr></thead><tbody><tr><td><code>sudo chown alice file</code></td><td>Owner only</td></tr><tr><td><code>sudo chown alice:devs file</code></td><td>Owner and group</td></tr><tr><td><code>sudo chown alice: file</code></td><td>Owner, and the group to Alice's own login group</td></tr><tr><td><code>sudo chown :devs file</code></td><td>Group only</td></tr><tr><td><code>sudo chown -R alice:devs folder</code></td><td>Everything in the folder</td></tr><tr><td><code>sudo chown --reference=old.txt new.txt</code></td><td>Copies owner and group from another file</td></tr></tbody></table></div>
+<p>You can change the group of your own files without <code>sudo</code>, as long as you belong to the new group: <code>chgrp devs file</code>.</p>
+<h2 id="change-a-whole-folder">Change a whole folder</h2>
+<p>A recursive change has no undo, so look at what would change first. This lists everything that doesn't belong to <code>alice</code> yet:</p>
+<pre class="code" data-lang="bash"><code>sudo find /srv/app ! -user alice -ls</code></pre>
+<p>If the path and the list are right, apply it:</p>
+<pre class="code" data-lang="bash"><code>sudo chown -R alice:alice /srv/app</code></pre>
+<ul><li>Type the full path. <code>sudo chown -R alice .</code> in the wrong directory changes the wrong files.</li><li>Never run it on <code>/</code>, <code>/etc</code>, <code>/usr</code> or <code>/var</code>. Programs such as <code>sudo</code> stop working when root no longer owns their files.</li><li>Symbolic links inside the folder are changed themselves, and the files they point to are left alone.</li></ul>
+<p>To change only files that belong to one particular user, and leave the rest:</p>
+<pre class="code" data-lang="bash"><code>sudo chown -R --from=bob alice /srv/app</code></pre>
+<h2 id="fix-ownership-for-a-web-server">Fix ownership for a web server</h2>
+<p>Nginx and Apache run as <code>www-data</code> on Ubuntu and Debian. The site's code doesn't have to belong to that account. It's safer when it doesn't, because a break-in then can't rewrite your site. Give <code>www-data</code> only the folders it must write to. Look first:</p>
+<pre class="code" data-lang="bash"><code>ls -ld /var/www/site /var/www/site/uploads</code></pre>
+<p>Then change the uploads folder:</p>
+<pre class="code" data-lang="bash"><code>sudo chown -R www-data:www-data /var/www/site/uploads</code></pre>
+<h2 id="fix-ownership-for-docker-volumes">Fix ownership for Docker volumes</h2>
+<p>Files written by a container often belong to a number, such as <code>999</code> or <code>1000</code>. Linux stores owners as numbers, and the container's user may have no name on the host. Show the numbers:</p>
+<pre class="code" data-lang="bash"><code>ls -ln ./data</code></pre>
+<p>Find the user ID that the container runs as, then use the number directly:</p>
+<pre class="code" data-lang="bash"><code>docker exec mycontainer id
+sudo chown -R 1000:1000 ./data</code></pre>
+<p>Replace <code>1000:1000</code> with the <code>uid</code> and <code>gid</code> that the first command prints.</p>
+<h2 id="fix-files-that-sudo-left-owned-by-root">Fix files that sudo left owned by root</h2>
+<p>If you ran an editor or a build with <code>sudo</code> in your home directory, some files now belong to root. Find them:</p>
+<pre class="code" data-lang="bash"><code>find ~ -user root -ls</code></pre>
+<p>Take back the ones that should be yours:</p>
+<pre class="code" data-lang="bash"><code>sudo chown &quot;$USER&quot;: ~/project/config.json</code></pre>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;changing ownership of 'file': Operation not permitted&quot;.</strong> Use <code>sudo</code>. If you already did, the file may be on a network share or a FAT or exFAT drive. FAT and exFAT can't store owners, so set them when you <a href="/how-to/mount-drive-linux">mount the drive</a> with the <code>uid=</code> and <code>gid=</code> options. The file can also be marked immutable, which <code>lsattr file</code> shows as an <code>i</code>.</p>
+<p><strong>&quot;invalid user: 'alcie'&quot;.</strong> The account doesn't exist on this machine. Check it with <code>getent passwd alice</code>.</p>
+<p><strong>Still &quot;Permission denied&quot; after chown.</strong> The owner is right but the mode isn't. See <a href="/how-to/chmod-file-permissions-linux">How to Change File Permissions with chmod</a>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-the-difference-between-chown-and-chmod">What is the difference between chown and chmod?</h3>
+<p><code>chown</code> changes who owns a file. <code>chmod</code> changes what the owner, the group and everyone else may do with it. Permission problems often need both, starting with the owner.</p>
+<h3 id="why-can-t-i-give-my-own-file-to-someone-else-without-sudo">Why can't I give my own file to someone else without sudo?</h3>
+<p>Linux doesn't allow it, because you could dodge disk quotas or leave files that look like someone else's. Only root can change the owner.</p>
+<h3 id="does-chown-change-permissions-too">Does chown change permissions too?</h3>
+<p>It can clear two special ones. When the owner of an executable changes, Linux removes the setuid and setgid bits for safety. The normal read, write and execute permissions stay as they were.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/chmod-file-permissions-linux">How to Change File Permissions in Linux with chmod</a></li><li><a href="/how-to/add-user-to-group-linux">How to Add a User to a Group in Linux</a></li><li><a href="/how-to/sudo-root-linux">How to Use sudo and Root in Linux</a></li><li><a href="/how-to/install-docker-linux">How to Install Docker on Linux (Ubuntu &amp; Debian)</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

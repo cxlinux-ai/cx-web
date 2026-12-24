@@ -5,7 +5,7 @@ h1: "How to Install Security Updates on Linux (Ubuntu & Debian)"
 primary: "patch management linux"
 cluster: "Server operations"
 cxPrompt: "apply security patches, show me first"
-related: "secure-linux-vps, add-apt-repository, linux-system-administration, systemctl-manage-services"
+related: "secure-linux-vps, add-apt-repository, linux-system-administration, systemctl-manage-services, reboot-shutdown-linux"
 updated: 2026-11-18
 ---
 

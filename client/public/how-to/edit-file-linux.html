@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Edit a File in Linux with nano and vim | CX Linux</title>
+<meta name="description" content="Edit files in the Linux terminal with nano or vim: open, search, save and quit, edit system files safely with sudoedit, undo mistakes and set a default editor.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/edit-file-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/edit-file-linux">
+<meta property="og:title" content="How to Edit a File in Linux with nano and vim | CX Linux">
+<meta property="og:description" content="Edit files in the Linux terminal with nano or vim: open, search, save and quit, edit system files safely with sudoedit, undo mistakes and set a default editor.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Edit a File in Linux (nano and vim)","description":"Edit files in the Linux terminal with nano or vim: open, search, save and quit, edit system files safely with sudoedit, undo mistakes and set a default editor.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/edit-file-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux edit file"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Edit a File in Linux (nano and vim)","item":"https://cxlinux.com/how-to/edit-file-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which editor should I use, nano or vim?","acceptedAnswer":{"@type":"Answer","text":"Start with nano. It shows its shortcuts on the screen and works like an ordinary text editor. vim is worth learning if you edit files on servers every day."}},{"@type":"Question","name":"How do I save and exit nano?","acceptedAnswer":{"@type":"Answer","text":"Press Ctrl+O, then Enter, to save, and Ctrl+X to exit. You can also press Ctrl+X first, answer Y, and press Enter."}},{"@type":"Question","name":"How do I edit a file on a remote server?","acceptedAnswer":{"@type":"Answer","text":"Log in over SSH and use nano or vim there. With VS Code, the Remote - SSH extension lets you edit server files in your usual window."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Edit a File in Linux (nano and vim)</li></ol></nav>
+<article>
+<h1>How to Edit a File in Linux (nano and vim)</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Open a file in <code>nano</code>, the easiest terminal editor. If the file doesn't exist, it's created when you save:</p>
+<pre class="code" data-lang="bash"><code>nano notes.txt</code></pre>
+<p>Type your changes, then press <code>Ctrl+O</code> and <code>Enter</code> to save, and <code>Ctrl+X</code> to exit.</p>
+<p>For a file that belongs to the system, such as anything in <code>/etc</code>, use <code>sudoedit</code>:</p>
+<pre class="code" data-lang="bash"><code>sudoedit /etc/hosts</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;change the port in this config file&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="nano-shortcuts">nano shortcuts</h2>
+<p>The bottom of the screen lists shortcuts. <code>^</code> means <code>Ctrl</code> and <code>M-</code> means <code>Alt</code>.</p>
+<div class="table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>Ctrl+O</code>, then <code>Enter</code></td><td>Save</td></tr><tr><td><code>Ctrl+X</code></td><td>Exit, with a question if there are unsaved changes</td></tr><tr><td><code>Ctrl+W</code></td><td>Search</td></tr><tr><td><code>Ctrl+\</code></td><td>Search and replace</td></tr><tr><td><code>Ctrl+K</code></td><td>Cut the line</td></tr><tr><td><code>Ctrl+U</code></td><td>Paste</td></tr><tr><td><code>Alt+U</code></td><td>Undo</td></tr><tr><td><code>Alt+G</code></td><td>Go to a line number</td></tr></tbody></table></div>
+<p>Open a file at a given line, for example one from an error message, with <code>nano +42 app.conf</code>. Add line numbers with <code>nano -l app.conf</code>.</p>
+<h2 id="vim-in-two-minutes">vim in two minutes</h2>
+<p><code>vim</code> has modes. It starts in normal mode, where keys are commands. Press <code>i</code> to type text, and <code>Esc</code> to go back.</p>
+<div class="table"><table><thead><tr><th scope="col">Keys</th><th scope="col">Action</th></tr></thead><tbody><tr><td><code>i</code></td><td>Start typing</td></tr><tr><td><code>Esc</code></td><td>Back to normal mode</td></tr><tr><td><code>:w</code></td><td>Save</td></tr><tr><td><code>:q</code></td><td>Quit</td></tr><tr><td><code>:wq</code></td><td>Save and quit</td></tr><tr><td><code>:q!</code></td><td>Quit and throw away the changes</td></tr><tr><td><code>/word</code>, then <code>n</code></td><td>Search, then the next match</td></tr><tr><td><code>dd</code></td><td>Cut the line</td></tr><tr><td><code>p</code></td><td>Paste below</td></tr><tr><td><code>u</code></td><td>Undo</td></tr><tr><td><code>:42</code></td><td>Go to line 42</td></tr><tr><td><code>:%s/old/new/gc</code></td><td>Replace everywhere, asking each time</td></tr></tbody></table></div>
+<p><strong>Stuck in vim?</strong> Press <code>Esc</code>, type <code>:q!</code> and press <code>Enter</code>. You leave without saving.</p>
+<p>If <code>vim</code> isn't installed, run <code>sudo apt install vim</code>. <code>vimtutor</code> then gives you a half-hour lesson.</p>
+<h2 id="edit-system-files-safely">Edit system files safely</h2>
+<p><code>sudoedit</code> opens a copy of the file as your own user and puts it back when you save and exit. The editor itself never runs as root.</p>
+<p>Before you change an important file, make a copy next to it:</p>
+<pre class="code" data-lang="bash"><code>sudo cp -a /etc/ssh/sshd_config /etc/ssh/sshd_config.bak
+sudoedit /etc/ssh/sshd_config</code></pre>
+<p>Then see exactly what you changed:</p>
+<pre class="code" data-lang="bash"><code>sudo diff /etc/ssh/sshd_config.bak /etc/ssh/sshd_config</code></pre>
+<p>Test the file before you reload the service. Many programs have a check:</p>
+<div class="table"><table><thead><tr><th scope="col">File</th><th scope="col">Check</th></tr></thead><tbody><tr><td>SSH server</td><td><code>sudo sshd -t</code></td></tr><tr><td>Nginx</td><td><code>sudo nginx -t</code></td></tr><tr><td>Apache</td><td><code>sudo apache2ctl configtest</code></td></tr><tr><td><code>/etc/fstab</code></td><td><code>sudo findmnt --verify</code></td></tr></tbody></table></div>
+<p>Some files have their own editing command. Use <code>sudo visudo</code> for sudoers and <code>crontab -e</code> for cron jobs, because they check the syntax for you.</p>
+<p>When you edit SSH settings on a remote server, keep your session open and test a new login in a second terminal.</p>
+<h2 id="change-text-without-opening-an-editor">Change text without opening an editor</h2>
+<p><code>sed</code> replaces text, which is handy in scripts or for many files. Preview the result first. This prints only the lines that would change:</p>
+<pre class="code" data-lang="bash"><code>sed -n 's/8080/9090/gp' app.conf</code></pre>
+<p>If that's right, change the file and keep the original as <code>app.conf.bak</code>:</p>
+<pre class="code" data-lang="bash"><code>sed -i.bak 's/8080/9090/g' app.conf</code></pre>
+<p>To add a line at the end of a file:</p>
+<pre class="code" data-lang="bash"><code>echo 'LOG_LEVEL=info' &gt;&gt; app.conf</code></pre>
+<p>Use two arrows. A single <code>&gt;</code> replaces the whole file.</p>
+<h2 id="set-your-default-editor">Set your default editor</h2>
+<p>Commands such as <code>crontab -e</code> and <code>sudoedit</code> open the default editor. Pick one for the whole system from a menu:</p>
+<pre class="code" data-lang="bash"><code>sudo update-alternatives --config editor</code></pre>
+<p>For your user only, add <code>export EDITOR=vim</code> to <code>~/.profile</code>. <a href="/how-to/environment-variables-path-linux">How to Set Environment Variables</a> explains how that works.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;File is unwritable&quot; or &quot;Permission denied&quot; when you save.</strong> You opened a protected file without rights. In <code>nano</code>, press <code>Ctrl+O</code> and save it under <code>/tmp/myfile</code>. In <code>vim</code>, use <code>:w /tmp/myfile</code>. Then open the original with <code>sudoedit</code> and copy your changes over.</p>
+<p><strong>&quot;Found a swap file&quot; in vim.</strong> The file is open in another window, or <code>vim</code> was cut off earlier. Press <code>R</code> to recover the changes and save them, then delete the <code>.swp</code> file that the message names.</p>
+<p><strong>The terminal freezes after <code>Ctrl+S</code>.</strong> That key can pause the output. Press <code>Ctrl+Q</code> to continue.</p>
+<p><strong><code>bash\r: No such file or directory</code> when you run a script.</strong> It was saved on Windows with different line endings. Fix it with <code>sed -i 's/\r$//' script.sh</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="which-editor-should-i-use-nano-or-vim">Which editor should I use, nano or vim?</h3>
+<p>Start with <code>nano</code>. It shows its shortcuts on the screen and works like an ordinary text editor. <code>vim</code> is worth learning if you edit files on servers every day.</p>
+<h3 id="how-do-i-save-and-exit-nano">How do I save and exit nano?</h3>
+<p>Press <code>Ctrl+O</code>, then <code>Enter</code>, to save, and <code>Ctrl+X</code> to exit. You can also press <code>Ctrl+X</code> first, answer <code>Y</code>, and press <code>Enter</code>.</p>
+<h3 id="how-do-i-edit-a-file-on-a-remote-server">How do I edit a file on a remote server?</h3>
+<p>Log in <a href="/how-to/ssh-into-linux-server">over SSH</a> and use <code>nano</code> or <code>vim</code> there. With VS Code, the Remote - SSH extension lets you edit server files in your usual window.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/view-file-linux">How to View a File in Linux (cat, less, head, tail)</a></li><li><a href="/how-to/grep-search-text-linux">How to Search Text in Files with grep</a></li><li><a href="/how-to/chmod-file-permissions-linux">How to Change File Permissions in Linux with chmod</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

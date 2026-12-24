@@ -5,7 +5,7 @@ h1: "How to Copy Files and Directories in Linux"
 primary: "command copy linux"
 cluster: "Files & directories"
 cxPrompt: "copy the configs folder to /backup"
-related: "transfer-files-scp-rsync, rename-file-linux, linux-backups, linux-commands-cheat-sheet"
+related: "transfer-files-scp-rsync, rename-file-linux, linux-backups, linux-commands-cheat-sheet, move-files-linux"
 updated: 2026-12-23
 ---
 

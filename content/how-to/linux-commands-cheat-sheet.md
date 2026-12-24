@@ -5,7 +5,7 @@ h1: "Linux Commands Cheat Sheet"
 primary: "linux commands"
 cluster: "Learning"
 cxPrompt: "show me common commands for managing files"
-related: "linux-processes, systemctl-manage-services, transfer-files-scp-rsync, linux-system-administration"
+related: "linux-processes, systemctl-manage-services, transfer-files-scp-rsync, linux-system-administration, chmod-file-permissions-linux, edit-file-linux"
 updated: 2026-11-18
 ---
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Kill a Process in Linux (kill, pkill) | CX Linux</title>
+<meta name="description" content="Kill a process in Linux by PID, name or port with kill, pkill and fuser. Learn when to use kill -9, and what to do when a process won't stop or comes back.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/kill-process-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/kill-process-linux">
+<meta property="og:title" content="How to Kill a Process in Linux (kill, pkill) | CX Linux">
+<meta property="og:description" content="Kill a process in Linux by PID, name or port with kill, pkill and fuser. Learn when to use kill -9, and what to do when a process won't stop or comes back.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Kill a Process in Linux","description":"Kill a process in Linux by PID, name or port with kill, pkill and fuser. Learn when to use kill -9, and what to do when a process won't stop or comes back.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/kill-process-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"kill process linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Kill a Process in Linux","item":"https://cxlinux.com/how-to/kill-process-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between kill and kill -9?","acceptedAnswer":{"@type":"Answer","text":"kill sends TERM, a request that the program can handle by saving and closing. kill -9 sends KILL, and the kernel ends the program at once. Use it only when TERM hasn't worked."}},{"@type":"Question","name":"How do I kill a frozen program on the desktop?","acceptedAnswer":{"@type":"Answer","text":"Open a terminal and use pkill with its name. If the whole screen is frozen, press Ctrl+Alt+F3, log in, stop the program there, and go back with Ctrl+Alt+F1 or Ctrl+Alt+F2."}},{"@type":"Question","name":"Can I damage Linux by killing the wrong process?","acceptedAnswer":{"@type":"Answer","text":"You can lose unsaved work or end your session, and killing systemd user processes or the SSH server can lock you out. Without sudo, you can only stop your own processes, so leave it off when you don't need it."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Kill a Process in Linux</li></ol></nav>
+<article>
+<h1>How to Kill a Process in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Find the process ID (PID) by name:</p>
+<pre class="code" data-lang="bash"><code>pgrep -a firefox</code></pre>
+<p>Then ask the process to stop, using the number from the first column:</p>
+<pre class="code" data-lang="bash"><code>kill 12345</code></pre>
+<p>Plain <code>kill</code> lets the program save its work and close properly. If it's still there after about ten seconds, force it:</p>
+<pre class="code" data-lang="bash"><code>kill -9 12345</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;stop whatever is using port 3000&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="is-it-a-service-use-systemctl-instead">Is it a service? Use systemctl instead</h2>
+<p>If systemd started the process, killing it is the wrong tool, because systemd may start it again. Check which unit it belongs to:</p>
+<pre class="code" data-lang="bash"><code>systemctl status 12345</code></pre>
+<p>If the first line names a service such as <code>nginx.service</code>, stop that:</p>
+<pre class="code" data-lang="bash"><code>sudo systemctl stop nginx</code></pre>
+<p><a href="/how-to/systemctl-manage-services">How to Manage Services with systemctl</a> covers the rest.</p>
+<h2 id="kill-by-name">Kill by name</h2>
+<p><code>pkill</code> stops every process that matches, and it matches parts of names. Always look at the list first, with the same pattern:</p>
+<pre class="code" data-lang="bash"><code>pgrep -a node</code></pre>
+<p>If you want all of those gone:</p>
+<pre class="code" data-lang="bash"><code>pkill node</code></pre>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Matches</th></tr></thead><tbody><tr><td><code>pkill node</code></td><td>Any process name that contains <code>node</code></td></tr><tr><td><code>pkill -x node</code></td><td>Exactly <code>node</code></td></tr><tr><td><code>pkill -f 'node server.js'</code></td><td>The full command line</td></tr><tr><td><code>pkill -u alice</code></td><td>Every process of the user <code>alice</code></td></tr><tr><td><code>killall node</code></td><td>Exactly <code>node</code>, like <code>pkill -x</code></td></tr></tbody></table></div>
+<p>Preview <code>pkill -f</code> with <code>pgrep -af</code> and the same text. It can match more than you expect, such as an editor that has <code>server.js</code> open.</p>
+<h2 id="kill-the-process-on-a-port">Kill the process on a port</h2>
+<p>This is the fix for &quot;Address already in use&quot;. See what's listening on port 3000:</p>
+<pre class="code" data-lang="bash"><code>sudo ss -ltnp 'sport = :3000'</code></pre>
+<p>The <code>pid=</code> value at the end of the line is the process ID. Check what it is, then stop it:</p>
+<pre class="code" data-lang="bash"><code>ps -fp 12345</code></pre>
+<pre class="code" data-lang="bash"><code>sudo kill 12345</code></pre>
+<p>If Docker shows up as <code>docker-proxy</code>, stop the container instead. <code>docker ps</code> lists the ports.</p>
+<h2 id="which-signal-to-use">Which signal to use</h2>
+<p><code>kill</code> sends a signal, and the program decides how to react, except for <code>KILL</code> and <code>STOP</code>:</p>
+<div class="table"><table><thead><tr><th scope="col">Signal</th><th scope="col">Command</th><th scope="col">Use it to</th></tr></thead><tbody><tr><td>TERM (15)</td><td><code>kill PID</code></td><td>Ask it to exit. Always try this first</td></tr><tr><td>INT (2)</td><td><code>kill -INT PID</code></td><td>Do the same as <code>Ctrl+C</code></td></tr><tr><td>HUP (1)</td><td><code>kill -HUP PID</code></td><td>Make many services reload their config</td></tr><tr><td>KILL (9)</td><td><code>kill -9 PID</code></td><td>End it at once, without cleanup</td></tr><tr><td>STOP and CONT</td><td><code>kill -STOP PID</code></td><td>Pause it, then <code>kill -CONT PID</code> to continue</td></tr></tbody></table></div>
+<p><code>kill -9</code> gives the program no chance to save data or remove lock files. Avoid it for databases such as PostgreSQL and MySQL, which then need to recover when they start.</p>
+<h2 id="when-a-process-won-t-die">When a process won't die</h2>
+<p>Look at its state:</p>
+<pre class="code" data-lang="bash"><code>ps -o pid,ppid,stat,etime,cmd -p 12345</code></pre>
+<ul><li><strong><code>Z</code> (zombie).</strong> It has already ended and uses no memory or CPU. Its parent hasn't collected the result. Restart the parent process, whose ID is in the <code>PPID</code> column.</li><li><strong><code>D</code> (waiting for a disk or network drive).</strong> Even <code>kill -9</code> has to wait. Look for a failing disk or a network share that has gone away in <code>sudo dmesg | tail</code>. Sometimes only a reboot helps.</li><li><strong>It comes back with a new PID.</strong> Something restarts it, such as systemd, Docker, cron or a process manager. Stop that instead.</li></ul>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;No such process&quot;.</strong> It has already ended, or the PID is wrong. Run <code>pgrep</code> again.</p>
+<p><strong>&quot;Operation not permitted&quot;.</strong> The process belongs to someone else. Check with <code>ps -fp PID</code>, and use <code>sudo</code> if you're sure.</p>
+<p><strong>&quot;command not found: killall&quot;.</strong> Install it with <code>sudo apt install psmisc</code>, or use <code>pkill</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-the-difference-between-kill-and-kill-9">What is the difference between kill and kill -9?</h3>
+<p><code>kill</code> sends TERM, a request that the program can handle by saving and closing. <code>kill -9</code> sends KILL, and the kernel ends the program at once. Use it only when TERM hasn't worked.</p>
+<h3 id="how-do-i-kill-a-frozen-program-on-the-desktop">How do I kill a frozen program on the desktop?</h3>
+<p>Open a terminal and use <code>pkill</code> with its name. If the whole screen is frozen, press <code>Ctrl+Alt+F3</code>, log in, stop the program there, and go back with <code>Ctrl+Alt+F1</code> or <code>Ctrl+Alt+F2</code>.</p>
+<h3 id="can-i-damage-linux-by-killing-the-wrong-process">Can I damage Linux by killing the wrong process?</h3>
+<p>You can lose unsaved work or end your session, and killing <code>systemd</code> user processes or the SSH server can lock you out. Without <code>sudo</code>, you can only stop your own processes, so leave it off when you don't need it.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/linux-processes">How to List and Kill Processes in Linux</a></li><li><a href="/how-to/systemctl-manage-services">How to Manage Services on Linux with systemctl</a></li><li><a href="/how-to/check-memory-linux">How to Check Memory Usage in Linux</a></li><li><a href="/how-to/check-open-ports-linux">How to Check Open and Listening Ports on Linux</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

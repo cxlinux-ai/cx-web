@@ -5,7 +5,7 @@ h1: "How to Install a Program on Linux (Ubuntu & Debian)"
 primary: "how to install a program linux"
 cluster: "Packages & updates"
 cxPrompt: "install docker"
-related: "apt-package-manager, add-apt-repository, install-docker-linux, update-upgrade-linux"
+related: "apt-package-manager, add-apt-repository, install-docker-linux, update-upgrade-linux, download-files-wget-curl-linux"
 updated: 2026-12-23
 ---
 

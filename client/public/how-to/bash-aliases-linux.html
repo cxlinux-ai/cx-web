@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Create Aliases in Linux (Bash) | CX Linux</title>
+<meta name="description" content="Create Bash aliases in Linux, make them permanent in ~/.bash_aliases, use functions when you need arguments, and fix aliases that fail with sudo or in scripts.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/bash-aliases-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/bash-aliases-linux">
+<meta property="og:title" content="How to Create Aliases in Linux (Bash) | CX Linux">
+<meta property="og:description" content="Create Bash aliases in Linux, make them permanent in ~/.bash_aliases, use functions when you need arguments, and fix aliases that fail with sudo or in scripts.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Create Aliases in Linux","description":"Create Bash aliases in Linux, make them permanent in ~/.bash_aliases, use functions when you need arguments, and fix aliases that fail with sudo or in scripts.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/bash-aliases-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux alias"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Create Aliases in Linux","item":"https://cxlinux.com/how-to/bash-aliases-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Where are aliases stored in Linux?","acceptedAnswer":{"@type":"Answer","text":"Personal ones are usually in ~/.bash_aliases or ~/.bashrc, and system-wide ones are in /etc/bash.bashrc. An alias that you type at the prompt is only kept in memory."}},{"@type":"Question","name":"Do aliases work in Zsh?","acceptedAnswer":{"@type":"Answer","text":"Yes, with the same syntax. Put them in ~/.zshrc, because Zsh doesn't read ~/.bash_aliases."}},{"@type":"Question","name":"Can an alias run several commands?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join them with && so that the next one runs only if the previous one worked: alias update='sudo apt update && sudo apt upgrade'."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Create Aliases in Linux</li></ol></nav>
+<article>
+<h1>How to Create Aliases in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>An alias is a short name for a longer command. Create one with no spaces around the <code>=</code>:</p>
+<pre class="code" data-lang="bash"><code>alias ports='sudo ss -tulpn'</code></pre>
+<p>It works right away and disappears when you close the terminal. To keep it, add it to <code>~/.bash_aliases</code> and load the file:</p>
+<pre class="code" data-lang="bash"><code>echo &quot;alias ports='sudo ss -tulpn'&quot; &gt;&gt; ~/.bash_aliases
+source ~/.bash_aliases</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;make a shortcut for my update command&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="make-aliases-permanent">Make aliases permanent</h2>
+<p>On Ubuntu and Debian, the standard <code>~/.bashrc</code> reads <code>~/.bash_aliases</code> if that file exists. Check that yours does:</p>
+<pre class="code" data-lang="bash"><code>grep -n bash_aliases ~/.bashrc</code></pre>
+<p>If nothing is printed, put your aliases straight into <code>~/.bashrc</code>. Open the file, add one alias per line, and save it:</p>
+<pre class="code" data-lang="bash"><code>nano ~/.bash_aliases</code></pre>
+<p>New terminals pick up the change. Terminals that are already open need <code>source ~/.bash_aliases</code>.</p>
+<h2 id="useful-aliases-to-start-with">Useful aliases to start with</h2>
+<pre class="code" data-lang="bash"><code>alias ll='ls -alF'
+alias ..='cd ..'
+alias df='df -h'
+alias myip='ip -brief address'
+alias update='sudo apt update &amp;&amp; sudo apt upgrade'
+alias jerr='sudo journalctl -p err --since today'
+alias cp='cp -i'
+alias mv='mv -i'</code></pre>
+<p>Ubuntu already defines <code>ll</code>, <code>la</code> and <code>l</code> for you.</p>
+<p>Think twice before you alias <code>rm</code> to <code>rm -i</code>. You get used to the question, and the next server you log in to doesn't ask it.</p>
+<h2 id="see-skip-and-remove-aliases">See, skip and remove aliases</h2>
+<div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">Command</th></tr></thead><tbody><tr><td>List all aliases</td><td><code>alias</code></td></tr><tr><td>Show one</td><td><code>alias ll</code></td></tr><tr><td>Find out what a name really runs</td><td><code>type ll</code></td></tr><tr><td>Run the original command once</td><td><code>\ls</code> or <code>command ls</code></td></tr><tr><td>Remove one from this session</td><td><code>unalias ports</code></td></tr></tbody></table></div>
+<p>To remove an alias for good, delete its line from the file too.</p>
+<h2 id="use-a-function-when-you-need-arguments">Use a function when you need arguments</h2>
+<p>An alias only replaces the first word, and whatever you type after it goes at the end. If the argument belongs in the middle, write a function in the same file:</p>
+<pre class="code" data-lang="bash"><code>mkcd() {
+  mkdir -p -- &quot;$1&quot; &amp;&amp; cd -- &quot;$1&quot;
+}</code></pre>
+<p><code>mkcd projects/new</code> creates the directory and enters it. Another example makes a dated copy of a file before you edit it:</p>
+<pre class="code" data-lang="bash"><code>bak() {
+  cp -a -- &quot;$1&quot; &quot;$1.$(date +%F-%H%M%S).bak&quot;
+}</code></pre>
+<p>Once a function grows past a few lines, turn it into a <a href="/how-to/bash-scripting-linux">script</a>.</p>
+<h2 id="make-an-alias-available-to-every-user">Make an alias available to every user</h2>
+<p>Put it in <code>/etc/bash.bashrc</code>, which interactive Bash shells read for all users:</p>
+<pre class="code" data-lang="bash"><code>sudoedit /etc/bash.bashrc</code></pre>
+<p>Keep this list short. Changing how standard commands behave for everybody causes confusion.</p>
+<h2 id="common-problems">Common problems</h2>
+<p><strong>The alias doesn't work with sudo.</strong> Bash only expands the first word of a command, and that word is <code>sudo</code>. Add this line, where the space before the closing quote tells Bash to check the next word as well:</p>
+<pre class="code" data-lang="bash"><code>alias sudo='sudo '</code></pre>
+<p><strong>The alias doesn't work in a script or a cron job.</strong> Scripts don't load aliases. Write out the full command there.</p>
+<p><strong>&quot;command not found&quot; with a space around the <code>=</code>.</strong> Write <code>alias name='command'</code> without spaces.</p>
+<p><strong>A variable in the alias has an old value.</strong> Double quotes fill in variables when you define the alias. Use single quotes so they're read each time it runs.</p>
+<p><strong>The alias is gone after a new SSH login.</strong> Login shells read <code>~/.profile</code>, which loads <code>~/.bashrc</code> on Ubuntu and Debian. If you have a <code>~/.bash_profile</code>, Bash reads that instead. Add <code>. ~/.bashrc</code> to it.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="where-are-aliases-stored-in-linux">Where are aliases stored in Linux?</h3>
+<p>Personal ones are usually in <code>~/.bash_aliases</code> or <code>~/.bashrc</code>, and system-wide ones are in <code>/etc/bash.bashrc</code>. An alias that you type at the prompt is only kept in memory.</p>
+<h3 id="do-aliases-work-in-zsh">Do aliases work in Zsh?</h3>
+<p>Yes, with the same syntax. Put them in <code>~/.zshrc</code>, because Zsh doesn't read <code>~/.bash_aliases</code>.</p>
+<h3 id="can-an-alias-run-several-commands">Can an alias run several commands?</h3>
+<p>Yes. Join them with <code>&amp;&amp;</code> so that the next one runs only if the previous one worked: <code>alias update='sudo apt update &amp;&amp; sudo apt upgrade'</code>.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/environment-variables-path-linux">How to Set Environment Variables and PATH in Linux</a></li><li><a href="/how-to/bash-scripting-linux">Bash Scripting Basics on Linux</a></li><li><a href="/how-to/linux-commands-cheat-sheet">Linux Commands Cheat Sheet</a></li><li><a href="/how-to/cron-jobs-linux">How to Schedule Jobs on Linux with Cron</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>
