@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Delete a User in Linux (deluser, userdel) | CX Linux</title>
+<meta name="description" content="Delete a user on Ubuntu or Debian safely: lock the account, stop its processes, back up the home directory, then remove it with deluser and find leftover files.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/delete-user-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/delete-user-linux">
+<meta property="og:title" content="How to Delete a User in Linux (deluser, userdel) | CX Linux">
+<meta property="og:description" content="Delete a user on Ubuntu or Debian safely: lock the account, stop its processes, back up the home directory, then remove it with deluser and find leftover files.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Delete a User in Linux","description":"Delete a user on Ubuntu or Debian safely: lock the account, stop its processes, back up the home directory, then remove it with deluser and find leftover files.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/delete-user-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"delete user linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Delete a User in Linux","item":"https://cxlinux.com/how-to/delete-user-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I delete or disable an account?","acceptedAnswer":{"@type":"Answer","text":"Disable it first when you aren't sure. sudo usermod --expiredate 1 alice blocks every login and keeps the account, files and jobs in place. Restore access with sudo usermod --expiredate '' alice."}},{"@type":"Question","name":"Does deleting a user delete their files?","acceptedAnswer":{"@type":"Answer","text":"Not by default. deluser and userdel leave the home directory in /home unless you add --remove-home or -r. Files elsewhere on the system stay in both cases."}},{"@type":"Question","name":"Can I delete the user I'm logged in as?","acceptedAnswer":{"@type":"Answer","text":"No. Log in as another administrator first. Before you delete the last account with sudo rights, make sure that a different one works."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Delete a User in Linux</li></ol></nav>
+<article>
+<h1>How to Delete a User in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>First, look at the account and what it's running:</p>
+<pre class="code" data-lang="bash"><code>id alice
+ps -u alice</code></pre>
+<p>If that's the right account, delete it and keep the home directory:</p>
+<pre class="code" data-lang="bash"><code>sudo deluser alice</code></pre>
+<p>Deleting an account can't be undone. On a server that matters, follow the steps below, which back up the files first.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;remove alice's account but keep a backup of the home folder&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="delete-a-user-safely-step-by-step">Delete a user safely, step by step</h2>
+<p><strong>Lock the account</strong> so nobody can log in while you work. This blocks SSH keys as well as passwords:</p>
+<pre class="code" data-lang="bash"><code>sudo usermod --expiredate 1 alice</code></pre>
+<p><strong>Check for scheduled jobs and running processes</strong> that something else may depend on:</p>
+<pre class="code" data-lang="bash"><code>sudo crontab -u alice -l
+ps -u alice -o pid,etime,cmd</code></pre>
+<p><strong>Stop the user's sessions and processes:</strong></p>
+<pre class="code" data-lang="bash"><code>sudo loginctl terminate-user alice</code></pre>
+<p>A message that the user isn't logged in is fine. If <code>ps -u alice</code> still lists anything, end it with <code>sudo pkill -u alice</code>.</p>
+<p><strong>Find the home directory.</strong> It's the sixth field, and it isn't always <code>/home/alice</code>:</p>
+<pre class="code" data-lang="bash"><code>getent passwd alice</code></pre>
+<p><strong>Back it up.</strong> <code>-C</code> takes the parent folder, so for <code>/home/staff/alice</code> use <code>-C /home/staff alice</code>:</p>
+<pre class="code" data-lang="bash"><code>sudo tar -czf /root/alice-home.tar.gz -C /home alice</code></pre>
+<p>If <code>tar</code> reports an error, fix it and run it again. Then read the whole archive to check it:</p>
+<pre class="code" data-lang="bash"><code>sudo tar -tzf /root/alice-home.tar.gz &gt; /dev/null &amp;&amp; echo &quot;Archive is readable&quot;</code></pre>
+<p><strong>Delete the account and the home directory.</strong> Only do this once both backup steps finish without errors:</p>
+<pre class="code" data-lang="bash"><code>sudo deluser --remove-home alice</code></pre>
+<h2 id="deluser-or-userdel">deluser or userdel?</h2>
+<div class="table"><table><thead><tr><th scope="col">Command</th><th scope="col">Effect</th></tr></thead><tbody><tr><td><code>sudo deluser alice</code></td><td>Removes the account, keeps the files</td></tr><tr><td><code>sudo deluser --remove-home alice</code></td><td>Also deletes the home directory and mail</td></tr><tr><td><code>sudo userdel alice</code></td><td>Same as plain <code>deluser</code>, on any distribution</td></tr><tr><td><code>sudo userdel -r alice</code></td><td>Also deletes the home directory and mail</td></tr></tbody></table></div>
+<p><code>deluser</code> is the Debian and Ubuntu tool. It also removes the user's crontab. On a minimal install, <code>--remove-home</code> may ask you to install <code>perl</code> first.</p>
+<p>Avoid <code>deluser --remove-all-files</code>. It deletes every file the user owns anywhere on the system, which can include shared project data.</p>
+<h2 id="find-files-the-user-left-behind">Find files the user left behind</h2>
+<p>Files outside the home directory stay on disk. Search <strong>before</strong> you delete the account:</p>
+<pre class="code" data-lang="bash"><code>sudo find / -xdev -user alice -not -path '/home/alice/*'</code></pre>
+<p>Use the home directory that <code>getent</code> showed.</p>
+<p><code>-xdev</code> stays on one filesystem, so repeat the search for other mounted drives, such as <code>/data</code>.</p>
+<p>After the account is gone, its files show a number instead of a name. Find those with:</p>
+<pre class="code" data-lang="bash"><code>sudo find / -xdev -nouser</code></pre>
+<p>Give them to someone else with <a href="/how-to/chown-change-owner-linux">chown</a>. Don't leave them: Linux can reuse the old user ID for a new account, and that account would then own the files.</p>
+<h2 id="remove-the-rest-of-their-access">Remove the rest of their access</h2>
+<p>Deleting the account doesn't touch these:</p>
+<ul><li><strong>sudo rules:</strong> look for the name with <code>sudo grep -r alice /etc/sudoers /etc/sudoers.d</code>.</li><li><strong>Shared accounts:</strong> remove their public key from <code>authorized_keys</code> files of accounts such as <code>deploy</code> or <code>root</code>.</li><li><strong>Application logins:</strong> databases, dashboards and cloud consoles have their own users.</li><li><strong>Shared passwords and API keys:</strong> change any that the person knew.</li></ul>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;userdel: user alice is currently used by process 1234&quot;.</strong> The user is logged in or running something. Check with <code>ps -u alice</code>, stop those processes, and try again.</p>
+<p><strong>&quot;crontab: no crontab for alice&quot;</strong> or <strong>&quot;no crontab for alice&quot;.</strong> Nothing is wrong. The user has no scheduled jobs.</p>
+<p><strong>&quot;In order to use the --remove-home ... features, you need to install the 'perl' package&quot;.</strong> Run <code>sudo apt install perl</code>, or use <code>sudo userdel -r alice</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="should-i-delete-or-disable-an-account">Should I delete or disable an account?</h3>
+<p>Disable it first when you aren't sure. <code>sudo usermod --expiredate 1 alice</code> blocks every login and keeps the account, files and jobs in place. Restore access with <code>sudo usermod --expiredate '' alice</code>.</p>
+<h3 id="does-deleting-a-user-delete-their-files">Does deleting a user delete their files?</h3>
+<p>Not by default. <code>deluser</code> and <code>userdel</code> leave the home directory in <code>/home</code> unless you add <code>--remove-home</code> or <code>-r</code>. Files elsewhere on the system stay in both cases.</p>
+<h3 id="can-i-delete-the-user-i-m-logged-in-as">Can I delete the user I'm logged in as?</h3>
+<p>No. Log in as another administrator first. Before you delete the last account with sudo rights, make sure that a different one works.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/add-user-linux">How to Add a User in Linux</a></li><li><a href="/how-to/list-users-linux">How to List Users in Linux</a></li><li><a href="/how-to/linux-backups">How to Back Up a Linux Server</a></li><li><a href="/how-to/linux-server-security-hardening">Linux Server Security Hardening (Ubuntu &amp; Debian)</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -5,7 +5,7 @@ h1: "How to Update and Upgrade Ubuntu and Debian"
 primary: "update linux ubuntu"
 cluster: "Packages & updates"
 cxPrompt: "update everything safely"
-related: "linux-security-updates, apt-package-manager, linux-backups, install-software-linux"
+related: "linux-security-updates, apt-package-manager, linux-backups, install-software-linux, check-linux-version, reboot-shutdown-linux"
 updated: 2026-12-23
 ---
 

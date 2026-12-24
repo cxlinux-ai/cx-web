@@ -5,7 +5,7 @@ h1: "How to Search Text in Files with grep"
 primary: "find in file linux"
 cluster: "Search & text"
 cxPrompt: "find which files mention timeout"
-related: "find-files-linux, view-file-linux, linux-logs-journalctl, linux-commands-cheat-sheet"
+related: "find-files-linux, view-file-linux, linux-logs-journalctl, linux-commands-cheat-sheet, count-lines-words-linux"
 updated: 2026-12-23
 ---
 

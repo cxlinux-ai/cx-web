@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Add a User to a Group in Linux | CX Linux</title>
+<meta name="description" content="Add a user to a group on Linux with usermod -aG or adduser, apply it without surprises, create shared folders for a team, and remove users from groups safely.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/add-user-to-group-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/add-user-to-group-linux">
+<meta property="og:title" content="How to Add a User to a Group in Linux | CX Linux">
+<meta property="og:description" content="Add a user to a group on Linux with usermod -aG or adduser, apply it without surprises, create shared folders for a team, and remove users from groups safely.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Add a User to a Group in Linux","description":"Add a user to a group on Linux with usermod -aG or adduser, apply it without surprises, create shared folders for a team, and remove users from groups safely.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/add-user-to-group-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"add user to group linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Add a User to a Group in Linux","item":"https://cxlinux.com/how-to/add-user-to-group-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"I removed myself from the sudo group. How do I get back in?","acceptedAnswer":{"@type":"Answer","text":"If a root shell or another administrator is available, run adduser alice sudo as root. Otherwise boot into recovery mode, or use your cloud provider's rescue console, and run the same command there."}},{"@type":"Question","name":"What is the difference between a primary and a supplementary group?","acceptedAnswer":{"@type":"Answer","text":"New files belong to your primary group. Supplementary groups only give you extra access. id shows the primary group as gid and the full list as groups."}},{"@type":"Question","name":"Do I need to reboot after adding a user to a group?","acceptedAnswer":{"@type":"Answer","text":"No. The user only needs to log out and back in. On a desktop, log out of the whole session, not just the terminal."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Add a User to a Group in Linux</li></ol></nav>
+<article>
+<h1>How to Add a User to a Group in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Add an existing user to an existing group with <code>usermod -aG</code>:</p>
+<pre class="code" data-lang="bash"><code>sudo usermod -aG devs alice</code></pre>
+<p>Check it:</p>
+<pre class="code" data-lang="bash"><code>id alice</code></pre>
+<p>The user has to log out and back in before the new group works in their session.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;add alice to the docker group&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="never-forget-the-a">Never forget the -a</h2>
+<p><code>-a</code> means append. Without it, <code>usermod -G</code> <strong>replaces</strong> the user's extra groups with the ones you list. That's how people remove themselves from the <code>sudo</code> group by accident.</p>
+<p>On Ubuntu and Debian, <code>adduser</code> has no such trap, because it can only add:</p>
+<pre class="code" data-lang="bash"><code>sudo adduser alice devs</code></pre>
+<p>Note the order: the user comes first, then the group.</p>
+<h2 id="group-commands-at-a-glance">Group commands at a glance</h2>
+<div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Show a user's groups</td><td><code>id alice</code></td></tr><tr><td>Show a group's members</td><td><code>getent group devs</code></td></tr><tr><td>Create a group</td><td><code>sudo groupadd devs</code></td></tr><tr><td>Add a user to several groups</td><td><code>sudo usermod -aG devs,www-data alice</code></td></tr><tr><td>Remove a user from a group</td><td><code>sudo gpasswd -d alice devs</code></td></tr><tr><td>Delete a group</td><td><code>sudo groupdel devs</code></td></tr></tbody></table></div>
+<h2 id="make-the-change-take-effect">Make the change take effect</h2>
+<p>Groups are read at login, so a session that's already open keeps the old list. Compare the two:</p>
+<pre class="code" data-lang="bash"><code>id alice
+id</code></pre>
+<p>The first reads the group database. The second shows what your current session has. If you're Alice and they differ, log out completely and log in again. A <code>tmux</code> or <code>screen</code> session that was already running keeps the old groups until you restart it.</p>
+<p>To try the new group right away in one shell, use:</p>
+<pre class="code" data-lang="bash"><code>newgrp devs</code></pre>
+<p>Services keep their old groups too. After you add a service account such as <code>www-data</code> to a group, restart the service.</p>
+<h2 id="groups-worth-knowing">Groups worth knowing</h2>
+<div class="table"><table><thead><tr><th scope="col">Group</th><th scope="col">What members can do</th></tr></thead><tbody><tr><td><code>sudo</code></td><td>Run any command as root</td></tr><tr><td><code>docker</code></td><td>Control Docker, which is equal to root access</td></tr><tr><td><code>adm</code></td><td>Read most system logs</td></tr><tr><td><code>systemd-journal</code></td><td>Read the whole system journal</td></tr><tr><td><code>www-data</code></td><td>The web server's group, used for site files</td></tr></tbody></table></div>
+<p>Treat <code>docker</code> like <code>sudo</code>. Anyone in it can start a container that mounts the host's disk and edit any file.</p>
+<h2 id="share-a-folder-with-a-group">Share a folder with a group</h2>
+<p>Create the group and the folder:</p>
+<pre class="code" data-lang="bash"><code>sudo groupadd devs
+sudo mkdir -p /srv/project</code></pre>
+<p>Give the folder to the group and keep others out:</p>
+<pre class="code" data-lang="bash"><code>sudo chgrp devs /srv/project
+sudo chmod 2770 /srv/project</code></pre>
+<p>The leading <code>2</code> is the setgid bit: new files in the folder belong to <code>devs</code> instead of the creator's own group. That alone doesn't make new files writable by the group, because that depends on each user's umask. A default ACL settles it:</p>
+<pre class="code" data-lang="bash"><code>sudo apt install acl
+sudo setfacl -m g:devs:rwX -d -m g:devs:rwX /srv/project
+getfacl /srv/project</code></pre>
+<p>Read <a href="/how-to/chmod-file-permissions-linux">How to Change File Permissions with chmod</a> for what the modes mean.</p>
+<h2 id="remove-a-user-from-a-group">Remove a user from a group</h2>
+<p>Look at the current membership first:</p>
+<pre class="code" data-lang="bash"><code>getent group devs</code></pre>
+<p>Then remove the user:</p>
+<pre class="code" data-lang="bash"><code>sudo gpasswd -d alice devs</code></pre>
+<p>Sessions that are already open keep the old access. To cut it off at once, end the user's sessions with <code>sudo loginctl terminate-user alice</code>, which also closes their programs.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;usermod: group 'devs' does not exist&quot;.</strong> Create it with <code>sudo groupadd devs</code>, or check the spelling with <code>getent group | grep dev</code>.</p>
+<p><strong>&quot;groupdel: cannot remove the primary group of user 'alice'&quot;.</strong> Every user has one primary group, usually with their own name. It goes away when you <a href="/how-to/delete-user-linux">delete the user</a>.</p>
+<p><strong>Still &quot;Permission denied&quot; after joining the group.</strong> Log in again, then check that the group has rights on every folder in the path with <code>namei -l /srv/project/file</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="i-removed-myself-from-the-sudo-group-how-do-i-get-back-in">I removed myself from the sudo group. How do I get back in?</h3>
+<p>If a root shell or another administrator is available, run <code>adduser alice sudo</code> as root. Otherwise boot into recovery mode, or use your cloud provider's rescue console, and run the same command there.</p>
+<h3 id="what-is-the-difference-between-a-primary-and-a-supplementary-group">What is the difference between a primary and a supplementary group?</h3>
+<p>New files belong to your primary group. Supplementary groups only give you extra access. <code>id</code> shows the primary group as <code>gid</code> and the full list as <code>groups</code>.</p>
+<h3 id="do-i-need-to-reboot-after-adding-a-user-to-a-group">Do I need to reboot after adding a user to a group?</h3>
+<p>No. The user only needs to log out and back in. On a desktop, log out of the whole session, not just the terminal.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/add-user-linux">How to Add a User in Linux</a></li><li><a href="/how-to/chmod-file-permissions-linux">How to Change File Permissions in Linux with chmod</a></li><li><a href="/how-to/list-users-linux">How to List Users in Linux</a></li><li><a href="/how-to/sudo-root-linux">How to Use sudo and Root in Linux</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

@@ -5,7 +5,7 @@ h1: "Linux Server Security Hardening (Ubuntu & Debian)"
 primary: "linux security"
 cluster: "Server operations"
 cxPrompt: "audit this server's security settings"
-related: "secure-linux-vps, linux-firewall-ufw, linux-security-updates, linux-logs-journalctl"
+related: "secure-linux-vps, linux-firewall-ufw, linux-security-updates, linux-logs-journalctl, chmod-file-permissions-linux, sudo-root-linux"
 updated: 2026-11-18
 ---
 

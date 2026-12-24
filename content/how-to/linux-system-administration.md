@@ -5,7 +5,7 @@ h1: "Linux System Administration: The Checklist"
 primary: "linux administration system"
 cluster: "Server operations"
 cxPrompt: "what should I check on this server every week"
-related: "linux-logs-journalctl, linux-security-updates, linux-backups, linux-commands-cheat-sheet"
+related: "linux-logs-journalctl, linux-security-updates, linux-backups, linux-commands-cheat-sheet, check-disk-space-linux, add-user-linux"
 updated: 2026-11-18
 ---
 

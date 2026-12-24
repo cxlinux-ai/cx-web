@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linux Environment Variables and PATH: How to Set Them</title>
+<meta name="description" content="Set environment variables in Linux for one command, your user or the whole system, add a folder to PATH, and pass variables to systemd services, cron and sudo.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/environment-variables-path-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/environment-variables-path-linux">
+<meta property="og:title" content="Linux Environment Variables and PATH: How to Set Them">
+<meta property="og:description" content="Set environment variables in Linux for one command, your user or the whole system, add a folder to PATH, and pass variables to systemd services, cron and sudo.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Set Environment Variables and PATH in Linux","description":"Set environment variables in Linux for one command, your user or the whole system, add a folder to PATH, and pass variables to systemd services, cron and sudo.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/environment-variables-path-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux environment variables"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Set Environment Variables and PATH in Linux","item":"https://cxlinux.com/how-to/environment-variables-path-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a shell variable and an environment variable?","acceptedAnswer":{"@type":"Answer","text":"A shell variable exists only in your current shell. An environment variable has been exported, so programs started from the shell receive a copy. Changes they make don't come back to your shell."}},{"@type":"Question","name":"Should I use .bashrc or .profile?","acceptedAnswer":{"@type":"Answer","text":"Use ~/.profile for environment variables, because it's read once at login and also applies to desktop programs on most setups. Use ~/.bashrc for aliases, functions and prompt settings."}},{"@type":"Question","name":"Is it safe to keep passwords in environment variables?","acceptedAnswer":{"@type":"Answer","text":"It's better than keeping them in code, but not fully private. Root and processes of the same user can read them, and they can end up in crash reports. Use a file that only the service can read, or a secrets manager."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Set Environment Variables and PATH in Linux</li></ol></nav>
+<article>
+<h1>How to Set Environment Variables and PATH in Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Set a variable for your current terminal and the programs you start from it with <code>export</code>:</p>
+<pre class="code" data-lang="bash"><code>export EDITOR=nano</code></pre>
+<p>Show one variable, or all of them:</p>
+<pre class="code" data-lang="bash"><code>printenv EDITOR
+printenv</code></pre>
+<p>The variable is gone when you close the terminal. To keep it, add the same <code>export</code> line to the end of <code>~/.profile</code> and log in again.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;add ~/tools to my PATH permanently&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="where-to-set-a-variable">Where to set a variable</h2>
+<div class="table"><table><thead><tr><th scope="col">You want it for</th><th scope="col">Put it in</th><th scope="col">Takes effect</th></tr></thead><tbody><tr><td>One command</td><td>In front of it: <code>TZ=UTC date</code></td><td>Right away</td></tr><tr><td>This terminal</td><td><code>export NAME=value</code></td><td>Right away</td></tr><tr><td>Your user, every login</td><td><code>~/.profile</code></td><td>Next login</td></tr><tr><td>Your interactive Bash terminals</td><td><code>~/.bashrc</code></td><td>Next terminal</td></tr><tr><td>All users</td><td><code>/etc/environment</code></td><td>Next login</td></tr><tr><td>One service</td><td>The service's systemd unit</td><td>After a restart</td></tr></tbody></table></div>
+<p>Write <code>NAME=value</code> without spaces around the <code>=</code>, and quote values that contain spaces: <code>export GREETING=&quot;Good morning&quot;</code>.</p>
+<p>Without <code>export</code>, a variable stays inside your shell and the programs you start don't see it.</p>
+<h2 id="add-a-folder-to-your-path">Add a folder to your PATH</h2>
+<p><code>PATH</code> is the list of folders where the shell looks for commands. Look at yours, one folder per line:</p>
+<pre class="code" data-lang="bash"><code>echo &quot;$PATH&quot; | tr ':' '\n'</code></pre>
+<p>Add a folder for this terminal and test it:</p>
+<pre class="code" data-lang="bash"><code>export PATH=&quot;$HOME/tools:$PATH&quot;</code></pre>
+<p>If your command runs, make it permanent:</p>
+<pre class="code" data-lang="bash"><code>echo 'export PATH=&quot;$HOME/tools:$PATH&quot;' &gt;&gt; ~/.profile</code></pre>
+<p>Keep the single quotes, so that <code>$PATH</code> is filled in at login instead of now. Always include <code>$PATH</code> in the new value. Leaving it out hides nearly every command.</p>
+<p>Folders at the front win. Put yours at the end, as <code>&quot;$PATH:$HOME/tools&quot;</code>, if it shouldn't replace system commands of the same name.</p>
+<p>On Ubuntu and Debian, <code>~/.profile</code> already adds <code>~/.local/bin</code> and <code>~/bin</code> if those folders exist when you log in. Putting your programs in one of them can save you the edit.</p>
+<h2 id="set-a-variable-for-all-users">Set a variable for all users</h2>
+<p>Edit <code>/etc/environment</code>:</p>
+<pre class="code" data-lang="bash"><code>sudoedit /etc/environment</code></pre>
+<p>Add plain <code>NAME=value</code> lines:</p>
+<pre class="code" data-lang="text"><code>http_proxy=http://proxy.example.com:3128</code></pre>
+<p>This file isn't a shell script. Don't write <code>export</code>, and don't refer to other variables: <code>$PATH</code> isn't filled in. If you need shell syntax, create a file that ends in <code>.sh</code> in <code>/etc/profile.d/</code>, which login shells read.</p>
+<h2 id="set-a-variable-for-a-systemd-service">Set a variable for a systemd service</h2>
+<p>Services don't read <code>~/.profile</code> or <code>/etc/environment</code>. Create an override for the unit:</p>
+<pre class="code" data-lang="bash"><code>sudo systemctl edit myapp</code></pre>
+<p>Add the variables in the editor that opens:</p>
+<pre class="code" data-lang="ini"><code>[Service]
+Environment=LOG_LEVEL=info
+EnvironmentFile=/etc/myapp/env</code></pre>
+<p>Create <code>/etc/myapp/env</code> before you continue, or leave that line out. A service whose <code>EnvironmentFile</code> is missing won't start. Then restart the service:</p>
+<pre class="code" data-lang="bash"><code>sudo systemctl restart myapp</code></pre>
+<p>Check which variables the running process has. This prints only the names, so no secrets end up on your screen:</p>
+<pre class="code" data-lang="bash"><code>sudo cat /proc/$(systemctl show -p MainPID --value myapp)/environ | tr '\0' '\n' | cut -d= -f1</code></pre>
+<p><code>systemctl show myapp -p Environment</code> isn't enough. It shows what the unit file sets, not what was loaded from the <code>EnvironmentFile</code>.</p>
+<p><code>Environment=</code> values are visible to every user on the machine. Put secrets in the <code>EnvironmentFile</code>, owned by root with mode 600.</p>
+<h2 id="variables-with-sudo-and-cron">Variables with sudo and cron</h2>
+<p><code>sudo</code> removes most of your variables and uses its own <code>PATH</code>. Pass the ones you need by name:</p>
+<pre class="code" data-lang="bash"><code>sudo --preserve-env=http_proxy apt update</code></pre>
+<p>Write <code>http_proxy</code> in lowercase. APT and <code>curl</code> ignore <code>HTTP_PROXY</code>.</p>
+<p>Cron jobs start with very few variables and a short <code>PATH</code>. Set what you need at the top of the crontab, or use full paths. See <a href="/how-to/cron-jobs-linux">How to Schedule Jobs with Cron</a>.</p>
+<h2 id="remove-a-variable">Remove a variable</h2>
+<pre class="code" data-lang="bash"><code>unset EDITOR</code></pre>
+<p>This affects the current terminal only. If the variable comes back, find the file that sets it:</p>
+<pre class="code" data-lang="bash"><code>grep -n EDITOR ~/.profile ~/.bashrc ~/.bash_profile /etc/environment /etc/profile.d/*.sh 2&gt;/dev/null</code></pre>
+<h2 id="common-problems">Common problems</h2>
+<p><strong>&quot;command not found&quot; for nearly everything.</strong> You overwrote <code>PATH</code>. Restore it for this terminal, then correct the file you edited:</p>
+<pre class="code" data-lang="bash"><code>export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin</code></pre>
+<p><strong>The change in <code>~/.profile</code> has no effect.</strong> Log out completely and back in. Opening a new terminal window isn't enough on a desktop. If you have a <code>~/.bash_profile</code>, Bash reads that and skips <code>~/.profile</code>.</p>
+<p><strong>The variable is set, but the program doesn't see it.</strong> You probably left out <code>export</code>. <code>declare -p NAME</code> shows <code>declare -x</code> for exported variables.</p>
+<p><strong>The old program still runs after a <code>PATH</code> change.</strong> Bash remembers where it found commands. Clear that with <code>hash -r</code>, then check with <code>type -a program</code>.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-the-difference-between-a-shell-variable-and-an-environment-variable">What is the difference between a shell variable and an environment variable?</h3>
+<p>A shell variable exists only in your current shell. An environment variable has been exported, so programs started from the shell receive a copy. Changes they make don't come back to your shell.</p>
+<h3 id="should-i-use-bashrc-or-profile">Should I use .bashrc or .profile?</h3>
+<p>Use <code>~/.profile</code> for environment variables, because it's read once at login and also applies to desktop programs on most setups. Use <code>~/.bashrc</code> for aliases, functions and prompt settings.</p>
+<h3 id="is-it-safe-to-keep-passwords-in-environment-variables">Is it safe to keep passwords in environment variables?</h3>
+<p>It's better than keeping them in code, but not fully private. Root and processes of the same user can read them, and they can end up in crash reports. Use a file that only the service can read, or a secrets manager.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/bash-aliases-linux">How to Create Aliases in Linux</a></li><li><a href="/how-to/bash-scripting-linux">Bash Scripting Basics on Linux</a></li><li><a href="/how-to/systemctl-manage-services">How to Manage Services on Linux with systemctl</a></li><li><a href="/how-to/cron-jobs-linux">How to Schedule Jobs on Linux with Cron</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

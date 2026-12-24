@@ -5,7 +5,7 @@ h1: "How to Remove a Directory in Linux"
 primary: "remove directory in linux"
 cluster: "Files & directories"
 cxPrompt: "delete the old-logs folder"
-related: "delete-file-linux, find-files-linux, linux-backups, linux-commands-cheat-sheet"
+related: "delete-file-linux, find-files-linux, linux-backups, linux-commands-cheat-sheet, create-directory-linux"
 updated: 2026-12-23
 ---
 

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chmod: How to Change File Permissions in Linux | CX Linux</title>
+<meta name="description" content="Change Linux file permissions with chmod: what 644, 755 and 600 mean, how to make a script executable, fix whole folders safely, and why to avoid chmod 777.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/chmod-file-permissions-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/chmod-file-permissions-linux">
+<meta property="og:title" content="chmod: How to Change File Permissions in Linux | CX Linux">
+<meta property="og:description" content="Change Linux file permissions with chmod: what 644, 755 and 600 mean, how to make a script executable, fix whole folders safely, and why to avoid chmod 777.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Change File Permissions in Linux with chmod","description":"Change Linux file permissions with chmod: what 644, 755 and 600 mean, how to make a script executable, fix whole folders safely, and why to avoid chmod 777.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/chmod-file-permissions-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"chmod linux"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Change File Permissions in Linux with chmod","item":"https://cxlinux.com/how-to/chmod-file-permissions-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does chmod +x do?","acceptedAnswer":{"@type":"Answer","text":"It adds the execute permission so you can run the file as a program. chmod +x file applies to everyone your umask allows, while chmod u+x file applies only to the owner."}},{"@type":"Question","name":"What are the default permissions for new files?","acceptedAnswer":{"@type":"Answer","text":"Programs ask for 666 for files and 777 for directories, and your umask takes bits away. With a umask of 022, new files get 644 and new directories get 755. Run umask to see yours."}},{"@type":"Question","name":"What does a fourth digit in the mode mean?","acceptedAnswer":{"@type":"Answer","text":"It holds the special bits: 4 is setuid, 2 is setgid and 1 is the sticky bit. /tmp uses 1777 so that people can only delete their own files there, and 2770 is common for shared group folders."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Change File Permissions in Linux with chmod</li></ol></nav>
+<article>
+<h1>How to Change File Permissions in Linux with chmod</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>See the current permissions before you change them:</p>
+<pre class="code" data-lang="bash"><code>ls -l deploy.sh</code></pre>
+<p>Make a script executable for its owner:</p>
+<pre class="code" data-lang="bash"><code>chmod u+x deploy.sh</code></pre>
+<p>Or set the exact permissions with a number. <code>644</code> lets the owner edit the file and everyone else read it:</p>
+<pre class="code" data-lang="bash"><code>chmod 644 notes.txt</code></pre>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;make deploy.sh executable&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="read-the-permissions">Read the permissions</h2>
+<p><code>ls -l</code> starts each line with something like <code>-rwxr-x---</code>. After the first character, which is <code>d</code> for a directory and <code>-</code> for a file, there are three groups of three:</p>
+<div class="table"><table><thead><tr><th scope="col">Part</th><th scope="col">Applies to</th><th scope="col">In this example</th></tr></thead><tbody><tr><td>Characters 1 to 3</td><td>Owner (<code>u</code>)</td><td>Read, write, execute</td></tr><tr><td>Characters 4 to 6</td><td>Group (<code>g</code>)</td><td>Read, execute</td></tr><tr><td>Characters 7 to 9</td><td>Others (<code>o</code>)</td><td>Nothing</td></tr></tbody></table></div>
+<p>On a directory, <code>r</code> lets you list names, <code>w</code> lets you create and delete entries, and <code>x</code> lets you enter it and reach files inside. That's why you can delete a file you can't read: deleting depends on the directory.</p>
+<h2 id="what-the-numbers-mean">What the numbers mean</h2>
+<p>Add 4 for read, 2 for write and 1 for execute, once each for owner, group and others:</p>
+<div class="table"><table><thead><tr><th scope="col">Mode</th><th scope="col">Looks like</th><th scope="col">Typical use</th></tr></thead><tbody><tr><td><code>600</code></td><td><code>rw-------</code></td><td>SSH private keys, files with passwords</td></tr><tr><td><code>640</code></td><td><code>rw-r-----</code></td><td>Config files that a service's group reads</td></tr><tr><td><code>644</code></td><td><code>rw-r--r--</code></td><td>Ordinary files, web pages</td></tr><tr><td><code>700</code></td><td><code>rwx------</code></td><td>Private directories such as <code>~/.ssh</code></td></tr><tr><td><code>750</code></td><td><code>rwxr-x---</code></td><td>Directories shared with one group</td></tr><tr><td><code>755</code></td><td><code>rwxr-xr-x</code></td><td>Programs, scripts and public directories</td></tr></tbody></table></div>
+<p>To see a file's mode as a number:</p>
+<pre class="code" data-lang="bash"><code>stat -c '%a %U:%G %n' notes.txt</code></pre>
+<h2 id="change-one-permission-with-letters">Change one permission with letters</h2>
+<p>Letters change one thing and leave the rest alone:</p>
+<ul><li><code>chmod u+x file</code> adds execute for the owner.</li><li><code>chmod g+w file</code> adds write for the group.</li><li><code>chmod o-r file</code> removes read for others.</li><li><code>chmod go= file</code> removes everything for group and others.</li></ul>
+<h2 id="change-a-whole-folder-safely">Change a whole folder safely</h2>
+<p><code>chmod -R 755 folder</code> makes every file inside executable, which you rarely want. Directories need <code>x</code> and ordinary files don't, so treat them separately. List what would change first:</p>
+<pre class="code" data-lang="bash"><code>find site -type d ! -perm 755
+find site -type f ! -perm 644</code></pre>
+<p>If those lists look right, apply the change:</p>
+<pre class="code" data-lang="bash"><code>find site -type d -exec chmod 755 {} +
+find site -type f -exec chmod 644 {} +</code></pre>
+<p>This also removes the execute permission from scripts in the folder. To keep it, use a capital <code>X</code>, which adds execute only to directories and to files that already have it:</p>
+<pre class="code" data-lang="bash"><code>chmod -R u=rwX,go=rX site</code></pre>
+<p>Never run a recursive <code>chmod</code> on <code>/</code>, <code>/etc</code>, <code>/usr</code> or <code>/var</code>. It breaks <code>sudo</code>, SSH and other programs that check permissions, and there's no undo.</p>
+<h2 id="why-not-chmod-777">Why not chmod 777?</h2>
+<p><code>777</code> lets every account on the machine change the file, including a web server that has been broken into. When it seems to fix a problem, the real cause is nearly always the wrong owner. Find out which user needs access, then fix the owner with <a href="/how-to/chown-change-owner-linux">chown</a> or <a href="/how-to/add-user-to-group-linux">add the user to a group</a>.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;Permission denied&quot; when you run <code>./script.sh</code>.</strong> The file isn't executable. Run <code>chmod u+x script.sh</code>. If it already is, the drive may be mounted with <code>noexec</code>, which <code>findmnt -T script.sh</code> shows. You can still run it with <code>bash script.sh</code>.</p>
+<p><strong>&quot;Operation not permitted&quot; from chmod.</strong> Only the owner and root can change a file's permissions. Use <code>sudo</code> if the file isn't yours.</p>
+<p><strong>&quot;WARNING: UNPROTECTED PRIVATE KEY FILE!&quot; from SSH.</strong> Your key is readable by others. Run <code>chmod 600 ~/.ssh/id_ed25519</code>.</p>
+<p><strong>&quot;Permission denied&quot; on a file that looks readable.</strong> A directory above it is blocking you. Check the whole path:</p>
+<pre class="code" data-lang="bash"><code>namei -l /srv/site/index.html</code></pre>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-does-chmod-x-do">What does chmod +x do?</h3>
+<p>It adds the execute permission so you can run the file as a program. <code>chmod +x file</code> applies to everyone your umask allows, while <code>chmod u+x file</code> applies only to the owner.</p>
+<h3 id="what-are-the-default-permissions-for-new-files">What are the default permissions for new files?</h3>
+<p>Programs ask for 666 for files and 777 for directories, and your umask takes bits away. With a umask of 022, new files get 644 and new directories get 755. Run <code>umask</code> to see yours.</p>
+<h3 id="what-does-a-fourth-digit-in-the-mode-mean">What does a fourth digit in the mode mean?</h3>
+<p>It holds the special bits: 4 is setuid, 2 is setgid and 1 is the sticky bit. <code>/tmp</code> uses 1777 so that people can only delete their own files there, and 2770 is common for shared group folders.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/chown-change-owner-linux">How to Change File Owner in Linux with chown</a></li><li><a href="/how-to/add-user-to-group-linux">How to Add a User to a Group in Linux</a></li><li><a href="/how-to/sudo-root-linux">How to Use sudo and Root in Linux</a></li><li><a href="/how-to/bash-scripting-linux">Bash Scripting Basics on Linux</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>

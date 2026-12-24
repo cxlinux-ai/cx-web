@@ -5,7 +5,7 @@ h1: "How to Transfer Files Between Linux Servers (scp and rsync)"
 primary: "scp for linux"
 cluster: "Networking"
 cxPrompt: "copy the database dump to the backup server"
-related: "linux-backups, secure-linux-vps, cron-jobs-linux, linux-commands-cheat-sheet"
+related: "linux-backups, secure-linux-vps, cron-jobs-linux, linux-commands-cheat-sheet, download-files-wget-curl-linux"
 updated: 2026-11-18
 ---
 

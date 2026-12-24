@@ -5,7 +5,7 @@ h1: "Bash Scripting Basics on Linux"
 primary: "linux shell script"
 cluster: "Shell & automation"
 cxPrompt: "write a script that rotates these logs"
-related: "cron-jobs-linux, linux-commands-cheat-sheet, linux-logs-journalctl, find-files-linux"
+related: "cron-jobs-linux, linux-commands-cheat-sheet, linux-logs-journalctl, find-files-linux, bash-aliases-linux, environment-variables-path-linux"
 updated: 2026-12-23
 ---
 

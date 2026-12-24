@@ -5,7 +5,7 @@ h1: "How to Add (and Remove) an APT Repository"
 primary: "linux ubuntu repository"
 cluster: "Server operations"
 cxPrompt: "add the official Docker repository"
-related: "install-docker-linux, linux-security-updates, linux-commands-cheat-sheet"
+related: "install-docker-linux, linux-security-updates, linux-commands-cheat-sheet, install-gpu-drivers-linux"
 updated: 2026-11-18
 ---
 

@@ -5,7 +5,7 @@ h1: "How to Set Up an Ubuntu or Debian Server"
 primary: "linux ubuntu server"
 cluster: "Server operations"
 cxPrompt: "set up a fresh Ubuntu server for a web app"
-related: "secure-linux-vps, linux-firewall-ufw, systemctl-manage-services, linux-system-administration"
+related: "secure-linux-vps, linux-firewall-ufw, systemctl-manage-services, linux-system-administration, add-user-linux"
 updated: 2026-11-18
 ---
 

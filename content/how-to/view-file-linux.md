@@ -5,7 +5,7 @@ h1: "How to View a File in Linux (cat, less, head, tail)"
 primary: "linux cat commands"
 cluster: "Search & text"
 cxPrompt: "show the last 50 lines of syslog"
-related: "linux-logs-journalctl, grep-search-text-linux, find-files-linux, linux-commands-cheat-sheet"
+related: "linux-logs-journalctl, grep-search-text-linux, find-files-linux, linux-commands-cheat-sheet, edit-file-linux, count-lines-words-linux"
 updated: 2026-12-23
 ---
 

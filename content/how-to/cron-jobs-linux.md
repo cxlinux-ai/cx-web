@@ -5,7 +5,7 @@ h1: "How to Schedule Jobs on Linux with Cron"
 primary: "cron on linux"
 cluster: "Shell & automation"
 cxPrompt: "run backup.sh every night at 2am"
-related: "linux-backups, systemctl-manage-services, linux-logs-journalctl, linux-system-administration"
+related: "linux-backups, systemctl-manage-services, linux-logs-journalctl, linux-system-administration, environment-variables-path-linux"
 updated: 2026-11-18
 ---
 

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Reboot or Shut Down Linux (Command Line) | CX Linux</title>
+<meta name="description" content="Reboot or shut down Linux from the command line, schedule or cancel it, check whether a reboot is needed after updates, and restart a remote server safely.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://cxlinux.com/how-to/reboot-shutdown-linux">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://cxlinux.com/how-to/reboot-shutdown-linux">
+<meta property="og:title" content="How to Reboot or Shut Down Linux (Command Line) | CX Linux">
+<meta property="og:description" content="Reboot or shut down Linux from the command line, schedule or cancel it, check whether a reboot is needed after updates, and restart a remote server safely.">
+<meta property="og:image" content="https://cxlinux.com/og-image.png?v=2">
+<meta property="og:site_name" content="CX Linux">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@cxlinux">
+<meta name="theme-color" content="#00FF9F">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>:root{--bg:#0a0a0a;--card:#111;--line:#262626;--text:#f5f5f5;--muted:#a3a3a3;--accent:#00ff9f;--mono:'Fira Code','JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;--sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.7 var(--sans)}
+a{color:var(--accent);text-underline-offset:3px}a:hover{color:#00cc7f}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:8px;background:var(--accent);color:#000;padding:6px 10px;z-index:10}
+header.site{border-bottom:1px solid var(--line)}.bar{max-width:1080px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.brand{font-weight:700;color:var(--text);text-decoration:none;font-size:18px;letter-spacing:.02em}.brand span{color:var(--accent)}
+nav.main ul{list-style:none;display:flex;gap:18px;margin:0;padding:0;flex-wrap:wrap}nav.main a{color:var(--muted);text-decoration:none;font-size:14px}nav.main a:hover,nav.main a[aria-current]{color:var(--text)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 64px}
+.crumbs{font-size:13px;color:var(--muted);margin:0 0 18px}.crumbs a{color:var(--muted)}.crumbs ol{list-style:none;padding:0;margin:0;display:flex;gap:8px;flex-wrap:wrap}.crumbs li+li:before{content:"/";margin-right:8px;color:#525252}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 10px;letter-spacing:-.01em}
+.meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+h2{font-size:24px;line-height:1.3;margin:44px 0 12px}h3{font-size:18px;margin:28px 0 8px}
+p,ul{margin:0 0 16px}li{margin:4px 0}
+code{font-family:var(--mono);font-size:.88em;background:#1a1a1a;border:1px solid var(--line);border-radius:4px;padding:1px 5px}
+pre.code{background:#0d0d0d;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:8px;padding:14px 16px;overflow-x:auto;margin:0 0 20px}
+pre.code code{background:none;border:0;padding:0;font-size:14px;line-height:1.6;color:#e5e5e5;white-space:pre}
+.table{overflow-x:auto;margin:0 0 20px}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.cx{background:linear-gradient(180deg,rgba(0,255,159,.07),rgba(0,255,159,.02));border:1px solid rgba(0,255,159,.35);border-radius:12px;padding:18px 20px;margin:8px 0 28px}
+.cx-kicker{margin:0 0 6px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.cx p:last-child{margin:0}.cx-link{font-weight:600}
+.related{border-top:1px solid var(--line);margin-top:48px;padding-top:24px}.related ul{list-style:none;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.related a,.card a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--text);background:var(--card)}.related a:hover,.card a:hover{border-color:var(--accent)}
+.card small{display:block;color:var(--muted);font-size:13px;margin-top:4px;line-height:1.5}
+.cluster{margin-top:36px}.cluster ul{list-style:none;padding:0;display:grid;gap:10px}
+footer.site{border-top:1px solid var(--line);color:var(--muted);font-size:14px}footer.site .bar{justify-content:space-between}footer.site ul{list-style:none;display:flex;gap:16px;flex-wrap:wrap;margin:0;padding:0}footer.site a{color:var(--muted);text-decoration:none}footer.site a:hover{color:var(--text)}
+@media (max-width:600px){main{padding:24px 16px 48px}.bar{padding:12px 16px;gap:12px}h2{font-size:21px}}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KW1EVSFJLM"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-KW1EVSFJLM',{anonymize_ip:true,cookie_flags:'SameSite=None;Secure'});</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"How to Reboot or Shut Down Linux","description":"Reboot or shut down Linux from the command line, schedule or cancel it, check whether a reboot is needed after updates, and restart a remote server safely.","dateModified":"2026-12-24","inLanguage":"en","mainEntityOfPage":"https://cxlinux.com/how-to/reboot-shutdown-linux","author":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com"},"publisher":{"@type":"Organization","name":"CX Linux","url":"https://cxlinux.com","logo":"https://cxlinux.com/logo.png"},"about":"linux reboot command"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://cxlinux.com/"},{"@type":"ListItem","position":2,"name":"How-to","item":"https://cxlinux.com/how-to"},{"@type":"ListItem","position":3,"name":"How to Reboot or Shut Down Linux","item":"https://cxlinux.com/how-to/reboot-shutdown-linux"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between reboot, shutdown and poweroff?","acceptedAnswer":{"@type":"Answer","text":"reboot restarts and poweroff turns the machine off, both at once. shutdown can do either and lets you set a time and a message. On current Ubuntu and Debian, all of them go through systemd."}},{"@type":"Question","name":"Does shutting down a cloud server stop the billing?","acceptedAnswer":{"@type":"Answer","text":"Often not. Many providers keep charging for a server that's powered off, because its disk and address stay reserved. Check your provider's rules, and remember that you need the console to turn it on again."}},{"@type":"Question","name":"How often should I reboot a Linux server?","acceptedAnswer":{"@type":"Answer","text":"When an update needs it, mainly for new kernels and core libraries. A long uptime isn't a goal, because it usually means that security fixes are installed but not active."}}]}</script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="site"><div class="bar"><a class="brand" href="/">CX<span>.</span> Linux</a><nav class="main" aria-label="Primary"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to" aria-current="page">How-to</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/blog">Blog</a></li><li><a href="/about">About</a></li></ul></nav></div></header>
+<main id="content">
+<nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/how-to">How-to</a></li><li aria-current="page">How to Reboot or Shut Down Linux</li></ol></nav>
+<article>
+<h1>How to Reboot or Shut Down Linux</h1>
+<p class="meta">Ubuntu &amp; Debian &middot; Updated <time datetime="2026-12-24">December 24, 2026</time></p>
+<p>Restart the computer right away:</p>
+<pre class="code" data-lang="bash"><code>sudo reboot</code></pre>
+<p>Shut it down and turn the power off:</p>
+<pre class="code" data-lang="bash"><code>sudo poweroff</code></pre>
+<p>Both stop services in the right order first. Save your work, because open programs are closed.</p>
+<aside class="cx" aria-label="CX Terminal">
+<p class="cx-kicker">Prefer plain English?</p>
+<p>CX Terminal is building plain-English system administration for Ubuntu and Debian, so tasks like &ldquo;reboot this server at 3am&rdquo; start from a sentence instead of a man page.</p>
+<p><a class="cx-link" href="/getting-started">See CX Terminal &rarr;</a></p>
+</aside>
+<h2 id="before-you-reboot-a-server">Before you reboot a server</h2>
+<p>See who's logged in and whether anything is asking to block a shutdown, such as a running update:</p>
+<pre class="code" data-lang="bash"><code>who
+systemd-inhibit --list</code></pre>
+<p>Check that the services you rely on start by themselves after a boot:</p>
+<pre class="code" data-lang="bash"><code>systemctl is-enabled ssh nginx</code></pre>
+<p><code>ssh</code> may show <code>disabled</code> on newer Ubuntu releases, where <code>ssh.socket</code> starts it instead. Check that with <code>systemctl is-enabled ssh.socket</code>.</p>
+<p>If you changed <code>/etc/fstab</code>, test it now. A mistake there can stop the machine from booting:</p>
+<pre class="code" data-lang="bash"><code>sudo findmnt --verify</code></pre>
+<p>For a remote server, make sure that you can reach the provider's web console in case SSH doesn't come back.</p>
+<h2 id="schedule-or-cancel-a-reboot">Schedule or cancel a reboot</h2>
+<div class="table"><table><thead><tr><th scope="col">Task</th><th scope="col">Command</th></tr></thead><tbody><tr><td>Reboot now</td><td><code>sudo shutdown -r now</code></td></tr><tr><td>Reboot in 10 minutes</td><td><code>sudo shutdown -r +10</code></td></tr><tr><td>Reboot at 03:00</td><td><code>sudo shutdown -r 03:00</code></td></tr><tr><td>Shut down in 10 minutes, with a message</td><td><code>sudo shutdown -h +10 &quot;Back at 14:00&quot;</code></td></tr><tr><td>Show a scheduled shutdown</td><td><code>shutdown --show</code></td></tr><tr><td>Cancel it</td><td><code>sudo shutdown -c</code></td></tr></tbody></table></div>
+<p>If you leave out the time, <code>shutdown</code> waits one minute. Logged-in users get a warning, and new logins are blocked for the last five minutes. The time uses the server's time zone, which <code>timedatectl</code> shows. If your version doesn't know <code>--show</code>, use <code>cat /run/systemd/shutdown/scheduled</code>.</p>
+<h2 id="do-i-need-to-reboot-after-an-update">Do I need to reboot after an update?</h2>
+<p>Ubuntu creates a file when an update needs a restart, for example after a new kernel:</p>
+<pre class="code" data-lang="bash"><code>cat /var/run/reboot-required /var/run/reboot-required.pkgs</code></pre>
+<p>&quot;No such file or directory&quot; means that no restart is waiting. Debian doesn't always create that file. Compare the running kernel with the installed ones instead:</p>
+<pre class="code" data-lang="bash"><code>uname -r
+ls /boot/vmlinuz-*</code></pre>
+<p>Many updates only need a service restart. <code>sudo needrestart</code> lists which ones, and you can install it with <code>sudo apt install needrestart</code>. <a href="/how-to/linux-security-updates">How to Install Security Updates</a> shows how to reboot automatically at night.</p>
+<h2 id="check-that-it-came-back-properly">Check that it came back properly</h2>
+<p>After you log in again:</p>
+<pre class="code" data-lang="bash"><code>uptime -s
+systemctl --failed</code></pre>
+<p>The first shows when the machine started, and the second lists services that didn't. To look into the previous boot, for example after a crash:</p>
+<pre class="code" data-lang="bash"><code>journalctl --list-boots
+sudo journalctl -b -1 -e</code></pre>
+<p>If only one boot is listed, the journal isn't kept across restarts. <a href="/how-to/linux-logs-journalctl">How to Read Logs on Linux</a> explains how to change that.</p>
+<h2 id="when-the-reboot-hangs">When the reboot hangs</h2>
+<p>A message such as &quot;A stop job is running for ...&quot; means that systemd is waiting for one service, usually for up to 90 seconds. Let it finish.</p>
+<p>If the machine is stuck but you still have a shell, this skips the orderly stop of services. It still tries to write data and unmount the drives:</p>
+<pre class="code" data-lang="bash"><code>sudo systemctl reboot --force</code></pre>
+<p>As a last resort, hold the power button or use the reset function in your provider's console. Unsaved data can be lost.</p>
+<h2 id="common-errors">Common errors</h2>
+<p><strong>&quot;Call to Reboot failed: Interactive authentication required&quot; or &quot;Access denied&quot;.</strong> Use <code>sudo</code>.</p>
+<p><strong>&quot;Operation inhibited by ...&quot;.</strong> A program such as the package manager asked the system not to shut down. Wait until it's finished.</p>
+<p><strong>&quot;System has not been booted with systemd as init system&quot;.</strong> You're inside a container or an older WSL setup. Restart the container from the host, or run <code>wsl --shutdown</code> in Windows.</p>
+<p><strong>SSH says &quot;Connection closed by remote host&quot;.</strong> That's expected while the server restarts. Give it a minute or two, then connect again.</p>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="what-is-the-difference-between-reboot-shutdown-and-poweroff">What is the difference between reboot, shutdown and poweroff?</h3>
+<p><code>reboot</code> restarts and <code>poweroff</code> turns the machine off, both at once. <code>shutdown</code> can do either and lets you set a time and a message. On current Ubuntu and Debian, all of them go through systemd.</p>
+<h3 id="does-shutting-down-a-cloud-server-stop-the-billing">Does shutting down a cloud server stop the billing?</h3>
+<p>Often not. Many providers keep charging for a server that's powered off, because its disk and address stay reserved. Check your provider's rules, and remember that you need the console to turn it on again.</p>
+<h3 id="how-often-should-i-reboot-a-linux-server">How often should I reboot a Linux server?</h3>
+<p>When an update needs it, mainly for new kernels and core libraries. A long uptime isn't a goal, because it usually means that security fixes are installed but not active.</p>
+</article>
+<section class="related" aria-labelledby="related-heading">
+<h2 id="related-heading">Related guides</h2>
+<ul><li><a href="/how-to/linux-security-updates">How to Install Security Updates on Linux (Ubuntu &amp; Debian)</a></li><li><a href="/how-to/systemctl-manage-services">How to Manage Services on Linux with systemctl</a></li><li><a href="/how-to/check-linux-version">How to Check Your Linux Version</a></li><li><a href="/how-to/cron-jobs-linux">How to Schedule Jobs on Linux with Cron</a></li></ul>
+</section>
+</main>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul><li><a href="/getting-started">Terminal</a></li><li><a href="/how-to">Linux how-to guides</a></li><li><a href="/blog">Blog</a></li><li><a href="/faq">FAQ</a></li><li><a href="/pricing">Pricing</a></li><li><a href="/about">About</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div></footer>
+</body>
+</html>
