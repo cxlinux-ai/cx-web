@@ -127,6 +127,13 @@ export default function Footer() {
           <p className="text-gray-600 text-xs">
             © {new Date().getFullYear()} CX Linux. All rights reserved.
           </p>
+          <p className="text-gray-600 text-xs">
+            Built by{" "}
+            <a href="https://aiventureholdings.com" target="_blank" rel="noopener" className="underline hover:text-[#00FF9F] transition-colors">
+              AI Venture Holdings
+            </a>{" "}
+            LLC
+          </p>
           <div className="flex items-center gap-4">
             <a href="https://discord.gg/q4FUyBW6z" target="_blank" rel="noopener noreferrer" aria-label="CX Linux on Discord" className="text-gray-500 hover:text-[#00FF9F] transition-colors">
               <FaDiscord className="w-4 h-4" />

@@ -320,7 +320,7 @@ ${ld}
 <main id="content">
 ${opts.body}
 </main>
-<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><nav aria-label="Footer"><ul>${footer}</ul></nav></div></footer>
+<footer class="site"><div class="bar"><span>&copy; CX Linux &middot; AI Venture Holdings LLC</span><span>Built by <a href="https://aiventureholdings.com" target="_blank" rel="noopener" style="text-decoration:underline">AI Venture Holdings</a> LLC</span><nav aria-label="Footer"><ul>${footer}</ul></nav></div></footer>
 </body>
 </html>
 `;
