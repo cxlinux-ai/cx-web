@@ -184,7 +184,9 @@ export default function AccountPage() {
       throw new Error("Session expired");
     }
     if (!response.ok) {
-      throw new Error(data.error || "Request failed");
+      throw Object.assign(new Error(data.error || "Request failed"), {
+        status: response.status,
+      });
     }
     return data;
   };
@@ -221,7 +223,14 @@ export default function AccountPage() {
         description: "Check your email for the verification code.",
       });
     } catch (error) {
-      if ((error as Error).message !== "Session expired") {
+      if ((error as { status?: number }).status === 429) {
+        // A code went out moments ago and may still work, so let them enter it.
+        setMode("otp");
+        toast({
+          title: "Code Already Requested",
+          description: "Enter the code we emailed you, or go back and try again in a minute.",
+        });
+      } else if ((error as Error).message !== "Session expired") {
         toast({
           title: "Failed to Send Code",
           description:

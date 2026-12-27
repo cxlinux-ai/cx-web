@@ -70,6 +70,20 @@ it("asks for an emailed code when Google can't vouch for the address", async () 
   expect(calls[1]).toEqual({ path: "send-otp", body: { email: "me@corp.example" } });
 });
 
+it("lets someone who retries too soon enter the code they already have", async () => {
+  replies["google-login"] = { status: 403, body: { code: "email_code_required", email: "me@corp.example" } };
+  replies["send-otp"] = { status: 429, body: { error: "Please wait before requesting another code" } };
+  replies["login"] = { status: 200, body: { token: "t3" } };
+  await openAccountPage();
+  await screen.findByText("Continue with Google");
+  await act(async () => signIn({ credential: "id-token" }));
+  const user = userEvent.setup();
+  await user.type(await screen.findByLabelText("Verification Code"), "123456");
+  await user.click(screen.getByText("Verify & Sign In"));
+  expect(await screen.findByText("Welcome back, user")).toBeTruthy();
+  expect(calls[2]).toEqual({ path: "login", body: { email: "me@corp.example", otp: "123456" } });
+});
+
 it("reports a refused sign-in and leaves the page usable", async () => {
   replies["google-login"] = { status: 401, body: { error: "Google sign-in could not be verified" } };
   await openAccountPage();
