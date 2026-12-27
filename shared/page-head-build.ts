@@ -10,20 +10,25 @@ import type { ShellPage } from "./page-head";
 
 /**
  * Posts whose product claims are waiting for an owner decision (rollback, snapshots, sandboxing of
- * every command, fleet features, certifications). They get the right title, description and canonical, but their
+ * every command, fleet features,
+ * certifications, commands that do not exist, CX Linux as a bootable system). They get the right title, description and canonical, but their
  * text and list summaries are not added to the served HTML until the claims are confirmed or corrected. Remove a slug to release it.
  */
 export const BODY_ON_HOLD: ReadonlySet<string> = new Set([
   "ai-agent-shell-access-excessive-agency",
   "ai-assistants-linux-sysadmin-troubleshooting",
+  "ai-ml-setup-5-minutes",
   "ansible-vs-ai-linux-server-automation",
   "cx-linux-2026-roadmap",
+  "cx-linux-boot-failure-diagnostic-checklist",
   "cx-linux-package-manager-tutorial",
+  "cx-linux-system-requirements-bare-metal-vm",
   "cx-linux-vs-ubuntu-ai-workloads",
   "cx-vs-warp-copilot-cli",
   "devops-guide-cx-linux",
   "how-we-built-cx",
   "linux-tasks-30-seconds",
+  "local-vs-cloud-llm",
   "multi-server-fleet-management",
   "review-ai-generated-shell-commands",
   "sandboxed-execution-safety",
