@@ -79,6 +79,34 @@ it("reports a refused sign-in and leaves the page usable", async () => {
   expect(await screen.findByText("Continue with Google")).toBeTruthy();
 });
 
+it("allows only one sign-in at a time", async () => {
+  await openAccountPage();
+  await screen.findByText("Continue with Google");
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText("Email Address"), "me@example.com");
+
+  // While Google's answer is pending, the email form can't start another sign-in.
+  let finish = (_: Response) => {};
+  vi.mocked(fetch).mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+  await act(async () => signIn({ credential: "id-token" }));
+  const send = screen.getByText("Send Verification Code").closest("button")!;
+  expect(send.disabled).toBe(true);
+  await user.type(screen.getByLabelText("Email Address"), "{Enter}");
+  expect(calls).toEqual([]);
+
+  // A broken answer gives a readable message, and the form works again.
+  await act(async () => finish(new Response("<html>Bad gateway</html>", { status: 502 })));
+  expect(toast).toHaveBeenCalledWith(expect.objectContaining({ description: "Please try again." }));
+  expect(send.disabled).toBe(false);
+
+  // Once the emailed code is requested, a late answer from Google is ignored.
+  await screen.findByText("Continue with Google");
+  await user.click(send);
+  await screen.findByText("Enter Code");
+  await act(async () => signIn({ credential: "late" }));
+  expect(calls.map((c) => c.path)).toEqual(["send-otp"]);
+});
+
 it("shows only the email form when no client ID is set, and that form still works", async () => {
   await openAccountPage("");
   expect(screen.queryByText("Continue with Google")).toBeNull();

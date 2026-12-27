@@ -57,7 +57,8 @@ export default function GoogleSignInButton({ clientId, onCredential }: Props) {
         google.initialize({
           client_id: clientId,
           callback: ({ credential }) => {
-            if (credential) latest.current(credential);
+            // Google's window can outlive the button; a late answer must not start a second sign-in.
+            if (credential && !cancelled) latest.current(credential);
           },
         });
         google.renderButton(container.current, {

@@ -248,6 +248,8 @@ export default function AccountPage() {
   };
 
   const handleGoogleCredential = async (credential: string) => {
+    // One sign-in at a time, or a slow one could swap the account behind the dashboard.
+    if (isSendingOTP) return;
     setIsGoogleSigningIn(true);
     try {
       const response = await fetch(`${LICENSE_SERVER}/api/v1/user/google-login`, {
@@ -255,7 +257,9 @@ export default function AccountPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => {
+        throw new Error("Please try again.");
+      });
       if (data.code === "email_code_required") {
         // Google doesn't host this mailbox, so finish with an emailed code.
         setEmail(data.email);
@@ -473,7 +477,7 @@ export default function AccountPage() {
         </div>
         <button
           type="submit"
-          disabled={isSendingOTP}
+          disabled={isSendingOTP || isGoogleSigningIn}
           className="w-full py-3 bg-[#00FF9F] text-black font-semibold rounded-lg hover:bg-[#00CC7F] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
         >
           {isSendingOTP ? (
