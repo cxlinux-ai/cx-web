@@ -73,48 +73,50 @@
       {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://cxlinux.com/#organization",
         "name": "CX Linux",
         "legalName": "AI Venture Holdings LLC",
         "url": "https://cxlinux.com",
         "logo": "https://cxlinux.com/logo.png",
-        "foundingDate": "2024",
-        "founders": [{
-          "@type": "Person",
-          "name": "Michael J. Morgan"
-        }],
+        "description": "CX Linux makes an AI terminal for Linux. You describe a task in plain English and review the suggested command before it runs.",
         "sameAs": [
-          "https://twitter.com/cxlinux",
-          "https://discord.gg/q4FUyBW6z",
+          "https://github.com/cxlinux-ai",
           "https://linkedin.com/company/cxlinux"
         ],
         "contactPoint": {
           "@type": "ContactPoint",
           "email": "support@cxlinux.com",
           "contactType": "customer support"
-        },
-        "description": "The world's first AI-Native Operating System. Linux that understands natural language."
+        }
       },
       {
         "@context": "https://schema.org",
         "@type": "SoftwareApplication",
         "name": "CX Linux",
-        "operatingSystem": "Linux",
         "applicationCategory": "DeveloperApplication",
-        "description": "AI-Native Linux package manager that understands natural language commands",
+        "operatingSystem": "Ubuntu 24.04 LTS (amd64)",
+        "description": "AI terminal for Linux. Ask for a task in plain English, review the suggested command, and confirm before it runs.",
+        "url": "https://cxlinux.com",
         "downloadUrl": "https://cxlinux.com/getting-started",
-        "softwareVersion": "0.1.0",
+        "license": "https://github.com/cxlinux-ai/cx-core/blob/main/LICENSE",
+        "publisher": {
+          "@id": "https://cxlinux.com/#organization"
+        },
         "offers": {
           "@type": "Offer",
+          "name": "Core",
           "price": "0",
-          "priceCurrency": "USD",
-          "availability": "https://schema.org/InStock"
+          "priceCurrency": "USD"
         }
       },
       {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "CX Linux",
-        "url": "https://cxlinux.com"
+        "url": "https://cxlinux.com",
+        "publisher": {
+          "@id": "https://cxlinux.com/#organization"
+        }
       }
     ]
     </script>
