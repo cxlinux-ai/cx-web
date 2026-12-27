@@ -30,8 +30,11 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useToast } from "@/hooks/use-toast";
 import Footer from "@/components/Footer";
+import GoogleSignInButton from "@/components/GoogleSignInButton";
 
 const LICENSE_SERVER = "https://license.cxlinux.com";
+// Public OAuth client ID, set at build time. Without it the Google button is not shown.
+const GOOGLE_CLIENT_ID = import.meta.env.VITE_GOOGLE_CLIENT_ID;
 
 type Mode = "login" | "otp" | "dashboard";
 
@@ -144,6 +147,7 @@ export default function AccountPage() {
   const [token, setToken] = useState("");
   const [isSendingOTP, setIsSendingOTP] = useState(false);
   const [isVerifying, setIsVerifying] = useState(false);
+  const [isGoogleSigningIn, setIsGoogleSigningIn] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [copiedField, setCopiedField] = useState<string | null>(null);
@@ -207,19 +211,10 @@ export default function AccountPage() {
     }
   };
 
-  const handleSendOTP = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!email) {
-      toast({
-        title: "Missing Email",
-        description: "Please enter your email address.",
-        variant: "destructive",
-      });
-      return;
-    }
+  const sendOTP = async (toEmail: string) => {
     setIsSendingOTP(true);
     try {
-      await apiCall(`${LICENSE_SERVER}/api/v1/user/send-otp`, { email });
+      await apiCall(`${LICENSE_SERVER}/api/v1/user/send-otp`, { email: toEmail });
       setMode("otp");
       toast({
         title: "Code Sent!",
@@ -236,6 +231,51 @@ export default function AccountPage() {
       }
     } finally {
       setIsSendingOTP(false);
+    }
+  };
+
+  const handleSendOTP = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) {
+      toast({
+        title: "Missing Email",
+        description: "Please enter your email address.",
+        variant: "destructive",
+      });
+      return;
+    }
+    await sendOTP(email);
+  };
+
+  const handleGoogleCredential = async (credential: string) => {
+    setIsGoogleSigningIn(true);
+    try {
+      const response = await fetch(`${LICENSE_SERVER}/api/v1/user/google-login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+      const data = await response.json();
+      if (data.code === "email_code_required") {
+        // Google doesn't host this mailbox, so finish with an emailed code.
+        setEmail(data.email);
+        await sendOTP(data.email);
+        return;
+      }
+      if (!response.ok) {
+        throw new Error(data.error || "Please try again.");
+      }
+      setToken(data.token);
+      await loadDashboard(data.token);
+    } catch (error) {
+      toast({
+        title: "Google Sign-In Failed",
+        description:
+          error instanceof Error ? error.message : "Please try again.",
+        variant: "destructive",
+      });
+    } finally {
+      setIsGoogleSigningIn(false);
     }
   };
 
@@ -382,9 +422,33 @@ export default function AccountPage() {
         </div>
         <h1 className="text-3xl font-bold text-white mb-2">My Account</h1>
         <p className="text-gray-400">
-          Sign in with your email to access your dashboard
+          Sign in to access your dashboard
         </p>
       </div>
+
+      {GOOGLE_CLIENT_ID && (
+        <>
+          {isGoogleSigningIn ? (
+            <div
+              role="status"
+              className="flex items-center justify-center gap-2 min-h-[44px] text-gray-300"
+            >
+              <Loader2 className="w-4 h-4 animate-spin" />
+              Signing in with Google...
+            </div>
+          ) : (
+            <GoogleSignInButton
+              clientId={GOOGLE_CLIENT_ID}
+              onCredential={handleGoogleCredential}
+            />
+          )}
+          <div className="flex items-center gap-3 my-6 text-sm text-gray-500">
+            <div className="h-px flex-1 bg-white/10" />
+            or use your email
+            <div className="h-px flex-1 bg-white/10" />
+          </div>
+        </>
+      )}
 
       <form
         onSubmit={handleSendOTP}
@@ -513,7 +577,7 @@ export default function AccountPage() {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold text-white">
-              Welcome back, {user.name || email.split("@")[0]}
+              Welcome back, {user.name || user.email.split("@")[0]}
             </h1>
             <p className="text-gray-400 mt-1">
               Member since {formatDate(user.created_at)}

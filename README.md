@@ -91,6 +91,10 @@ website/
 
 No environment variables required for local development. The beta page uses client-provided API keys.
 
+| Variable | Description |
+|----------|-------------|
+| `VITE_GOOGLE_CLIENT_ID` | Google OAuth web client ID (public), read at build time. Must match `GOOGLE_CLIENT_ID` on the license server. Without it, `/account` shows only the email sign-in |
+
 ## Contributing
 
 1. Fork the repository
