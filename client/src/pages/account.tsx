@@ -228,7 +228,7 @@ export default function AccountPage() {
         setMode("otp");
         toast({
           title: "Code Already Requested",
-          description: "Enter the code we emailed you, or go back and try again in a minute.",
+          description: "Enter the latest code we emailed you, or try again in about 15 minutes.",
         });
       } else if ((error as Error).message !== "Session expired") {
         toast({
