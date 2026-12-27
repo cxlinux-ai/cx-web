@@ -479,6 +479,7 @@ export default function AccountPage() {
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+              disabled={isSendingOTP || isGoogleSigningIn}
               className="pl-10 bg-white/5 border-white/10 text-white placeholder:text-gray-500"
               required
             />

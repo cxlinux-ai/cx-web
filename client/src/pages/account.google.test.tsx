@@ -121,6 +121,20 @@ it("allows only one sign-in at a time", async () => {
   expect(calls.map((c) => c.path)).toEqual(["send-otp"]);
 });
 
+it("keeps the address fixed while its code is being sent", async () => {
+  await openAccountPage();
+  const user = userEvent.setup();
+  const input = screen.getByLabelText<HTMLInputElement>("Email Address");
+  await user.type(input, "me@example.com");
+
+  let finish = (_: Response) => {};
+  vi.mocked(fetch).mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+  await user.click(screen.getByText("Send Verification Code"));
+  await user.type(input, ".au");
+  await act(async () => finish(new Response("{}")));
+  expect(await screen.findByText("me@example.com")).toBeTruthy();
+});
+
 it("can't go back to start another sign-in while a code is being verified", async () => {
   await openAccountPage();
   const user = userEvent.setup();
