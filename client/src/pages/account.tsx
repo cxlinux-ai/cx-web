@@ -549,11 +549,12 @@ export default function AccountPage() {
         </button>
         <button
           type="button"
+          disabled={isVerifying || isLoading}
           onClick={() => {
             setOtp("");
             setMode("login");
           }}
-          className="w-full text-center text-gray-400 hover:text-white text-sm transition-colors"
+          className="w-full text-center text-gray-400 hover:text-white text-sm transition-colors disabled:opacity-50"
         >
           Back to Login
         </button>

@@ -107,6 +107,25 @@ it("allows only one sign-in at a time", async () => {
   expect(calls.map((c) => c.path)).toEqual(["send-otp"]);
 });
 
+it("can't go back to start another sign-in while a code is being verified", async () => {
+  await openAccountPage();
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText("Email Address"), "me@example.com");
+  await user.click(screen.getByText("Send Verification Code"));
+  await user.type(await screen.findByLabelText("Verification Code"), "123456");
+
+  let finish = (_: Response) => {};
+  vi.mocked(fetch).mockImplementationOnce(() => new Promise((resolve) => { finish = resolve; }));
+  await user.click(screen.getByText("Verify & Sign In"));
+  const back = screen.getByText<HTMLButtonElement>("Back to Login");
+  expect(back.disabled).toBe(true);
+  await user.click(back);
+
+  await act(async () => finish(new Response(JSON.stringify({ token: "t2" }))));
+  expect(await screen.findByText("Welcome back, user")).toBeTruthy();
+  expect(calls.at(-1)).toEqual({ path: "dashboard", body: { token: "t2" } });
+});
+
 it("shows only the email form when no client ID is set, and that form still works", async () => {
   await openAccountPage("");
   expect(screen.queryByText("Continue with Google")).toBeNull();
