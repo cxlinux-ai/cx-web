@@ -15,11 +15,11 @@ app.use(helmet({
   contentSecurityPolicy: {
     directives: {
       defaultSrc: ["'self'"],
-      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://js.stripe.com", "https://cdn.retellai.com"],
+      scriptSrc: ["'self'", "'unsafe-inline'", "'unsafe-eval'", "https://www.googletagmanager.com", "https://js.stripe.com", "https://cdn.retellai.com", "https://admin.aiventureholdings.com"],
       styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
       fontSrc: ["'self'", "https://fonts.gstatic.com"],
       imgSrc: ["'self'", "data:", "https:", "blob:"],
-      connectSrc: ["'self'", "https://api.anthropic.com", "https://api.stripe.com", "wss:", "ws:"],
+      connectSrc: ["'self'", "https://admin.aiventureholdings.com", "https://api.anthropic.com", "https://api.stripe.com", "wss:", "ws:"],
       frameSrc: ["'self'", "https://js.stripe.com"],
       objectSrc: ["'none'"],
       upgradeInsecureRequests: [],
