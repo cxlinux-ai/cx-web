@@ -18,7 +18,7 @@ export const HOME_PRERENDER_HTML = `<div class="max-w-4xl mx-auto px-4 py-20 tex
 <p class="text-[11px] uppercase tracking-[0.18em] font-semibold text-[#00FF9F] mb-6">Preview · Approve · Rollback</p>
 <h1 class="text-3xl md:text-5xl font-bold mb-6 leading-tight text-white">Stop Googling Linux Commands. Just Tell CX What You Need.</h1>
 <p class="text-lg md:text-xl text-gray-400 mb-4">Set up servers, configure firewalls, deploy apps, in plain English. CX handles the commands. You stay in control.</p>
-<p class="text-sm text-gray-500 mb-8">Works on Ubuntu, Debian, RHEL, and Arch. Free forever for personal use. No credit card required.</p>
+<p class="text-sm text-gray-500 mb-8">Verified on Ubuntu 24.04 LTS; other distros are untested and coming soon. Free forever for personal use. No credit card required.</p>
 <nav aria-label="Get started" class="flex flex-wrap justify-center gap-4">
 <a href="/getting-started" class="text-[#00FF9F] hover:underline">Get started with CX Linux</a>
 <a href="/pricing" class="text-[#00FF9F] hover:underline">See CX Linux pricing</a>
@@ -28,7 +28,7 @@ export const HOME_PRERENDER_HTML = `<div class="max-w-4xl mx-auto px-4 py-20 tex
 </header>
 <section class="mb-12">
 <h2 class="text-2xl md:text-3xl font-bold mb-3 text-white">One prompt. Every server.</h2>
-<p class="text-gray-400">Works on Ubuntu, Debian, RHEL, Arch—any Linux distro you SSH into.</p>
+<p class="text-gray-400">Verified on Ubuntu 24.04 LTS today. Debian, RHEL, Arch, and other distros are untested and coming soon.</p>
 </section>
 <section class="mb-12">
 <h2 class="text-2xl md:text-3xl font-bold mb-3 text-white">How It Works</h2>

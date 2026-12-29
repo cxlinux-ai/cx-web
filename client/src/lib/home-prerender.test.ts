@@ -46,6 +46,8 @@ describe("homepage prerender", () => {
       "CX will never run a command without your explicit approval.",
       "Start free, scale as you grow. All paid plans include a 14-day free trial.",
       "Join the CX community",
+      "Verified on Ubuntu 24.04 LTS; other distros are untested and coming soon.",
+      "Verified on Ubuntu 24.04 LTS today. Debian, RHEL, Arch, and other distros are untested and coming soon.",
       "curl -fsSL https://cxlinux.com/install.sh | bash",
       "Binary signature is verified before install",
       "Ask questions, share configs, get help from real engineers",

@@ -1,0 +1,30 @@
+# CX Linux
+
+> CX Linux is an AI terminal for Linux, made by AI Venture Holdings LLC. You describe a task in plain English, CX suggests the shell commands, and you confirm before they run.
+
+Key facts:
+
+- Platform: verified on Ubuntu 24.04 LTS, amd64. Debian, RHEL, Arch and other distributions are untested. It installs on an existing system and does not replace it.
+- Install: `curl -fsSL https://cxlinux.com/install.sh | bash`
+- Commands: `cx ask` shows suggested commands. `cx ask -d` runs them after you confirm. `cx install`, `cx what`, `cx fix` and `cx explain` cover packages, system questions, errors and explanations.
+- License: the source is published under the Business Source License 1.1. Each version changes to Apache License 2.0 six years after its release.
+- Plans: a free Core plan and paid plans. See the pricing page for current prices.
+- Contact: support@cxlinux.com
+
+## Product
+
+- [Getting started](https://cxlinux.com/getting-started): install steps and first commands
+- [Pricing](https://cxlinux.com/pricing): current plans and prices
+- [FAQ](https://cxlinux.com/faq): common questions
+- [Source code](https://github.com/cxlinux-ai/cx-core): README, license and issue tracker
+
+## Guides
+
+- [How-to guides](https://cxlinux.com/how-to): Linux administration tasks, step by step
+- [Blog](https://cxlinux.com/blog): articles on Linux administration and local AI models
+
+## Company
+
+- [About](https://cxlinux.com/about)
+- [Privacy policy](https://cxlinux.com/privacy)
+- [Terms](https://cxlinux.com/terms)

@@ -1,6 +1,7 @@
 import { isSpaRoute } from "./spa-routes";
 import { shouldServeAsStaticAsset } from "./static-path";
 import { injectPrerender } from "../shared/home-prerender";
+import { dropShellCanonical, findShellPage, injectPageHead } from "../shared/page-head";
 import { withSecurityHeaders } from "../shared/security-headers";
 
 interface PagesEnv {
@@ -61,12 +62,15 @@ async function notFound(env: PagesEnv, url: URL, request: Request): Promise<Resp
   return new Response(request.method === "HEAD" ? null : shell.body, { status: 404, headers: shell.headers });
 }
 
-/** Serve "/" with its server-rendered content in place of the empty SPA mount point. */
-async function withHomePrerender(response: Response, request: Request): Promise<Response> {
+/** Serve the shell with this route's own head and, where there is one, its server-rendered content. */
+async function withPageHtml(response: Response, request: Request, pathname: string): Promise<Response> {
   if (response.status !== 200 || !(response.headers.get("Content-Type") ?? "").includes("text/html")) {
     return response;
   }
-  const html = injectPrerender(await response.text(), "/");
+  const shell = await response.text();
+  const page = findShellPage(pathname);
+  const html =
+    pathname === "/" ? injectPrerender(shell, "/") : page ? injectPageHead(shell, page) : dropShellCanonical(shell);
   const headers = new Headers(response.headers);
   headers.set("Content-Type", "text/html; charset=utf-8");
   // The body differs from the stored asset, so its validators no longer describe it.
@@ -100,15 +104,15 @@ async function route(context: PagesContext): Promise<Response> {
   if (pathname === "/") {
     const root = await context.next();
     if (root.ok) {
-      return withHomePrerender(root, context.request);
+      return withPageHtml(root, context.request, pathname);
     }
     const index = await fetchIndexHtml(context.env, url, context.request);
-    return index ? withHomePrerender(index, context.request) : root;
+    return index ? withPageHtml(index, context.request, pathname) : root;
   }
 
   const index = await fetchIndexHtml(context.env, url, context.request);
   if (index) {
-    return index;
+    return withPageHtml(index, context.request, pathname);
   }
 
   const fallback = await context.next();
