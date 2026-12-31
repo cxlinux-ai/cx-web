@@ -15,6 +15,8 @@ export const PostFrontmatterSchema = z.object({
   draft: z.boolean().default(true),
   featured: z.boolean().default(false),
   ogImage: z.string().optional(),
+  /** What the ogImage shows. Used as its alt text and og:image:alt; falls back to the title. */
+  ogImageAlt: z.string().max(200).optional(),
   canonicalUrl: z.string().url().optional(),
   readingTimeMinutes: z.number().positive().optional(),
 });
