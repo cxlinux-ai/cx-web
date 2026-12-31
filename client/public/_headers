@@ -7,3 +7,7 @@
 
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+
+/_prerender/*
+  X-Robots-Tag: noindex
+  Cache-Control: public, max-age=0, must-revalidate

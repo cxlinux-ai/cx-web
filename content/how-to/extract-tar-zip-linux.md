@@ -5,7 +5,7 @@ h1: "How to Zip, Tar and Extract Files in Linux"
 primary: "linux zip directory"
 cluster: "Files & directories"
 cxPrompt: "extract backup.tar.gz"
-related: "linux-backups, transfer-files-scp-rsync, find-files-linux, linux-commands-cheat-sheet"
+related: "linux-backups, transfer-files-scp-rsync, find-files-linux, linux-commands-cheat-sheet, create-directory-linux"
 updated: 2026-12-23
 ---
 

@@ -5,7 +5,7 @@ h1: "How to Secure a Linux VPS (Ubuntu & Debian)"
 primary: "linux vps"
 cluster: "Server operations"
 cxPrompt: "harden this new VPS"
-related: "linux-firewall-ufw, linux-security-updates, linux-server-security-hardening, ubuntu-server-setup"
+related: "linux-firewall-ufw, linux-security-updates, linux-server-security-hardening, ubuntu-server-setup, find-ip-address-linux"
 updated: 2026-11-18
 ---
 

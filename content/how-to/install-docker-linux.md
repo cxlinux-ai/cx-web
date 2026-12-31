@@ -5,7 +5,7 @@ h1: "How to Install Docker on Linux (Ubuntu & Debian)"
 primary: "docker installation on linux"
 cluster: "Server operations"
 cxPrompt: "install docker and run nginx in a container"
-related: "add-apt-repository, linux-firewall-ufw, systemctl-manage-services, linux-processes, add-user-to-group-linux"
+related: "add-apt-repository, linux-firewall-ufw, systemctl-manage-services, linux-processes, add-user-to-group-linux, apt-package-manager"
 updated: 2026-11-18
 ---
 

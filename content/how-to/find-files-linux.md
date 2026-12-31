@@ -5,7 +5,7 @@ h1: "How to Find Files in Linux"
 primary: "linux find file"
 cluster: "Search & text"
 cxPrompt: "find every .conf file changed this week"
-related: "grep-search-text-linux, delete-file-linux, view-file-linux, linux-commands-cheat-sheet"
+related: "grep-search-text-linux, delete-file-linux, view-file-linux, linux-commands-cheat-sheet, count-lines-words-linux, rename-file-linux"
 updated: 2026-12-23
 ---
 

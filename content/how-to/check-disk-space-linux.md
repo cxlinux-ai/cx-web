@@ -5,7 +5,7 @@ h1: "How to Check Disk Space in Linux"
 primary: "linux check disk space"
 cluster: "System info & monitoring"
 cxPrompt: "what is filling up the disk"
-related: "mount-drive-linux, linux-logs-journalctl, delete-file-linux, check-memory-linux"
+related: "mount-drive-linux, linux-logs-journalctl, delete-file-linux, check-memory-linux, download-files-wget-curl-linux"
 updated: 2026-12-24
 ---
 

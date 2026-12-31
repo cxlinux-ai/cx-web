@@ -5,7 +5,7 @@ h1: "How to Check Memory Usage in Linux"
 primary: "check memory in linux"
 cluster: "System info & monitoring"
 cxPrompt: "what is using the most memory"
-related: "linux-processes, linux-logs-journalctl, linux-system-administration, linux-commands-cheat-sheet, check-disk-space-linux"
+related: "linux-processes, linux-logs-journalctl, linux-system-administration, linux-commands-cheat-sheet, check-disk-space-linux, kill-process-linux"
 updated: 2026-12-23
 ---
 

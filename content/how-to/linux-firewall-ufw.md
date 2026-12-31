@@ -5,7 +5,7 @@ h1: "How to Set Up a Firewall on Linux with UFW"
 primary: "linux firewall"
 cluster: "Server operations"
 cxPrompt: "only allow ssh and https"
-related: "secure-linux-vps, linux-server-security-hardening, install-docker-linux, ubuntu-server-setup"
+related: "secure-linux-vps, linux-server-security-hardening, install-docker-linux, ubuntu-server-setup, find-ip-address-linux"
 updated: 2026-11-18
 ---
 

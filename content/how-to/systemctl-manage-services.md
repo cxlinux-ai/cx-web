@@ -5,7 +5,7 @@ h1: "How to Manage Services on Linux with systemctl"
 primary: "show service linux"
 cluster: "Server operations"
 cxPrompt: "restart nginx and show me if it came back"
-related: "linux-logs-journalctl, linux-processes, cron-jobs-linux, linux-system-administration"
+related: "linux-logs-journalctl, linux-processes, cron-jobs-linux, linux-system-administration, kill-process-linux"
 updated: 2026-11-18
 ---
 
