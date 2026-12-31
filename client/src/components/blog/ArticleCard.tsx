@@ -33,7 +33,7 @@ export function ArticleCard({ post, index = 0, compact = false }: ArticleCardPro
             <div className="aspect-[1200/630] overflow-hidden bg-[#0D0D0D]">
               <img
                 src={frontmatter.ogImage}
-                alt={frontmatter.title}
+                alt={frontmatter.ogImageAlt ?? frontmatter.title}
                 width={1200}
                 height={630}
                 loading="lazy"

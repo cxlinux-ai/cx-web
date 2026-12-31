@@ -78,7 +78,7 @@ export default function BlogPostPage() {
       canonicalPath: `/blog/${slug}`,
       ogType: "article",
       ogImage,
-      ogImageAlt: fm.title,
+      ogImageAlt: fm.ogImageAlt ?? fm.title,
       keywords: fm.tags,
       article: {
         publishedTime: new Date(fm.publishedAt).toISOString(),
@@ -271,7 +271,7 @@ export default function BlogPostPage() {
           >
             <img
               src={frontmatter.ogImage}
-              alt={frontmatter.title}
+              alt={frontmatter.ogImageAlt ?? frontmatter.title}
               width={1200}
               height={630}
               loading="eager"
@@ -384,7 +384,7 @@ export default function BlogPostPage() {
                             <div className="aspect-[16/9] overflow-hidden bg-[#0D0D0D]">
                               <img
                                 src={p.frontmatter.ogImage}
-                                alt={p.frontmatter.title}
+                                alt={p.frontmatter.ogImageAlt ?? p.frontmatter.title}
                                 loading="lazy"
                                 decoding="async"
                                 className="w-full h-full object-cover opacity-75 group-hover:opacity-100 group-hover:scale-[1.04] transition-all duration-500"

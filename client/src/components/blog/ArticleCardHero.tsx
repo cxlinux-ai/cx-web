@@ -30,9 +30,13 @@ export function ArticleCardHero({ post }: ArticleCardHeroProps) {
           {/* Background image */}
           {imageUrl && (
             <>
-              <div
-                className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-[1.02]"
-                style={{ backgroundImage: `url(${imageUrl})` }}
+              {/* A real <img> so search engines can index it. alt is empty because the card's own heading names the post. */}
+              <img
+                src={imageUrl}
+                alt=""
+                loading="lazy"
+                decoding="async"
+                className="absolute inset-0 h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-[1.02]"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#121212] via-[#121212]/60 to-transparent" />
             </>

@@ -299,8 +299,13 @@ function layout(opts: {
 <meta property="og:title" content="${escapeHtml(opts.title)}">
 <meta property="og:description" content="${escapeHtml(opts.description)}">
 <meta property="og:image" content="${SITE_URL}/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CX Linux: Just tell CX what you need.">
 <meta property="og:site_name" content="CX Linux">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${SITE_URL}/og-image.png?v=2">
+<meta name="twitter:image:alt" content="CX Linux: Just tell CX what you need.">
 <meta name="twitter:site" content="@cxlinux">
 <meta name="theme-color" content="#00FF9F">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
