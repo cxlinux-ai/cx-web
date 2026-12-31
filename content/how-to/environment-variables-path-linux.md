@@ -5,7 +5,7 @@ h1: "How to Set Environment Variables and PATH in Linux"
 primary: "linux environment variables"
 cluster: "Shell & automation"
 cxPrompt: "add ~/tools to my PATH permanently"
-related: "bash-aliases-linux, bash-scripting-linux, systemctl-manage-services, cron-jobs-linux"
+related: "bash-aliases-linux, bash-scripting-linux, systemctl-manage-services, cron-jobs-linux, edit-file-linux"
 updated: 2026-12-24
 ---
 

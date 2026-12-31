@@ -5,7 +5,7 @@ h1: "How to Change File Owner in Linux with chown"
 primary: "chown linux"
 cluster: "Users & permissions"
 cxPrompt: "give the uploads folder to www-data"
-related: "chmod-file-permissions-linux, add-user-to-group-linux, sudo-root-linux, install-docker-linux"
+related: "chmod-file-permissions-linux, add-user-to-group-linux, sudo-root-linux, install-docker-linux, symlinks-linux"
 updated: 2026-12-24
 ---
 

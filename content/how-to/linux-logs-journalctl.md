@@ -5,7 +5,7 @@ h1: "How to Read Logs on Linux (journalctl, syslog, dmesg)"
 primary: "linux logs"
 cluster: "Server operations"
 cxPrompt: "why did nginx fail last night"
-related: "systemctl-manage-services, linux-system-administration, linux-processes, linux-server-security-hardening"
+related: "systemctl-manage-services, linux-system-administration, linux-processes, linux-server-security-hardening, check-memory-linux, count-lines-words-linux"
 updated: 2026-11-18
 ---
 

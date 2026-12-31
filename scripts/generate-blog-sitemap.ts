@@ -5,6 +5,7 @@ import { glob } from "glob";
 import matter from "gray-matter";
 import { PostFrontmatterSchema } from "../client/src/blog/schema";
 import { loadHowToPages } from "../shared/howto/load";
+import { groupTags, MIN_POSTS_FOR_SITEMAP_TAG } from "../shared/blog-tags";
 
 /**
  * Single source of truth for /sitemap.xml.
@@ -61,7 +62,12 @@ async function main() {
 
   posts.sort((a, b) => b.lastmod.localeCompare(a.lastmod));
   const newest = posts[0]?.lastmod ?? today;
-  const tags = [...new Set(posts.flatMap((p) => p.tags))].sort();
+  // One entry per tag spelling-insensitively, and only archives that list more than the one post
+  // their own page already covers (the single-post archives stay live and linked, just unlisted).
+  const tags = groupTags(posts.map((p) => p.tags))
+    .filter((g) => g.count >= MIN_POSTS_FOR_SITEMAP_TAG)
+    .map((g) => g.tag)
+    .sort();
 
   const url = (loc: string, lastmod: string, changefreq: string, priority: string) =>
     `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${lastmod}</lastmod>\n    <changefreq>${changefreq}</changefreq>\n    <priority>${priority}</priority>\n  </url>`;

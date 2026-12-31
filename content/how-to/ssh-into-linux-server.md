@@ -5,7 +5,7 @@ h1: "How to SSH Into a Linux Server"
 primary: "linux ssh command"
 cluster: "Networking"
 cxPrompt: "connect to the staging box"
-related: "secure-linux-vps, linux-firewall-ufw, transfer-files-scp-rsync, check-open-ports-linux"
+related: "secure-linux-vps, linux-firewall-ufw, transfer-files-scp-rsync, check-open-ports-linux, find-ip-address-linux"
 updated: 2026-12-23
 ---
 
