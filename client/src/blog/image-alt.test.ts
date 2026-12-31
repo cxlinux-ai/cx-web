@@ -29,8 +29,7 @@ export function imgsMissingAlt(source: string, fileName = "file.tsx"): string[] 
         const hasAlt = node.attributes.properties.some(
           (p) => ts.isJsxAttribute(p) && p.name.getText(sf) === "alt",
         );
-        const hasSpread = node.attributes.properties.some((p) => ts.isJsxSpreadAttribute(p));
-        if (!hasAlt && !hasSpread) missing.push(node.getText(sf).slice(0, 70).replace(/\s+/g, " "));
+        if (!hasAlt) missing.push(node.getText(sf).slice(0, 70).replace(/\s+/g, " "));
       }
     }
     ts.forEachChild(node, visit);
@@ -48,6 +47,9 @@ describe("imgsMissingAlt scanner", () => {
   });
   it("accepts alt when a quoted attribute contains >", () => {
     expect(imgsMissingAlt('const a = <img title="Desktop > laptop" src="/hero.webp" alt="Hero" />;')).toEqual([]);
+  });
+  it("flags a spread-only <img> because alt must be written out", () => {
+    expect(imgsMissingAlt('const a = <img {...{ src: "/hero.webp" }} />;')).toHaveLength(1);
   });
   it("accepts alt={...} and alt=\"\"", () => {
     expect(imgsMissingAlt('const a = <div><img src={s} alt={t} /><img src="/x.svg" alt="" /></div>;')).toEqual([]);
