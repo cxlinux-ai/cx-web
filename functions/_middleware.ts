@@ -2,6 +2,7 @@ import { isSpaRoute } from "./spa-routes";
 import { shouldServeAsStaticAsset } from "./static-path";
 import { injectPrerender } from "../shared/home-prerender";
 import { withSecurityHeaders } from "../shared/security-headers";
+import { injectRoutePrerender, parseRoutePrerender, PRERENDER_DIR, routeKey } from "../shared/route-prerender";
 
 interface PagesEnv {
   ASSETS: { fetch: (request: Request | string) => Promise<Response> };
@@ -75,6 +76,36 @@ async function withHomePrerender(response: Response, request: Request): Promise<
   return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
 }
 
+/**
+ * Give a client-rendered route its own canonical, title, description and server-rendered copy.
+ * Anything without a prerender file (admin, account, checkout, unknown blog slugs) is served as
+ * the plain shell. The asset server answers a missing file with index.html (status 200), so the
+ * body is validated as JSON before it is trusted.
+ */
+async function withRoutePrerender(shell: Response, env: PagesEnv, url: URL, request: Request): Promise<Response> {
+  if (shell.status !== 200) {
+    return shell;
+  }
+  try {
+    const file = await env.ASSETS.fetch(new Request(new URL(`${PRERENDER_DIR}${routeKey(url.pathname)}.json`, url), { method: "GET" }));
+    if (!file.ok) {
+      return shell;
+    }
+    const route = parseRoutePrerender(await file.text());
+    if (!route) {
+      return shell;
+    }
+    const html = injectRoutePrerender(await shell.text(), route);
+    const headers = new Headers(shell.headers);
+    headers.set("Content-Type", "text/html; charset=utf-8");
+    headers.delete("Content-Length");
+    headers.delete("ETag");
+    return new Response(request.method === "HEAD" ? null : html, { status: 200, headers });
+  } catch {
+    return shell;
+  }
+}
+
 export const onRequest = async (context: PagesContext): Promise<Response> =>
   withSecurityHeaders(await route(context));
 
@@ -108,7 +139,7 @@ async function route(context: PagesContext): Promise<Response> {
 
   const index = await fetchIndexHtml(context.env, url, context.request);
   if (index) {
-    return index;
+    return withRoutePrerender(index, context.env, url, context.request);
   }
 
   const fallback = await context.next();

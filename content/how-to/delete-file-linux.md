@@ -5,7 +5,7 @@ h1: "How to Delete a File in Linux"
 primary: "linux remove file"
 cluster: "Files & directories"
 cxPrompt: "delete report.tmp"
-related: "remove-directory-linux, find-files-linux, linux-backups, linux-commands-cheat-sheet"
+related: "remove-directory-linux, find-files-linux, linux-backups, linux-commands-cheat-sheet, rename-file-linux"
 updated: 2026-12-23
 ---
 

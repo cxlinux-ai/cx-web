@@ -5,7 +5,7 @@ h1: "How to Back Up a Linux Server"
 primary: "back up linux"
 cluster: "Server operations"
 cxPrompt: "back up /etc and /var/www every night"
-related: "cron-jobs-linux, transfer-files-scp-rsync, linux-security-updates, linux-system-administration"
+related: "cron-jobs-linux, transfer-files-scp-rsync, linux-security-updates, linux-system-administration, extract-tar-zip-linux, symlinks-linux, download-files-wget-curl-linux"
 updated: 2026-11-18
 ---
 

@@ -5,7 +5,7 @@ h1: "How to Create a Directory in Linux"
 primary: "create directory linux"
 cluster: "Files & directories"
 cxPrompt: "create a projects folder with src and docs inside"
-related: "remove-directory-linux, move-files-linux, chmod-file-permissions-linux, copy-files-linux"
+related: "remove-directory-linux, move-files-linux, chmod-file-permissions-linux, copy-files-linux, symlinks-linux"
 updated: 2026-12-24
 ---
 

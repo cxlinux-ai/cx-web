@@ -5,7 +5,7 @@ h1: "How to Move Files and Directories in Linux"
 primary: "move files linux"
 cluster: "Files & directories"
 cxPrompt: "move all the PDFs into the archive folder"
-related: "copy-files-linux, rename-file-linux, create-directory-linux, transfer-files-scp-rsync"
+related: "copy-files-linux, rename-file-linux, create-directory-linux, transfer-files-scp-rsync, symlinks-linux"
 updated: 2026-12-24
 ---
 

@@ -5,7 +5,7 @@ h1: "How to Check Open and Listening Ports on Linux"
 primary: "check port is open linux"
 cluster: "Networking"
 cxPrompt: "what is listening on port 443"
-related: "linux-firewall-ufw, secure-linux-vps, linux-processes, systemctl-manage-services"
+related: "linux-firewall-ufw, secure-linux-vps, linux-processes, systemctl-manage-services, find-ip-address-linux, kill-process-linux"
 updated: 2026-12-23
 ---
 
