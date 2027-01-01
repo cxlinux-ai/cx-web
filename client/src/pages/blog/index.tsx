@@ -1,5 +1,5 @@
 import { useEffect, useState, useMemo } from "react";
-import { Link, useSearch } from "wouter";
+import { Link, useLocation, useSearch } from "wouter";
 import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { updateSEO, seoConfigs } from "@/lib/seo";
@@ -16,10 +16,17 @@ export default function BlogIndex() {
   const [tags, setTags] = useState<{ tag: string; count: number }[]>([]);
   const [loading, setLoading] = useState(true);
   const search = useSearch();
+  const [, setLocation] = useLocation();
 
   const params = new URLSearchParams(search);
   const activeTag = params.get("tag") ?? "";
-  const page = Math.max(1, parseInt(params.get("page") ?? "1", 10));
+
+  const requestedPage = Number(params.get("page") ?? "1");
+  const page =
+    Number.isSafeInteger(requestedPage) && requestedPage > 0
+      ? requestedPage
+      : 1;
+
   const [query, setQuery] = useState("");
 
   useEffect(() => {
@@ -65,7 +72,12 @@ export default function BlogIndex() {
   }, [posts, activeTag, query]);
 
   const totalPages = Math.ceil(filtered.length / POSTS_PER_PAGE);
-  const paginated = filtered.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE);
+  const currentPage = Math.min(page, Math.max(totalPages, 1));
+
+  const paginated = filtered.slice(
+    (currentPage - 1) * POSTS_PER_PAGE,
+    currentPage * POSTS_PER_PAGE
+  );
 
   return (
     <div className="min-h-screen bg-[#1E1E1E] text-white">
@@ -96,7 +108,19 @@ export default function BlogIndex() {
               type="text"
               placeholder="Search posts…"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+
+                if (params.has("page")) {
+                  const nextParams = new URLSearchParams();
+
+                  if (activeTag) {
+                    nextParams.set("tag", activeTag);
+                  }
+                  const nextSearch = nextParams.toString();
+                  setLocation(nextSearch ? `/blog?${nextSearch}` : "/blog");
+                }
+              }}
               className="w-full bg-white/5 border border-white/10 rounded-lg pl-9 pr-4 py-2 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#00FF9F]/40 transition-all"
             />
           </div>
@@ -125,7 +149,7 @@ export default function BlogIndex() {
         ) : (
           <>
             {/* Featured hero (only on first page, no filter, no search) */}
-            {featured && !activeTag && !query && page === 1 && (
+            {featured && !activeTag && !query && currentPage === 1 && (
               <div className="mb-10">
                 <ArticleCardHero post={featured} />
               </div>
@@ -147,18 +171,18 @@ export default function BlogIndex() {
             {/* Pagination */}
             {totalPages > 1 && (
               <div className="flex items-center justify-center gap-2 mb-10">
-                {page > 1 && (
-                  <Link href={`/blog?${new URLSearchParams({ ...(activeTag ? { tag: activeTag } : {}), page: String(page - 1) })}`}>
+                {currentPage > 1 && (
+                  <Link href={`/blog?${new URLSearchParams({ ...(activeTag ? { tag: activeTag } : {}), page: String(currentPage - 1) })}`}>
                     <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-400 hover:text-white hover:border-white/20 transition-all cursor-pointer">← Prev</span>
                   </Link>
                 )}
                 {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
                   <Link key={p} href={`/blog?${new URLSearchParams({ ...(activeTag ? { tag: activeTag } : {}), page: String(p) })}`}>
-                    <span className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm cursor-pointer transition-all ${p === page ? "bg-[#00FF9F] text-black font-semibold" : "bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20"}`}>{p}</span>
+                    <span className={`w-9 h-9 flex items-center justify-center rounded-lg text-sm cursor-pointer transition-all ${p === currentPage ? "bg-[#00FF9F] text-black font-semibold" : "bg-white/5 border border-white/10 text-gray-400 hover:text-white hover:border-white/20"}`}>{p}</span>
                   </Link>
                 ))}
-                {page < totalPages && (
-                  <Link href={`/blog?${new URLSearchParams({ ...(activeTag ? { tag: activeTag } : {}), page: String(page + 1) })}`}>
+                {currentPage < totalPages && (
+                  <Link href={`/blog?${new URLSearchParams({ ...(activeTag ? { tag: activeTag } : {}), page: String(currentPage + 1) })}`}>
                     <span className="px-3 py-1.5 rounded-lg bg-white/5 border border-white/10 text-sm text-gray-400 hover:text-white hover:border-white/20 transition-all cursor-pointer">Next →</span>
                   </Link>
                 )}
